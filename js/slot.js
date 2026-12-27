@@ -4,30 +4,30 @@ const Slot = { im: {}, raw: {}, cfg: {}, ver: 0 };
 {
 const L = A.look, PARTS = { idle: '서기', atk: '공격', hurt: '피격' }, OWN_ = { dover: 1, thirty: 1, mole: 1, yuchae: 1, bakha: 1 };
 /* 처음부터 들어 있는 그림. 넣은 그림을 빼면 이것으로 돌아온다 */
-const ART0 = {}; for (const k in BUS) ART0[k] = BUS[k]; for (const k in IDART) if (IDN[k]) ART0['id_' + k] = IDART[k]; for (const o of [MINEJ, MINEF]) for (const k in o) if (MIRROR[k.slice(3)]) ART0[k] = o[k];
+const ART0 = {}; for (const k in BUS) ART0[k] = BUS[k]; for (const k in IDART) if (IDN[k]) ART0['id_' + k] = IDART[k]; for (const k in PEOP) ART0[k] = PEOP[k]; for (const o of [MINEJ, MINEF]) for (const k in o) if (MIRROR[k.slice(3)]) ART0[k] = o[k];
 const BASE = k => CREW[k] || ART0[k] && ART0[k].u, isBase = k => !!ART0[k] && !!Slot.raw[k] && Slot.raw[k].idle == ART0[k].u;
 /* 이름만 다른 같은 사람은 자기 그림이 없을 때 그 사람의 그림을 쓴다 */
-const SAME = { t_yisang: 'yisang', t_rodya: 'rodya', t_sinc: 'sinclair', t_outis: 'outis' }, whose = k => k && (k.startsWith('id_') ? IDN[k.slice(3)].w : SAME[k]);
+const SAME = { t_yisang: 'yisang', t_rodya: 'rodya', t_sinc: 'sinclair', t_outis: 'outis', couture: 'jeanne', silence: 'roland' }, whose = k => k && (k.startsWith('id_') ? IDN[k.slice(3)].w : SAME[k]);
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 /* 장면에만 서는 사람들. 이름표가 따로 없어 여기서 붙인다 */
 const ONLY = { vergil: '베르길리우스', charon: '카론', carmen: '카르멘', asea: '아세아', bluelady: '푸른 여인', sode: '소드' };
-Slot.name = k => k.startsWith('id_') ? SINNER[IDN[k.slice(3)].w].n + ' ' + IDN[k.slice(3)].n : k.startsWith('pj_') ? '나 ' + C.facN(k.slice(3)) : k.startsWith('pf_') ? '나(여) ' + C.facN(k.slice(3)) : k == 'me' ? '나 (14번)' : k == 'mf' ? '나(여) (14번)' : ONLY[k] ? ONLY[k] : k == 'dante' ? '단테' : SINNER[k] ? SINNER[k].n : PPL[k] ? PPL[k].n : FOE[k] ? FOE[k].n : (Object.values(FOE).find(f => f.look == k) || {}).n;
-Slot.keys = () => ['me', 'mf', ...Object.keys(L)].filter((k, i, a) => Slot.name(k) && a.indexOf(k) == i);
+/* 공격 유형마다 다른 무기를 든 14번. 그림이 없으면 기본 그림으로 선다 */
+const KIND = { pierce: '_p', blunt: '_b' }, KN = { _p: '관통', _b: '타격' }, KEY2 = ['me_p', 'me_b', 'mf_p', 'mf_b'];
+Slot.name = k => KEY2.includes(k) ? (k[1] == 'f' ? '나(여) ' : '나 ') + KN[k.slice(2)] : k.startsWith('id_') ? SINNER[IDN[k.slice(3)].w].n + ' ' + IDN[k.slice(3)].n : k.startsWith('pj_') ? '나 ' + C.facN(k.slice(3)) : k.startsWith('pf_') ? '나(여) ' + C.facN(k.slice(3)) : k == 'me' ? '나 (14번)' : k == 'mf' ? '나(여) (14번)' : ONLY[k] ? ONLY[k] : k == 'dante' ? '단테' : SINNER[k] ? SINNER[k].n : PPL[k] ? PPL[k].n : FOE[k] ? FOE[k].n : (Object.values(FOE).find(f => f.look == k) || {}).n;
+Slot.keys = () => ['me', 'me_p', 'me_b', 'mf', 'mf_p', 'mf_b', ...Object.keys(L)].filter((k, i, a) => Slot.name(k) && a.indexOf(k) == i);
 /* 그림이 없는 사람: 같은 두건 인형에 고유색과 이름 첫 글자 */
 for (const k in L) { const l = L[k]; if (!l.art && !l.frm && !OWN_[k]) L[k] = { doll: k == 'ish' || Slot.name(k) == '이스마엘' ? '스' : (Slot.name(k) || '?').replace(/^(거울 속의?|옛) /, '')[0], h: 'hood', hc: Dot.mix(l.sg || '#8a8a96', '#1c1a26', .35), none: 1, sk: '#17131f', fit: 'cape', c: Dot.mix(l.sg || '#8a8a96', '#1c1a26', .5), sg: l.sg || '#8a8a96', w: l.w || 'none', z: l.z || 1, bw: l.bw || 1, m: 'flat', e: 'flat' }; else L[k] = { ...l }; L[k].k = k; }
 /* 인격: 두건 색은 그 수감자, 옷은 그 소속. 그림을 넣기 전에도 누가 무엇을 입었는지 보인다 */
 for (const k in IDN) { const x = IDN[k], u = IDG[x.g[0]].u, s = L[x.w]; L['id_' + k] = { ...s, doll: SINNER[x.w].n[0], h: 'hood', hc: Dot.mix(s.sg, '#1c1a26', .35), none: 1, sk: '#17131f', fit: u[0], c: u[1], u: undefined, sg: s.sg, t: u[2], lt: u[2], w: x.wp, m: 'flat', e: 'flat', k: 'id_' + k }; delete L['id_' + k].v; }
 /* 14번은 남성과 여성 그림을 따로 둔다: me·pj_소속, mf·pf_소속 */
 for (const h of ['pj_', 'pf_']) for (const f in MIRROR) L[h + f] = { k: h + f, sg: MIRROR[f].u[2], w: MIRROR[f].w };
+for (const k of KEY2) L[k] = { k, sg: '#e8bd55', w: k.endsWith('_p') ? 'spear' : 'fist' };
 const MINE = { me: 1, mf: 1 }, mine = l => l && l.sex ? 'mf' : 'me';
-const me0 = A.me; /* 아직 인물을 만들기 전에도 목록이 그려져야 한다 */
-const LOOK0 = { h: 'shag', hc: HCOL[0], e: 'sharp', ec: ECOL[0], m: 'flat', fit: 'coat', c: CCOL[0], t: TCOL[0], z: 1, bw: 1 };
+const me0 = A.me;
 /* 투영 중이고 그 투영의 그림을 넣었으면 그것을, 아니면 나의 그림을 쓴다 */
-/* 기본 도트로 설지, 직접 조립한 모습으로 설지는 look.own 이 정한다. 직접 넣은 그림이 있으면 언제나 그 그림이고, 처음부터 들어 있는 인격 그림은 조립한 모습을 고르면 비켜난다 */
-A.me = (l, w, f) => { l = l || LOOK0; const b = mine(l), pk = (l.sex ? 'pf_' : 'pj_') + f, k = f && lk(pk) && !(l.own && isBase(pk)) ? pk : isBase(b) && l.own ? 'own' : b, dk = k == b && f && isBase(b); return { ...me0(l, w), k, v: (Slot.cfg[k] || {}).v || 0, tn: dk ? [l.c, l.t] : undefined, rg: dk && SEAT[f] ? f : undefined }; };
-Slot.canOwn = l => isBase(mine(l));
-/* 성별을 바꾸면 직접 조립한 모습의 기본 머리도 따라간다. 따로 고른 머리는 건드리지 않는다 */
-Slot.sex = (l, v) => { l.sex = v ? 1 : 0; if (v && l.h == 'shag') l.h = 'long'; else if (!v && l.h == 'long') l.h = 'shag'; };
+/* 외형은 고정이다. 그 인격의 그림이 있으면 그것으로 서고, 없으면 나의 그림에 그 소속의 옷 빛깔과 물건을 얹는다 */
+A.me = (l, w, f) => { l = l || LOOK0; const b = mine(l), pk = (l.sex ? 'pf_' : 'pj_') + f, tk = !f && b + KIND[C.typeOf(w)], k = f && lk(pk) ? pk : tk && lk(tk) ? tk : b, dk = k == b && f && isBase(b), m = MIRROR[f]; return { ...me0(l, w), k, v: (Slot.cfg[k] || {}).v || 0, tn: dk ? m ? [m.u[1], m.u[2]] : [l.c, l.t] : undefined, rg: dk && SEAT[f] ? f : undefined }; };
+Slot.sex = (l, v) => { l.sex = v ? 1 : 0; };
 const of1 = A.of; A.base = (id, G) => id == 'me' ? A.of(id, G) : of1(id, G);
 A.of = (id, G) => { if (id == 'me') { const p = G && E.proj(G); return p ? A.me(E.view(G).look, E.view(G).wp, p.fac) : of1(id, G); }
   if (/^p[jf]_/.test(id)) { const f = id.slice(3), m = MIRROR[f]; return A.me({ ...((G && G.look) || LOOK0), sex: id[1] == 'f' ? 1 : 0, fit: m.u[0], c: m.u[1], t: m.u[2] }, m.w, f); }
@@ -63,7 +63,7 @@ const down = (c, z) => { if (z <= 1) return c; const W = Math.max(1, Math.round(
   x.putImageData(im, 0, 0); return o; };
 const load = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
 const toC = i => { const z = Math.min(1, 1400 / Math.max(i.width, i.height)), c = mk(Math.max(1, Math.round(i.width * z)), Math.max(1, Math.round(i.height * z))), g = c.getContext('2d'); g.drawImage(i, 0, 0, c.width, c.height); return c; };
-const DEF = k => ({ h: ART0[k] ? ART0[k].h : L[k] && L[k].art ? 120 : L[k] && L[k].frm ? 84 + 10 * L[k].gr : Math.round(84 * ((L[k] || {}).z || 1)), bg: 28, flip: 0 });
+const DEF = k => ({ h: ART0[k] ? ART0[k].h : KEY2.includes(k) ? BUS.me.h : L[k] && L[k].art ? 120 : L[k] && L[k].frm ? 84 + 10 * L[k].gr : Math.round(84 * ((L[k] || {}).z || 1)), bg: 28, flip: 0 });
 /* 저장된 원본으로 화면용 그림을 만든다. 배율은 서기 그림 기준이라 동작마다 키가 달라지지 않는다 */
 Slot.build = async k => { const r = Slot.raw[k], f = Slot.cfg[k] = { ...DEF(k), ...Slot.cfg[k] }; Slot.im[k] = null; if (r && r.idle) { const o = {}; let z = 0; for (const p of ['idle', 'atk', 'hurt']) if (r[p]) { const c = cut(unscale(toC(await load(r[p]))), f.bg); if (!c) { if (p == 'idle') break; continue; } if (p == 'idle') z = c.height / f.h; /* 서기와 크기가 딴판인 그림은 따로 맞춘다 */ const e = c.height / f.h / z; o[p] = down(c, e > 1.6 || e < .625 ? c.height / f.h : z); } if (o.idle) { if (isBase(k)) { const q = o.idle.height / ART0[k].h; o.idle.ax = ART0[k].x * q; o.idle.fc = ART0[k].f.map(v => v * q); o.idle.fz = q; } Slot.im[k] = o; } }
   f.v = ++Slot.ver; for (const j in L) if (j == k || whose(j) == k) L[j].v = f.v; return !!Slot.im[k]; };
@@ -97,11 +97,11 @@ const bare = s => s.normalize('NFC').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase(
 Slot.match = n => { n = n.normalize('NFC').replace(/\.(png|jpe?g|webp|gif|bmp)$/i, '').replace(/ *\(\d+\)$/, '').trim(); const hit = w => { w = bare(w); return w && (['나', '14번', '나남', '나남성', '14번남', '14번남성'].includes(w) ? 'me' : ['나여', '나여성', '14번여', '14번여성', '나여14번'].includes(w) ? 'mf' : Slot.keys().find(k => bare(Slot.name(k)) == w || /^p[jf]_/.test(k) && bare((k[1] == 'f' ? '나(여) ' : '나 ') + FACTION[k.slice(3)].n) == w || k.toLowerCase() == w)); }, all = hit(n); if (all) return [all, 'idle']; const m = n.match(/^(.*?)[ _-]*(서기|공격|피격)$/), k = m && hit(m[1]); return k && [k, Object.keys(PARTS).find(p => PARTS[p] == m[2])]; };
 let q = '', only = 0, back = null;
 /* 분류. 칸이 육백 개를 넘으므로 고른 분류만 만들고, 얼굴은 조금씩 채운다 */
-Slot.GROUP = { 수감자: k => !!MINE[k] || !!SINNER[k], '수감자의 인격': k => /^id_/.test(k), '14번의 인격': k => /^pj_/.test(k), '14번의 인격 (여성)': k => /^pf_/.test(k), 인물: k => !!PPL[k] || !!ONLY[k] || k == 'dante', '적과 강적': k => !/^(ab|gs|se|or|pc)_/.test(k), 'ZAYIN · TETH': k => /^ab_/.test(k) && !ABNO[k.slice(3)].tool && ABNO[k.slice(3)].g < 2, 'HE': k => /^ab_/.test(k) && !ABNO[k.slice(3)].tool && ABNO[k.slice(3)].g == 2, 'WAW · ALEPH': k => /^ab_/.test(k) && !ABNO[k.slice(3)].tool, 도구형: k => /^ab_/.test(k), '도서관 손님': k => /^gs_/.test(k), '세피라 · 시련 · 죄종': () => true };
+Slot.GROUP = { 수감자: k => !!MINE[k] || KEY2.includes(k) || !!SINNER[k], '수감자의 인격': k => /^id_/.test(k), '14번의 인격': k => /^pj_/.test(k), '14번의 인격 (여성)': k => /^pf_/.test(k), 인물: k => !!PPL[k] || !!ONLY[k] || k == 'dante', '적과 강적': k => !/^(ab|gs|se|or|pc)_/.test(k), 'ZAYIN · TETH': k => /^ab_/.test(k) && !ABNO[k.slice(3)].tool && ABNO[k.slice(3)].g < 2, 'HE': k => /^ab_/.test(k) && !ABNO[k.slice(3)].tool && ABNO[k.slice(3)].g == 2, 'WAW · ALEPH': k => /^ab_/.test(k) && !ABNO[k.slice(3)].tool, 도구형: k => /^ab_/.test(k), '도서관 손님': k => /^gs_/.test(k), '세피라 · 시련 · 죄종': () => true };
 Slot.group = k => Object.keys(Slot.GROUP).find(g => Slot.GROUP[g](k));
 let grp = '수감자', tick = 0;
 /* 목록과 미리보기의 나는 투영이나 조립한 모습이 아니라 그 칸의 그림이다 */
-const ofk = k => MINE[k] ? A.me({ ...((G && G.look) || LOOK0), own: 0, sex: k == 'mf' ? 1 : 0 }) : A.look[k] && SINNER[k] ? A.look[k] : A.of(k, G);
+const ofk = k => MINE[k] ? A.me({ ...((G && G.look) || LOOK0), sex: k == 'mf' ? 1 : 0 }) : A.look[k] && SINNER[k] ? A.look[k] : A.of(k, G);
 const fill = () => { const my = ++tick, step = () => { if (my != tick) return; const l = [...document.querySelectorAll('#artlist .pic:empty')].slice(0, 10); for (const e of l) e.innerHTML = A.bust(ofk(e.dataset.k)); if (l.length) setTimeout(step, 0); }; step(); };
 const list = () => { const seen = {}, ks = Slot.keys().filter(k => (q ? Slot.name(k).includes(q) : Slot.group(k) == grp) && (!only || !lk(k)) && !seen[Slot.name(k)] && (seen[Slot.name(k)] = 1)); setTimeout(fill, 0); return ks.map(k => `<button data-m="e" data-v="${k}"><span class="pic" data-k="${k}" style="--k:${(L[k] || {}).sg || '#c0a060'}"></span><b>${esc(Slot.name(k))}</b><small>${lk(k) ? BASE(k) && Slot.raw[k]?.idle == BASE(k) ? '기본 도트' : '넣음' : '비어 있음'}</small></button>`).join('') || '<p>찾는 사람이 없습니다.</p>'; };
 Slot.open = b => { if (b) back = b; modal(`<h2>그림 바꾸기</h2><p class="small">직접 그렸거나 사용 허락을 받은 그림을 넣어 주세요. 이 기기에만 저장되고, 저장 코드에는 담기지 않습니다. 오른쪽을 보는 전신 그림이 알맞습니다.</p><label class="drop" id="many"><input type="file" accept="image/*" multiple><b>여러 장 한꺼번에 넣기</b><span class="small">파일 이름으로 찾습니다. 예: 도버.png, 도버_공격.png, 도버_피격.png</span></label><p class="small" id="mres" role="status"></p><div class="row" style="margin:12px 0"><input id="sq" value="${esc(q)}" placeholder="이름 찾기" aria-label="이름 찾기" style="flex:1"><button data-m="o" class="${only ? 'on' : ''}" aria-pressed="${!!only}">빈 사람만</button></div><div class="sw" style="margin-bottom:12px">${Object.keys(Slot.GROUP).map(g => { const n = new Set(Slot.keys().filter(k => Slot.group(k) == g).map(Slot.name)); return `<button data-m="g" data-v="${g}" class="${!q && g == grp ? 'on' : ''}">${g} ${n.size}</button>`; }).join('')}</div><div class="crew artlist" id="artlist">${list()}</div><div class="foot"><button data-m="b">닫기</button></div>`, { g: v => { grp = v; q = ''; Slot.open(); }, e: k => edit(k), o: () => { only = !only; Slot.open(); }, b: () => { close_(); if (back) back(); } }, { hold: 1 });

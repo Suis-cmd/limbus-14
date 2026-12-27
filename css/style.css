@@ -191,3 +191,8 @@ label.f{display:block;margin:0 0 18px}label.f>span,.lab{display:block;font-weigh
 @media(orientation:portrait) and (max-width:699px){.stage{flex:1 1 0;min-height:calc(var(--mh,250px) - 14px)}.mates{margin-top:4px}}
 @media(orientation:portrait) and (max-width:699px) and (max-height:800px){.stage{min-height:calc(var(--mh,250px) - 34px)}.gim{min-height:40px;padding-block:2px 6px}.mine .hd{padding-bottom:2px}.res{margin-top:2px;min-height:24px}}
 @media(orientation:portrait) and (max-width:699px){.res{flex-wrap:nowrap;gap:3px}.res>span:first-child{display:none}.res i{padding:0 5px;white-space:nowrap}}
+
+/* 공개판 안내와 새 판 알림 */
+.webn{border-left:4px solid #b9231a;background:#ffe27a;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.5}.webn button{margin-top:8px}
+.upd{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#1c1a18;color:#fbfaf4;padding:10px 14px;font-size:14px;box-shadow:4px 4px 0 #0004}.upd span{flex:1 1 100%}
+.upd button{background:#3a3733;color:#fbfaf4}.upd .main{background:#ffe27a;color:#1c1a18}

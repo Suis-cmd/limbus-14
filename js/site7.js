@@ -37,14 +37,14 @@ SITE(`
 “개념 소각기요. 길 건너 점주가 썼어요. 영수증이 있을 거예요.”
 삼조| …그 기계, 저희 부서 물건입니다. 대여 대장에 주어가 없는 줄이 하나 있었는데. 그게 그거였네요. {ch_rcpt,sus+4,cred+2}
 /to m_cburn posal
-보살 치킨 점주| 무, 무슨 소리! 나는 그런 거 몰라요! 평생 이용권 안 받고 싶어요? {sus+3,exp+20,ch_doc}
+보살 치킨 사장| 무, 무슨 소리! 나는 그런 거 몰라요! 평생 이용권 안 받고 싶어요? {sus+3,exp+20,ch_doc}
 /to m_cpiz bong
 “어머니가 모은 쿠폰, 제대로 본 적 있어요? 뒷면 말고 앞면이요.”
 사장이 볏을 갸웃거렸다. 서랍 쪽을 보았다. 기름이 조금 잦아들었다. {ch_mom,sus+4,cred+2}
 /to e_crcpt samjo
 삼조| 도장. 우리 부장 도장이네요. 부장님은 늘 말씀하셨죠. 책임은 나눠 지는 거라고. 드디어 나눠 드릴 때가 왔습니다. {ch_rcpt,cred+3,exp+20}
 /to e_crcpt posal
-보살 치킨 점주| 하, 할당량을 못 채우면 저는요! 저도 애가 둘인데! …그 집에 애가 하나 있었던 건, 압니다. {ch_rcpt,ch_doc,exp+20}
+보살 치킨 사장| 하, 할당량을 못 채우면 저는요! 저도 애가 둘인데! …그 집에 애가 하나 있었던 건, 압니다. {ch_rcpt,ch_doc,exp+20}
 /to e_cwage bong
 명찰을 보여 주자 사장이 고개를 숙였다. 꼬끼, 하고 아주 작게.
 단테| 〈얘가 첩자인 건 알고 있었대. 그런데 밥을 잘 먹어서 그냥 뒀대.〉 {ch_mom,exp+30,sp+2}
@@ -63,7 +63,7 @@ SITE(`
 /card m_ueye 폭풍 속의 눈 | 오늘 밤 단테는 폭풍 속에서 하얀 고래의 눈을 본다. 이스마엘이 쫓는 그것이다. | i=eye till=um_end
 /card m_ujaw 턱에 꽂히는 주먹 | 저녁이 되면 히스클리프가 이스마엘을 친다. 이스마엘은 철퇴를 든다. 내려치지는 않는다. | i=hand till=um_fight
 /card e_uplate 공방의 문패 | 갯벌에서 주운 쇠판. 어금니 공방. 뒷면에 이름이 열한 개. 셋에만 줄이 없다. | i=nail till=um_boss
-/card e_uring 킹 크랲게의 허물 | 배 쪽에 관절 틈이 하나 비어 있다. 컨테이너를 지느라 굽지 못한 자리다. | i=shell till=um_boss
+/card e_uring 킹크랲게의 허물 | 배 쪽에 관절 틈이 하나 비어 있다. 컨테이너를 지느라 굽지 못한 자리다. | i=shell till=um_boss
 /card e_ubook 고래에 관한 책 | 모서리가 다 닳았다. 접힌 장마다 배 이름이 적혀 있다. 전부 가라앉은 배다. | i=book to=lake
 /card e_ucoil 소리굽쇠의 쪽지 | 미카의 공구 상자. “아빠 말: 하려면 전부. 큰언니 말: 하나는 남겨.” | i=paper till=um_end
 /site a 어금니 보트 센터 | before=um_fight bg=sea free=4
@@ -207,7 +207,7 @@ SITE(`
 
 /arc tower
 /card m_osat 삿갓의 칼 | 김삿갓은 벗들을 전부 베었다. 앵두가 부르면 앵두도 벤다. | i=knife till=to_boss
-/card m_ofing 엄지의 발소리 | 엄지가 비석을 가지러 온다. 두 시간 뒤다. 우리는 적으로 세어진다. | i=hand till=to_boss
+/card m_ofing 엄지의 발소리 | 엄지가 비석을 가지러 온다. 두 시간 뒤다. 우리도 적으로 여긴다. | i=hand till=to_boss
 /card m_ovoice 친절한 목소리 | 앵두는 스승 옆에서 카르멘의 목소리를 듣고 뒤틀리기 시작한다. | i=bubble till=to_end
 /card e_oinv 구겨진 초대장 | 도서관에서 온 것. 받는 사람 칸에 이름 하나를 지우고 다시 썼다. 스승이 제자 대신 썼다. | i=letter till=to_end
 /card e_ocut 등의 칼자국 | 쓰러진 검계 사람들의 등. 도망치다 베인 자국이 아니다. 등을 맡기고 있다가 베였다. | i=knife till=to_boss
@@ -404,7 +404,7 @@ SITE(`
 “끈 두 번 묶어요. 오늘은 꼭.”
 돈키호테| 로시난테를? 음! 매듭은 많을수록 좋소! …그대, 왜 그리 진지한 얼굴이오? {trust.donqui+2,sus+3,heal+6}
 /to m_xshoe vergil
-베르길리우스| …그 얘기는 여기까지. 당신이 어떻게 아는지는 묻지 않겠습니다. 그 사람 신발만 봐 주십시오. {trust.vergil+2,sus+4}
+베르길리우스| …그 얘기는 여기까지. 네가 어떻게 아는지는 묻지 않겠다. 그 녀석 신발만 봐 줘라. {trust.vergil+2,sus+4}
 /to e_xtick donqui
 돈키호테| 이름 칸이 비었구려. 본인도 그랬소. 제일 멋진 이름을 고르느라 한참이 걸렸지. …이 아이에게 묻겠소. 무슨 이름이 좋겠냐고! {wx_kid,trust.donqui+2}
 /to e_xtick sasha
@@ -476,7 +476,7 @@ SITE(`
 “매듭에 손대지 마요. 다들 한꺼번에 목마르다고 할 거예요.”
 돈키호테| …그대가 그걸 어찌. 아니, 맞소. 밤마다 조금씩 들리오. 그럼, 피를 있는 대로 꺼내 놓은 다음에 하면 어떻겠소? {cu_stop,trust.donqui+2,sus+3}
 /to m_kknot vergil
-베르길리우스| 일곱 겹은 제가 묶으라고 한 숫자입니다. 여덟 겹으로 하지요. 혈액은 제가 창고에서 꺼내 놓겠습니다. {cu_blood,trust.vergil+1,sus+2}
+베르길리우스| 일곱 겹은 내가 묶으라고 한 숫자다. 여덟 겹으로 하지. 혈액은 내가 창고에서 꺼내 놓겠다. {cu_blood,trust.vergil+1,sus+2}
 /to m_khq alyssa
 “여기에 누가 쳐들어오면요. 어디로 뛸 거예요?”
 알리사| 갑자기요? …음, 배관 통로요. 마튼은 정문이라고 우기는데. 마튼! 들었지! 배관이래! {cu_exit,sus+4,cred+2}

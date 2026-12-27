@@ -35,7 +35,7 @@ C.riseGo=G=>{const r=C.rise(G);if(!r||!r.ok)return[];delete G.flags.pr_a;delete 
 C.riseEnd=(G,s)=>{const yes=G.flags.pr_a,p=E.proj(G),m=G.merit=G.merit||{};delete G.flags.pr_a;delete G.flags.pr_b;const l=RUNG[s.b],from=l[l.indexOf(s.to)-1];if(!p||p.fac!=from)return'';
  if(!yes){m[s.b]=Math.floor((m[s.b]||0)*.7);(G.risew=G.risew||{})[s.b]=G.day+C.RISEW;return''}
  const a=MIRROR[from],b=MIRROR[s.to],d=C.draft(G,s.to);if(a.r.some(r=>p.n==C.facN(from,r))||p.n==FACTION[from].n)p.n=d.n;
- const o=C.draft(G,from).look;p.look={...p.look};for(const k in d.look)if(p.look[k]===undefined||p.look[k]==o[k])p.look[k]=d.look[k];if(p.wp==a.w)p.wp=b.w;
+ p.look=d.look;p.wp=p.wp==a.w?b.w:C.typeW(C.typeOf(p.wp),s.to);
  p.fac=s.to;p.sk=p.sk.map((k,i)=>{k=E.clone(k);if(i==2)k.sin=b.s[2];k=E.trim(k,i,G.lv,p.fac);return i<2?E.grow(k,E.bud(i,G.lv,p.fac)):k});if(p.weak==p.sk[1].sin)p.weak=d.weak;
  for(const t of['stain','swy']){const x=G[t];if(x&&x[from]!==undefined){x[s.to]=Math.max(x[from],x[s.to]||0);delete x[from]}}
  G.open=G.open||[];if(!G.open.includes(s.to))G.open.push(s.to);m[s.b]=0;return s.to};

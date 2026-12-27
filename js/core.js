@@ -131,6 +131,10 @@ C.seatLines=(G,f)=>{const s=SEAT[f],w=s.re[0],n={dante:'단테',vergil:'베르�
 for(const f in SEAT)C.scenes.o['sx_'+f]=C.seatLines(null,f);
 /* 처음으로 혼자 인격을 바꾼 날 */
 C.scenes.o.selfwear=['!bus','버스의 창문에 다른 옷을 입은 내가 비쳤다. 손을 뻗자 저쪽도 손을 뻗었다. 눈을 한 번 감았다 뜨니 그 옷을 내가 입고 있었다.','단테의 시계는 움직이지 않았다.','단테| 〈잠깐. 나는 아무것도 안 했는데?〉','파우스트| 관리자의 시계를 거치지 않은 인격 교체입니다. 파우스트가 아는 기록에는 없는 일이에요.','베르길리우스| 수감자가 무엇을 입을지는 관리자가 정한다. 적어도 너를 뺀 열두 명은 그렇지.','관자놀이가 지끈거렸다. 단테가 아파해야 할 몫을 내가 치르는 모양이었다.','나는 까닭을 알 것 같았지만 말하지 않았다. 나는 처음부터 남의 몸에 들어와 앉은 사람이다. 한 번 해 본 일은 두 번째가 쉽다.','베르길리우스| 네가 골라 입었으니, 벗는 것도 네 몫이다.','=이제 단테에게 묻지 않고 내 인격을 바꿀 수 있다. 값은 내 정신력으로 치른다.'].map(C_line);
+/* 고르는 것은 공격 유형뿐이다. wp 는 휘두르는 동작을 정하는 속값이고, 소속의 동작이 고른 유형과 같으면 그것을, 다르면 유형마다 정해진 동작을 쓴다 */
+C.TW={slash:'sword',pierce:'spear',blunt:'fist'};
+C.typeW=(t,f)=>{const w=MIRROR[f]&&MIRROR[f].w;return w&&WEAPON[w][1]==t?w:C.TW[t]};
+C.typeOf=w=>(WEAPON[w]||WEAPON.sword)[1];
 C.draft=(G,f)=>{const m=MIRROR[f];return{k:'',n:C.facN(f),fac:f,wp:m.w,def:'guard',weak:Object.keys(SIN).find(x=>!m.s.includes(x)),sk:null,look:{fit:m.u[0],c:m.u[1],t:m.u[2]}}};
 C.project=(G,k)=>{if(!k){G.pon='';return''}if(G.pon==k)return'';if(!(G.proj||[]).some(p=>p.k==k))return'사라진 투영입니다';const pn=C.wearSp(G.proj.find(p=>p.k==k).fac,G),c=C.cond(G,'me');if(c.sp-pn<-45)return'정신이 버티지 못합니다. 하루 쉬고 나서 바꾸세요';c.sp-=pn;G.pon=k;return''};
 
