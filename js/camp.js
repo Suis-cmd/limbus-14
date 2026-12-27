@@ -29,8 +29,8 @@ street|fryer:warm`.split('\n')){const[c,m]=l.split('|');for(const q of m.split('
 for(const[k,c,v]of RISE_)SWAY[k]=[c,v];
 /* 적이 어느 편인가 */
 const FCAMP={};
-for(const l of `middle|punk,midbro,ricardo,matthias
-thumb|thumb,leiheng,valen
+for(const l of `middle|donato,punk,midbro,ricardo,matthias
+thumb|hunter,crossbow,bhunt,silvano,leandro,ottavia,thumb,leiheng,valen
 index|rien
 ring|docent,painter,callisto,fauve,fauve2,rufo
 web|yoru
@@ -38,8 +38,8 @@ ncorp|kromer,guido,inq,mnail,pinframe
 nine|gubo,hermann,dough
 kcorp|dongrang,kguard
 tech|dongbaek
-blood|dulcinea,quixote,barber,priest,bloodbag,sancho,cassetti
-hong|jiamu,heishou,mao,sa,weima
+blood|laszlo,dulcinea,quixote,barber,priest,bloodbag,sancho,cassetti
+hong|gwakmu,jiamu,heishou,mao,sa,weima
 sea|ahab,mermaid,pallid
 blade|kimsat,blade
 kuro|kuro
@@ -71,16 +71,16 @@ silent:{t:['“…….”','“됐어. 말 안 해도 돼.”'],x:'sus-2,cred-2'
 /* 이름을 불러 주는 말. 자리에서 나를 떼어 내는 것은 늘 다른 사람의 목소리다 */
 const CALL={yisang:'$N. 그대의 이름이 그러하오. 내가 기억하고 있으니, 잠시 잊어도 좋소.',faust:'$N. 14번. 파우스트는 두 번 부르지 않습니다. …$N.',donqui:'$N 나리! 본인도 안다오, 그 옷이 벗겨지지 않는 기분을. 그러니 큰 소리로 부르겠소! $N!',ryoshu:'이.름. $N. 외웠다. 벗어.',meur:'네 이름을 말하겠다. $N. 확인을 요구하면 다시 말하겠다. $N.',honglu:'$N 씨. 봐요, 돌아보잖아요. 그럼 아직 $N 씨예요.',heath:'야, $N! …어, 봤냐? 쳐다봤어. 됐네, 뭐.',ishmael:'$N 님. 점검표에 그 이름으로 적혀 있어요. 다른 이름으로는 태워 드릴 수 없어요.',rodya:'$N~ 밥 먹자. 그 자리 사람 말고, 우리 $N 말이야.',sinclair:'저, 저도 불릴 때마다 돌아왔어요. 그러니까… $N 씨. $N 씨!',outis:'$N. 관등성명을 대라. …좋아. 그 이름이면 통과다.',gregor:'$N. 그 옷 말고 네 걸로 갈아입어. 담배 한 대 피울 동안 기다려 줄게.'};
 /* 강적을 만났을 때의 본모습 */
-const AWK_OF={};for(const l of `duel|leiheng,kimsat,im,silence,gs_shi,gs_liu,gs_xiao,gs_kurocloud
+const AWK_OF={};for(const l of `duel|silvano,gwakmu,leiheng,kimsat,im,silence,gs_shi,gs_liu,gs_xiao,gs_kurocloud
 guard|guido,dongrang,crab,brandm,gs_thumbs,gs_hana,harvest
-hunger|quixote,dulcinea,sancho,cassetti,barber,buffet,docent,souschef
+hunger|laszlo,quixote,dulcinea,sancho,cassetti,barber,buffet,docent,souschef
 mirror|origin,t_yisang,rufo,callisto,conductor,gs_blueecho,gs_argalia
-fury|kromer,midbro,ricardo,matthias,erlking,hindley,gs_redmist,t_rodya
+fury|donato,kromer,midbro,ricardo,matthias,erlking,hindley,gs_redmist,t_rodya
 chain|yoru,ahab,taxman,priest,saihua,couture,gs_warpcrew
 count|timekiller,clock,calendar,warden,boxboss,gs_rcorp,santata
-order|valen,rien,jiamu,gs_indexhigh,gs_index,gs_zena,t_outis
-cloak|wolf,dover,guest,gubo,censor,gs_purple,chicken
-mind|hermann,dongbaek,hohen,apple,t_sinc,t_exam`.split('\n')){const[a,m]=l.split('|');for(const f of m.split(','))AWK_OF[f]=a}
+order|ottavia,valen,rien,jiamu,gs_indexhigh,gs_index,gs_zena,t_outis
+cloak|leandro,wolf,dover,guest,gubo,censor,gs_purple,chicken
+mind|berta,hermann,dongbaek,hohen,apple,t_sinc,t_exam`.split('\n')){const[a,m]=l.split('|');for(const f of m.split(','))AWK_OF[f]=a}
 /* ---- 자리 때문에 갈리는 사건 ---- [사건, 편, 장면]. 그 편의 자리에 앉은 채 사건에 들어서면 첫 장면 다음에 이어진다 */
 const SPLIT=[];
 {let id='',a=[];const end=()=>{if(id)STORY.push('\n:'+id+'\n'+a.join('\n')+'\n')};
@@ -122,7 +122,7 @@ for(const l of `
 #oak street
 !harvest
 광장의 화덕에서 기름 냄새가 났다. 마을 사람들이 내 앞치마를 보고 손뼉을 쳤다.
-웃는 이웃| 요리사가 왔네! 축제에 요리사가 왔어!
+화관지기| 요리사가 왔네! 축제에 요리사가 왔어!
 화덕 옆에 천으로 덮어 둔 것은 장작이 아니었다. 천 밑으로 신발을 신은 발이 나와 있었다.
 ?? 화덕의 불을 끈다 {sp_hard,cred+5}
 ?? “준비가 덜 됐어. 내일 하지.” 하루를 번다 {sp_soft,sus+3}
@@ -139,7 +139,7 @@ N사 이단 심문관| 쥐는 분의 손이 여기 있습니다. 아래로 가�
 #blackbox wing
 !lab
 출입 기록에 내 사번이 이미 있었다. 퇴근 시각이 비어 있었다. 삼 년째.
-퇴근 못 한 사람| 팀장님… 저, 이제 가도 됩니까. 도장만 찍어 주시면 됩니다.
+영업 3팀 사원| 팀장님… 저, 이제 가도 됩니까. 도장만 찍어 주시면 됩니다.
 줄이 복도 끝까지 이어져 있었다. 전부 같은 서류를 들고 있었다.
 ?? 한 장씩 도장을 찍어 준다 {sp_pass,cred+4,pain+3}
 ?? 도장을 통째로 건넨다. “서로 찍어 줘요.” {sp_soft,cred+2,sus+3}

@@ -77,7 +77,7 @@ taxman:{n:'체납 명부',r:'턴이 끝나면 가장 많이 쌓인 죄악 자원
  top(B){const r={...B.res};for(const x of Hp_.att(B)){r[x.k.sin]=(r[x.k.sin]||0)+1;if(x.a.kind=='ego')for(const k in x.u.ego.cost)r[k]-=x.u.ego.cost[k]}return Object.entries(r).sort((a,b)=>b[1]-a[1])[0]},
  now(B){const[k,n]=this.top(B);return{x:`이번 턴 뒤 최다 자원: ${SIN[k][0]} ${n}`,ok:n<=3,v:n<=3?1:Math.max(0,.5-(n-4)*.1),g:[Math.min(n,8),8]}},
  end(B,b){const[k,n]=Object.entries(B.res).sort((a,c)=>c[1]-a[1])[0];if(n>=4){const t=Math.ceil(n/2);B.res[k]-=t;Hp_.heal(b,t*1.2);Hp_.say(B,`${SIN[k][0]} 자원 ${t} 압류`,1)}else{Hp_.frag(B,b,3);Hp_.say(B,'걷을 것이 없다. 다음 턴 취약 3')}}},
-harvest:{n:'기쁨은 먹이',r:'추수제는 기쁨을 먹고 자란다. 정신력 20 이상인 사람의 공격은 30% 약해지고, 0보다 낮은 사람의 공격은 60% 강해진다. 수비한 사람은 슬픔을 떠맡아 정신력이 20 줄어든다.',
+harvest:{n:'기쁨은 먹이',r:'오벨은 기쁨을 먹고 자란다. 정신력 20 이상인 사람의 공격은 30% 약해지고, 0보다 낮은 사람의 공격은 60% 강해진다. 수비한 사람은 슬픔을 떠맡아 정신력이 20 줄어든다.',
  mult:(B,b,s,a,t)=>t===b&&!a.side?a.sp>=20?.7:a.sp<0?1.6:1:1,plan(B){for(const u of Hp_.def(B)){E.sp(u,-20);Hp_.say(B,`${C.josa(u.n,'이','가')} 슬픔을 떠맡았다`)}},
  now(B){const l=Hp_.live(B),h=l.filter(u=>u.sp>=20),d=l.filter(u=>u.sp<0);return{x:`기쁜 사람: ${Hp_.names(h)||'없음'} · 슬픈 사람: ${Hp_.names(d)||'없음'}`,ok:h.length?h.every(u=>Hp_.isDef(B,u))?true:false:true,v:h.length?h.filter(u=>Hp_.isDef(B,u)||B.act[u.uid]&&B.act[u.uid].kind=='ego').length/h.length*.45:.5}}},
 kromer:{n:'못 자국',r:'크로머가 매 턴 한 명에게 못을 박고 노린다. 못이 셋이 되면 이단으로 심판받아 체력 30%를 잃는다. 못 박힌 사람이 직접 크로머와 합해서 이기면 자기 못이 전부 빠지고 크로머가 취약해진다.',
@@ -177,15 +177,15 @@ hermann:{n:'뒤집는 손거울',r:'세 턴마다 헤르만이 거울을 뒤집�
  start(B,b,s){s.n=s.n===undefined||s.n<=1?3:s.n-1;s.w=0},win(B,b,s,W,L){if(L===b)s.w++},
  end(B,b,s){if(s.n!=1||!alive(b))return;const q=Math.min(2,Math.max(1,Hp_.can(B).length));if(s.w>=q||b.stag){s.brk=1;Hp_.frag(B,b,5);Hp_.say(B,'손거울이 깨졌다. 다음 턴 취약 5')}else{for(const u of B.al)if(alive(u)&&u.id!='gregor')u.sp=-u.sp;Hp_.say(B,'거울이 뒤집혔다. 정신력이 뒤바뀐다',1)}},
  now(B,b,s){const p=Hp_.pairs(B,b).length,l=Hp_.live(B),a=Math.round(l.reduce((n,u)=>n+u.sp,0)/l.length);return s.n>1?{x:`뒤집힐 때까지 ${s.n-1}턴 · 평균 정신력 ${a}`,ok:null,v:0,g:[3-s.n,3]}:{x:`이번 턴 끝에 뒤집힌다 · 그녀와의 합 ${p}개 · 평균 정신력 ${a}`,ok:p>=2||a<=0,v:Math.min(1,p/2),g:[2,3]}}},
-conductor:{n:'정원 초과',r:'매 턴 이번 칸의 정원이 방송된다. 공격하는 인원이 정원과 정확히 같으면 검표를 통과해 역무원이 취약해진다. 넘치면 느린 사람부터 내쫓긴다(체력 16%). 남는 사람은 수비로 자리를 비워라.',
+conductor:{n:'정원 초과',r:'매 턴 이번 칸의 정원이 방송된다. 공격하는 인원이 정원과 정확히 같으면 검표를 통과해 역장이 취약해진다. 넘치면 느린 사람부터 내쫓긴다(체력 16%). 남는 사람은 수비로 자리를 비워라.',
  start(B,b,s){s.ps=s.px;s.px=0;const n=Hp_.can(B).filter(u=>u.id!='outis').length;s.n=rint(Math.min(2,n),Math.max(1,n))||1;if(s.n==n&&n>2&&E.rng()<.5)s.n--},
- plan(B,b,s){const l=Hp_.att(B).map(x=>x.u).filter(u=>u.id!='outis').sort((a,b)=>b.cs-a.cs||a.uid-b.uid);if(l.length==s.n){s.px=1;Hp_.frag(B,b,3,1);Hp_.say(B,'검표 통과. 역무원 이번 턴 취약 3')}else for(const u of l.slice(s.n)){Hp_.say(B,`${u.n} 무임승차 적발`,1);Hp_.pct(B,u,16);E.buff(u,'bind',1)}},
+ plan(B,b,s){const l=Hp_.att(B).map(x=>x.u).filter(u=>u.id!='outis').sort((a,b)=>b.cs-a.cs||a.uid-b.uid);if(l.length==s.n){s.px=1;Hp_.frag(B,b,3,1);Hp_.say(B,'검표 통과. 역장 이번 턴 취약 3')}else for(const u of l.slice(s.n)){Hp_.say(B,`${u.n} 무임승차 적발`,1);Hp_.pct(B,u,16);E.buff(u,'bind',1)}},
  now(B,b,s){const n=Hp_.att(B).filter(x=>x.u.id!='outis').length;return{x:`이번 칸 정원 ${s.n}명 · 공격 인원`,ok:n==s.n,v:n==s.n?1:n<s.n?.4:0,g:[n,s.n]}}},
 origin:{n:'같은 몸',r:'원본은 내가 이번 턴에 쓴 기술을 다음 턴 그대로 되풀이한다. 내가 수비하면 원본도 다음 턴 멈춰 서서 무방비가 된다. 두 번 연달아 속지는 않는다. 내가 고르는 기술이 곧 다음 턴의 적이다.',
  start(B,b,s){s.cd=Math.max(0,(s.cd||0)-1);s.x='';s.still=0;const l=B.slots.filter(x=>x.u===b);if(s.k=='def'&&!s.cd){B.slots=B.slots.filter(x=>x.u!==b);Hp_.frag(B,b,3,1);s.cd=3;s.still=1;s.x='원본이 멈춰 섰다. 지금이다'}else if(s.k>=0)for(const x of l){x.si=s.k;x.sk=b.sk[s.k]}},
  plan(B,b,s){const x=Hp_.acts(B).find(x=>x.u.id=='me');s.k=!x||x.a.kind=='say'?undefined:x.a.kind=='def'?'def':x.a.kind=='ego'?2:x.u.hand[+x.a.kind[1]]},
  now(B,b,s){const x=Hp_.acts(B).find(x=>x.u.id=='me');return{x:s.x||(x?x.a.kind=='def'?s.cd>1?`다음 턴 원본은 속지 않는다 (${s.cd-1}턴 뒤 가능)`:'다음 턴 원본이 멈춰 선다':`다음 턴 원본의 기술: ${x.k.ego?b.sk[2].n:x.k.n}`:'내 행동이 다음 턴 원본의 행동이 된다'),ok:x&&x.a.kind=='def'?s.cd<=1:null,v:x&&x.a.kind=='def'&&s.cd<=1&&!s.x?.8:.2}}},
-clock:{n:'되감기',r:'시계는 네 턴마다 모두의 체력을 두 턴 전으로 되감는다. 적도 수감자도, 쓰러진 사람도 돌아온다. 단테만은 되감기지 않는다. 되감는 턴에 시계의 체력을 8% 이상 깎으면 톱니가 걸려 되감기가 취소되고 시계가 흐트러진다.',
+clock:{n:'되감기',r:'콘라트의 시계는 네 턴마다 모두의 체력을 두 턴 전으로 되감는다. 적도 수감자도, 쓰러진 사람도 돌아온다. 단테만은 되감기지 않는다. 되감는 턴에 시계의 체력을 8% 이상 깎으면 톱니가 걸려 되감기가 취소되고 시계가 흐트러진다.',
  start(B,b,s){s.h=s.h||[];s.h.push(Object.fromEntries([...B.al,...B.en].map(u=>[u.uid,u.hp])));s.d=0},hit(B,b,s,a,v,k,d){if(v===b)s.d+=d},
  end(B,b,s){if(B.turn%4||!alive(b))return;if(s.d>=b.max*(Hp_.has(B,'faust')?.05:.08)){b.stag=2;Hp_.say(B,'톱니가 걸렸다. 되감기 취소');return}const o=s.h[Math.max(0,s.h.length-3)];for(const u of [...B.al,...B.en]){if(!o[u.uid]||u.dan)continue;u.hp=o[u.uid];if(u.dead){u.dead=0;u.gone=0;u.stag=0;u.wait=0}}Hp_.say(B,'시계가 두 턴 전으로 돌아갔다',1)},
  now(B,b,s){const n=(4-B.turn%4)%4,d=Hp_.att(B).filter(x=>E.tgtUnit(B,x.a)===b).reduce((n,x)=>n+E.expDmg(B,x.k,x.u,b),0),m=Math.round(b.max*(Hp_.has(B,'faust')?.05:.08));return n?{x:`되감기까지 ${n}턴`,ok:null,v:0,g:[4-n,4]}:{x:`이번 턴 끝에 되감는다 · 막을 피해 ${m} · 예상 ${Math.round(d)}`,ok:d>=m,v:Math.min(1,d/m),g:[4,4]}}}
@@ -227,7 +227,7 @@ warden:{n:'두근거림과 고요',r:'매 턴 한 명은 두근거림(위력 +1,
 couture:{n:'시점 고정',r:'잔느가 매 턴 한 사람만 바라본다. 그 사람은 위력이 1 오르는 대신 잔느에게 받는 피해가 20% 늘어난다.',start(B,b,s){s.t=pick(Hp_.live(B))},pow:(B,b,s,u)=>u===s.t?1:0,mult:(B,b,s,a,t)=>a===b&&t===s.t?1.2:1,now:(B,b,s)=>`시선이 닿은 사람 ${s.t?s.t.n:'없음'}`},
 silence:{n:'푸리오소',r:'검은 침묵이 무기를 아홉 번 쓰면 다음 턴 전부를 한꺼번에 꺼낸다. 그 턴 위력이 4 오른다.',
  start(B,b,s){if(s.n>=9&&canAct(b)){s.n=0;E.buff(b,'pow',4,1);B.msg='아홉 자루가 한꺼번에 펼쳐진다. 푸리오소. 이번 턴 위력 +4'}},end(B,b,s){s.n=(s.n||0)+B.slots.filter(x=>x.u===b).length},now:(B,b,s)=>`쓴 무기 ${Math.min(9,s.n||0)}/9`},
-clock:{n:'맞물린 시간',r:'시계는 받는 피해의 30%를 빌려 간다. 세 턴마다 빌린 만큼을 두 배로 돌려받는다.',
+clock:{n:'맞물린 시간',r:'콘라트의 시계는 받는 피해의 30%를 빌려 간다. 세 턴마다 빌린 만큼을 두 배로 돌려받는다.',
  mult:(B,b,s,a,t)=>t===b?.7:1,hit(B,b,s,a,v,k,d){if(v===b)s.n=(s.n||0)+d*3/7},end(B,b,s){if(B.turn%3==0&&s.n>0&&alive(b)){const d=E.hurt(B,b,s.n*2,{pure:1});E.log(B,{k:'dot',u:b.uid,d,st:'gim'});s.n=0;E.death(B,b)}},now:(B,b,s)=>`빌린 피해 ${Math.round(s.n||0)} · ${(3-B.turn%3)%3||'이번'}${B.turn%3?'턴 뒤':' 턴 끝에'} 정산`}
 };
 /* 인연 있는 수감자가 그 자리에 있으면 규칙이 바뀐다. 이름만 적힌 것은 위의 규칙 안에서 처리한다 */
@@ -272,7 +272,7 @@ const PC={
 gubo:{who:'yisang',n:'그의 소설 이야기',need:3,t:'구보가 줄을 지운 바로 다음 턴',c:(B,b,s)=>!!s.pk,L:['“그 문장, 끝까지 쓴 적 없죠?” 굽은 칼이 반 뼘 내려갔다.','“관찰은 용기가 아니라고, 당신이 쓰려다 지웠잖아요.” 안경 너머의 눈이 흔들렸다.','구보가 수첩을 덮었다. “…오늘은 여기까지 적겠습니다.”']},
 midbro:{who:'rodya',n:'셈을 맞춘다',need:3,t:'빚이 0이고 큰 아우의 체력이 60% 이하일 때',c:(B,b,s)=>!s.d&&b.hp<=b.max*.6,L:['“장부에 줄이 스물일곱. 그 누님은 한 분이었고.” 큰 아우의 손가락이 멈췄다.','“남는 줄은 누가 갚습니까?” 작은 아우들이 서로를 보았다.','큰 아우가 장부를 덮었다. “…셈이 안 맞는 건 이쪽이었군.”']},
 taxman:{who:'rodya',n:'이름을 부른다',need:3,t:'가장 많은 죄악 자원이 3 이하일 때',c:B=>Math.max(...Object.values(B.res))<=3,L:['얼음 장부의 빈칸에 대고 이름을 불렀다. 도끼 자국이 난 머리가 돌아보았다.','로쟈가 세지 못했던 이름들이 하나씩 얼음 속에서 녹았다.','노파가 마지막 줄에 제 이름을 적었다. 그러고는 펜을 내려놓았다.']},
-harvest:{who:'yisang',n:'슬픔을 돌려준다',need:3,t:'정신력 20 이상인 사람이 없고 추수제의 체력이 60% 이하일 때',c:(B,b)=>!Hp_.live(B).some(u=>u.sp>=20)&&b.hp<=b.max*.6,L:['“웃지 않아도 돼요.” 맨 위의 얼굴 하나가 울기 시작했다.','울음이 가지를 타고 번졌다. 저마다 제 것이었던 표정을 찾아갔다.','마흔네 개의 얼굴이 한꺼번에 울었다. 엉긴 가지가 스르르 풀렸다.']},
+harvest:{who:'yisang',n:'슬픔을 돌려준다',need:3,t:'정신력 20 이상인 사람이 없고 오벨의 체력이 60% 이하일 때',c:(B,b)=>!Hp_.live(B).some(u=>u.sp>=20)&&b.hp<=b.max*.6,L:['“웃지 않아도 돼요.” 맨 위의 얼굴 하나가 울기 시작했다.','울음이 가지를 타고 번졌다. 저마다 제 것이었던 표정을 찾아갔다.','마흔네 개의 얼굴이 한꺼번에 울었다. 엉긴 가지가 스르르 풀렸다.']},
 dongbaek:{who:'yisang',n:'아홉이던 시절',need:3,t:'지난 턴에 꽃을 돌려보냈을 때',c:(B,b,s)=>!!s.pk,L:['“그 폭죽, 색이 없었지요.” 동백의 손끝에서 꽃잎이 멈췄다.','“부수려는 게 기술입니까, 그날입니까.” 그가 처음으로 이상 쪽을 보았다.','동백이 꽃을 제 옷깃에 꽂았다. “…말로 하면 되는 거였어? 우리, 진짜 멍청했네.”']},
 dongrang:{who:'yisang',n:'누렁이',need:3,t:'동랑의 공허가 2 이상일 때',c:B=>(B.g.o.n||0)>=2,L:['“누렁이를 살릴 때는 무엇을 바랐습니까?” 울타리 하나가 저절로 넘어갔다.','“아직 기다리고 있을 거예요.” 동랑이 웃다가 말았다. “못 알아볼 텐데.”','“…아무것도 안 바랐어. 그래도 괜찮은 세상인 줄 알았거든.” 동랑이 울타리에 등을 기댔다.']},
 erlking:{who:'heath',n:'그 애가 한 말',need:3,t:'사냥감을 놓친 다음 턴',c:(B,b,s)=>!!s.pk,L:['“그 애한테 물어봤어요? 당신이 없으면 웃겠냐고?” 사냥 나팔이 멎었다.','“모든 세계에서 똑같이 대답했을걸요. 우산을 버리고서.” 유령들이 걸음을 늦췄다.','마왕이 부러진 방망이를 내려다보았다. 자기 것과 똑같은 테이프가 감겨 있었다.']},
@@ -282,7 +282,7 @@ jiamu:{who:'honglu',n:'싫다고 말한다',need:3,t:'말대꾸가 통한 뒤 �
 yoru:{who:'ryoshu',n:'실의 반대쪽 끝',need:3,t:'아무도 실에 걸려 있지 않은 턴',c:(B,b,s)=>!s.t&&B.turn>2,L:['“그 실의 반대쪽 끝, 누가 쥐고 있는지 보입니까?” 붉은 실이 한 가닥 느슨해졌다.','료슈가 칼집을 내렸다. “하나, 둘, 셋… 숫자 세면서 기다리라고 한 건 나다.” 흥얼거림이 끊겼다.','“…엄마는, 돌아오지 않는다고 했어.” “왔다. 늦었지만.” 겹쳐 있던 잔상들이 하나둘 주저앉았다.']},
 silence:{who:'faust',n:'다음 장을 읽는다',need:3,t:'지금 자세의 약점을 때린 다음 턴',c:(B,b,s)=>!!s.pk,L:['책장 위의 이름을 소리 내어 읽었다. 장갑 하나가 바닥에 떨어졌다.','“그건 그거고, 하면서 넘긴 장이 여기예요.” 롤랑이 난간 위에서 숨을 멈췄다.','검은 침묵의 책이 스스로 덮였다. 마지막 장에는 아홉 번째 저녁 식사가 적혀 있었다.']},
 hermann:{who:'gregor',n:'제일 나은 엄마',need:3,t:'손거울이 한 번 깨진 뒤',c:(B,b,s)=>!!s.brk,L:['“여섯 번째 거울의 당신은 아들 이름을 불렀어요. 번호 말고.” 헤르만의 손이 멈췄다.','“전부 부수면 그 사람도 없어져요. 당신이 되고 싶었던 사람이요.”','헤르만이 깨진 손거울을 주워 소매로 닦았다. 거기에는 아무도 비치지 않았다.']},
-conductor:{who:'outis',n:'표를 보인다',need:3,t:'검표를 통과한 다음 턴',c:(B,b,s)=>!!s.ps,L:['주머니를 뒤집어 보였다. 표는 없고 버스 배지가 있었다. 역무원이 그것을 오래 들여다보았다.','“좌석이 열둘이면, 서서 갈게요.” 얼굴 없는 얼굴이 기울었다.','역무원이 명단 아래에 줄 하나를 더 그었다. 펀치 소리가 났다. 찰칵.']},
+conductor:{who:'outis',n:'표를 보인다',need:3,t:'검표를 통과한 다음 턴',c:(B,b,s)=>!!s.ps,L:['주머니를 뒤집어 보였다. 표는 없고 버스 배지가 있었다. 역장이 그것을 오래 들여다보았다.','“좌석이 열둘이면, 서서 갈게요.” 얼굴 없는 얼굴이 기울었다.','역장이 명단 아래에 줄 하나를 더 그었다. 펀치 소리가 났다. 찰칵.']},
 origin:{who:'',n:'내 이름을 부른다',need:2,t:'원본이 멈춰 선 턴',c:(B,b,s)=>!!s.still,L:['멈춰 선 그에게 내 진짜 이름을 말했다. 그가 처음 듣는 이름이었다.','“네 자리였던 거 알아. 그래서 따뜻하게 해 뒀어.” 그가 무기를 내렸다.']}
 };
 E.pcNeed=B=>{const p=B.g&&PC[B.g.k];return p?p.need-(p.who&&Hp_.has(B,p.who)?1:0):0};

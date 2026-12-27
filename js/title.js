@@ -75,7 +75,7 @@ uijeong|S사
 hermann|N사
 gubo|N사 신구인회
 judge|N사 사법부
-valen|거미집 엄지 아비
+valen|bona_head=엄지 언더보스;거미집 엄지 아비
 lucio|거미집 엄지 제자
 leiheng|엄지 카포
 rien|거미집 검지 아비
@@ -149,10 +149,21 @@ yunseul|K사 눈물 여과공
 orso|피쿼드호 요리사
 rowen|워더링하이츠 하녀
 nina|라만차랜드 매표원
-seol|홍루의 대역`.split('\n')){const[k,t]=l.split('|');if(!PPL[k])throw Error('직책 '+k);TITLE[k]=t.split(';').map(x=>x.includes('=')?x.split('='):['',x])}
+seol|홍루의 대역
+silvano|보냐텔리 가문 검술 스승
+leandro|보냐텔리 가문 후계
+ottavia|엄지 언더보스
+donato|중지 전 작은 형님
+ilona|중지 큰 누님
+marguerite|라만차랜드 유가족 대표
+laszlo|혈귀 장로
+berta|xu_boss_seen=구더기 왕자;병원 세탁부
+flavio|구 G사 군의관
+gwakmu|좌의정 호위무사
+mungyeom|좌의정댁 서리`.split('\n')){const[k,t]=l.split('|');if(!PPL[k])throw Error('직책 '+k);TITLE[k]=t.split(';').map(x=>x.includes('=')?x.split('='):['',x])}
 C.ttl=(G,k)=>{const l=TITLE[k];if(!l)return'';const x=l.find(([c])=>C.test(G,c));return x?x[1]:''};
 /* 대본 이름으로 찾는다. 별명으로 부른 이름(은둔자, 간수…)에는 정체가 새지 않게 붙이지 않는다 */
-C.ttlN=(G,n)=>{const k=whoKey(n);return k&&PPL[k]&&(PPL[k].n==n||n=='브누아')?C.ttl(G,k):''};
+C.ttlN=(G,n)=>{const k=whoKey(n);return k&&PPL[k]&&(PPL[k].n==n||n=='브누아'||PPL[k].oc&&PPL[k].n.startsWith(n+' '))?C.ttl(G,k):''};
 C.full=(G,n)=>{const t=C.ttlN(G,n);return t?t+' '+n:n};
 /* 이름표: 작은 글씨 직책과 이름. e 는 화면 쪽의 글자 처리 */
 C.tag=(G,n,e)=>{const t=C.ttlN(G,n);return(t?`<small class="ttl">${e(t)}</small> `:'')+e(n)};

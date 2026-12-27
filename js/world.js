@@ -48,7 +48,7 @@ const PPL={
 const nB=(n,foes,l=0,o)=>({t:'bt',n,foes,l,...o}),nE=(n,sc,o)=>({t:'ev',n,sc,...o}),nR={t:'rest',n:'정비'},nS={t:'shard',n:'깨진 거울'},nX=(n,foes,l,pre,post,o)=>({t:'boss',n,foes,l,pre,post,...o});
 /* canon=원작. open~due=일어나는 날. lv=적 레벨 범위. who=거들어 줄 수감자. miss=우리 없이 끝났을 때 */
 const ARC={
- pro:{x:1,r:'d4',n:'서장',s:'검은 숲',bg:'forest',open:0,due:0,days:0,lv:[1,2],intro:'p1',cols:[[nB('추적자들',['hunter','crossbow'],0,{real:1})],[nE('시계의 물음','p_clock'),nE('낯선 주머니','p_body')],[nB('숲의 포위',['hunter','hunter','crossbow']),nR],[nX('늑대',['wolf','hunter'],1,'p_boss','p_end')]]},
+ pro:{x:1,r:'d4',n:'서장',s:'검은 숲',bg:'forest',open:0,due:0,days:0,lv:[1,2],intro:'p1',cols:[[nB('보냐텔리의 사냥꾼들',['hunter','crossbow'],0,{real:1})],[nE('시계의 물음','p_clock'),nE('낯선 주머니','p_body')],[nB('숲의 포위',['hunter','hunter','crossbow']),nR],[nX('늑대',['wolf','hunter'],1,'p_boss','p_end')]]},
  d02:{canon:1,r:'d4',n:'버려진 지부',s:'D-02의 세 안내인',bg:'ruin',open:1,due:9,days:2,lv:[2,9],who:'gregor',intro:'c1_in',
   pitch:'안내인이 셋인데 오늘 가면 셋 다 볼 수 있어요. 며칠 늦으면 한 명만 남습니다.',react:'옛 직장 냄새 나는 데라며? 나야 익숙하지.',know:'아야는 흑단여왕의 사과에, 유리는 황금빛의 사과에 죽는다. 홉킨스는 독가스 속에 우리를 버린다. 가지는 헤르만이 가져간다.',
   miss:'4구의 폐허가 조용해졌다. 해결사 셋이 들어가 한 명만 나왔고, 그 한 명은 방독면을 쓰고 있었다. 가지는 군복 코트의 여자가 가져갔다.',missfx:'own:hermann,dead:yuri,dead:aya,gone:hopkins',
@@ -60,11 +60,11 @@ const ARC={
  casino:{canon:1,r:'d10',n:'소망 스티커',s:'10구의 카지노',bg:'casino',open:3,due:20,days:3,lv:[3,11],who:'rodya',intro:'k_in',
   pitch:'도박에서 이겨야 내려가는 지부입니다. 답은 제가 압니다. 로쟈 씨가 웃기만 하면 돼요.',react:'도박? 진짜? 회사 돈으로? 나 여기서 뼈 묻을래~',know:'로쟈가 소망 스티커를 가진 척해서 이긴다. 지하에 얼음성이 자라고, 성이 일어서고, 소냐가 막아 준다.',
   miss:'10구의 카지노가 하룻밤 사이에 얼었다. 가지는 하얀 머리의 유로지비를 거쳐 헤르만에게 갔다. 딜러 하나가 카드를 떨어뜨렸다고 한다.',missfx:'own:hermann,dead:maro',
-  cols:[[nE('원탁','k_game')],[nX('마리아치',['mariachi','mariachi','mariachi'],0,'k_aida',null,{aid:['muk']})],[nE('얼음성','k_deep')],[nB('다시 일어난 이웃',['icefolk','icefolk']),nR],[nX('도끼 자국의 노파',['taxman'],2,'k_boss','k_end',{aid:['sonya','aya']})]]},
+  cols:[[nE('원탁','k_game')],[nX('마리아치',['mariachi','mariachi','mariachi'],0,'k_aida',null,{aid:['muk']})],[nE('얼음성','k_deep')],[nB('다시 일어난 이웃',['icefolk','icefolk']),nR],[nX('악덕 세금 수탈자',['taxman'],2,'k_boss','k_end',{aid:['sonya','aya']})]]},
  oak:{r:'d11',n:'떡갈나무 마을',s:'아무도 울지 않는 축제',bg:'harvest',open:5,due:22,days:3,lv:[3,11],who:'yisang',intro:'o_in',
   pitch:'우리 임무가 아닙니다. 하지만 아이가 하나 있어요. 달이 차면 제물이 됩니다.',react:'아무도 울지 않는 마을이라… 그보다 큰 울음은 없겠구료.',know:'탐정 모제스가 지하실 문을 너무 늦게 여는 이야기. 그날의 제물은 듀이다.',news:'11구 외곽의 마을이 축제를 연다. 초대장에 “슬픔을 가져오세요”라고 적혀 있다.',
   miss:'떡갈나무 마을의 축제가 무사히 끝났다. 모두 웃으며 돌아갔다. 탐정 한 명만 화관 하나를 들고 오래 서 있었다.',missfx:'dead:dewey,met:moses',
-  cols:[[nE('촛불과 상자','o_feast')],[nB('웃는 이웃',['villager','villager','villager'],0,{if:'!o_self'}),nS],[nX('추수제',['harvest'],1,'o_boss','o_end',{aid:['yuri','muk']})]]},
+  cols:[[nE('촛불과 상자','o_feast')],[nB('화관지기들',['villager','villager','villager'],0,{if:'!o_self'}),nS],[nX('촌장 오벨',['harvest'],1,'o_boss','o_end',{aid:['yuri','muk']})]]},
  calw:{canon:1,r:'d11',n:'칼프의 성탄절',s:'열쇠를 훔친 아이',bg:'calw',open:8,due:31,days:3,lv:[4,12],who:'sinclair',intro:'a_in',
   pitch:'싱클레어 씨 집입니다. 스물셋째 날 전에 가야 합니다. 그날 문이 하나 열리고, 사람이 하나 못 박혀요.',react:'제, 제가 가자고 말하려고 했어요. …사실은, 가기 싫다고 말하려고 했어요.',know:'검문소에서 돈키호테가 사고를 친다. 에피가 장대에 꽂히고, 크로머가 가지와 공명하고, 데미안이 끝낸다.',
   miss:'칼프에서 사람 소리가 사라졌다. 헤르만의 군대가 지하실의 가지를 파내 갔다. 싱클레어는 그날부터 창가에 앉지 않는다.',missfx:'own:hermann,dead:effie,dead:beck,trust.sinclair-2',
@@ -72,7 +72,7 @@ const ARC={
  blackbox:{r:'d14',n:'검은 상자',s:'퇴근하지 않는 회사',bg:'street',open:14,due:42,days:2,lv:[4,15],who:'meur',intro:'m_in',
   pitch:'14구에 아무도 퇴근하지 않는 회사가 있습니다. 검은 상자 때문이에요. 다섯 시간 안에 나와야 하고요.',react:'여섯 시간을 넘기면 제가 체포됩니다. 참고하십시오.',know:'에즈라가 뒤틀리고, 모제스가 연기를 다 쓴다. 배후는 디아스.',news:'14구의 어느 회사가 석 달째 야근 중이라고 한다. 불평하는 사람이 한 명도 없다.',
   miss:'14구의 회사가 하룻밤에 비었다. 결재 도장만 남아 있었다. 탐정은 조수를 업고 나왔고, 그 뒤로 숨을 크게 쉬지 못한다.',missfx:'hurt:moses,dead:juli',
-  cols:[[nE('가면 앞의 에즈라','m_ezra')],[nB('회의실',['clerk','clerk','clerk']),nR],[nX('결재 도장',['boxboss'],1,'m_boss','m_end',{aid:['dewey','moses']})]]},
+  cols:[[nE('가면 앞의 에즈라','m_ezra')],[nB('회의실',['clerk','clerk','clerk']),nR],[nX('사장 권태영',['boxboss'],1,'m_boss','m_end',{aid:['dewey','moses']})]]},
  kcorp:{canon:1,r:'d11',n:'눈물 공장',s:'아홉의 친구',bg:'lab',open:11,due:37,days:3,lv:[5,15],who:'yisang',intro:'g_in',
   pitch:'K사 연구소입니다. 이상 씨 친구가 둘 있고, 하루에 둘 다 죽습니다.',react:'…그대는 참으로 고요한 목소리로 무거운 말을 하는구료.',know:'슈렌느가 베이고, 삼조가 통에 뛰어들고, 동랑이 동백을 찌른다. 이상의 기억 속에서 동랑이 무너진다.',
   miss:'K사 연구소 감상실에 노란 꽃잎이 쌓였다. 동랑은 최우수상을 한 번 더 받고, 다음 날 울타리 안에서 발견되었다. 가지는 K사가 보관하다 헤르만에게 팔았다.',missfx:'own:hermann,dead:dongbaek,dead:dongrang,dead:yunseul,dead:samjo,trust.yisang-2',
@@ -96,7 +96,7 @@ const ARC={
  ring:{r:'d22',n:'약지의 회랑',s:'아직 덜 마른 그림',bg:'ring',open:30,due:80,days:4,lv:[9,20],who:'faust',intro:'r_in',risk:5,c:'trust.vergil>=2',
   pitch:'베르길리우스 씨. 지시서 얘기 아닙니다. 라피스 얘기예요.',react:'계약에 명시된 시점보다 이릅니다. 파우스트는… 반대하지 않겠습니다.',know:'원작에는 없다. 파우스트가 언젠가 돌려주겠다고 한 약속만 있다.',news:'22구의 미술관이 새 연작을 건다. 제목은 〈카론〉이다.',
   miss:'22구의 전시가 끝났다. 그림은 전부 팔렸다. 베르길리우스는 하루 동안 말이 없었고, 카론은 하루 동안 콧노래를 불렀다.',missfx:'gone:lapis,trust.vergil-1',
-  cols:[[nE('고아원 연작','r_hall')],[nB('경매장',['painter','clerk','painter'],0,{if:'!r_path'}),nS],[nR],[nX('약지 도슨트',['docent'],2,'r_boss','r_end',{aid:['pwie','dul','lucio','araya','father','pip']})]]},
+  cols:[[nE('고아원 연작','r_hall')],[nB('경매장',['painter','clerk','painter'],0,{if:'!r_path'}),nS],[nR],[nX('도슨트 세라핀',['docent'],2,'r_boss','r_end',{aid:['pwie','dul','lucio','araya','father','pip']})]]},
  spider:{canon:1,r:'hq',n:'거미집',s:'시작과 끝이 맞닿은 실',bg:'hq',open:42,due:70,days:3,lv:[10,21],who:'ryoshu',intro:'s_in',
   pitch:'본사가 습격당합니다. 료슈 씨의… 가족들이요.',react:'거.뜯. …거미줄은 뜯어낸다. 전부.',know:'가지를 도둑맞고, 료슈는 딸을 구하고 딸을 잊는다. 루치오가 그레고르의 손에 죽는다.',news:'본사의 정기 연락이 끊겼다.',
   miss:'본사의 불이 꺼졌다 켜졌다. 연구원의 절반이 돌아오지 않았고, 모아 둔 가지 하나가 뜯겨 나갔다. 료슈는 가끔 허공에 대고 누구냐고 묻는다.',missfx:'own:finger,dead:lucio,gone:araya,trust.ryoshu-2',
@@ -108,7 +108,7 @@ const ARC={
  library:{r:'out',n:'외곽의 도서관',s:'돌려보내는 책',bg:'library',open:46,due:85,days:4,lv:[11,21],who:'faust',intro:'b_in',risk:5,
   pitch:'도시 밖으로 나갑니다. 책이 된 사람들을 돌려보내는 도서관이 있어요.',react:'게젤샤프트가 접근을 금지한 유일한 책장입니다. 파우스트의 심박이 다소 높습니다.',know:'다른 이야기의 끝. 앤젤라는 도서관째로 추방되었고, 롤랑은 남았다.',news:'외곽에서 돌아온 사람이 있다. 자기가 책이었다고 한다.',
   miss:'외곽의 불빛이 한 번 크게 깜빡이고 멀어졌다. 초대장 한 장이 버스 앞유리에 붙어 있다가, 기한이 지나 백지가 되었다.',missfx:'',
-  cols:[[nE('서가 사이','b_shelf')],[nB('날아오르는 책',['book','book','book']),nS],[nX('검은 침묵 롤랑',['silence'],2,'b_boss','b_end',{aid:['juli','cathy','rowen','nelly','pwie','lapis']})]]},
+  cols:[[nE('서가 사이','b_shelf')],[nB('책이 되다 만 손님들',['book','book','book']),nS],[nX('검은 침묵 롤랑',['silence'],2,'b_boss','b_end',{aid:['juli','cathy','rowen','nelly','pwie','lapis']})]]},
  hermann:{r:'d12',n:'헤르만의 빵집',s:'열네 번째 가마',bg:'oven',open:45,due:86,days:3,lv:[11,21],who:'gregor',intro:'e_in',risk:5,
   pitch:'제가 만들어진 곳입니다. …네, 지금 그렇게 말했습니다. 가서 끄고 와야 해요.',react:'어머니 집에 가자는 얘기를 그렇게 하는 사람은 처음 보네.',know:'원작에 없다. 이 몸이 구워진 자리다.',news:'12구의 폐허에서 빵 냄새가 난다는 신고가 들어왔다.',
   miss:'12구의 굴뚝에서 연기가 두 번 올랐다. 열여섯 번째와 열일곱 번째. 명준을 봤다는 사람이 있는데, 이름을 불러도 돌아보지 않았다고 한다.',missfx:'own:hermann,gone:doh,sus+10',
@@ -116,7 +116,7 @@ const ARC={
  station:{r:'hid',n:'열두 개의 좌석',s:'원작에 없는 역',bg:'station',open:26,due:88,days:2,lv:[8,21],who:'ishmael',intro:'c2_in',
   pitch:'여기는… 저도 모릅니다. 회색 점이 보여요. 저한테만 보이는 것 같고요.',react:'모르는 데를 가자는 거네요. 처음으로 솔직해서 마음에 들어요.',know:'아무것도 모른다.',news:'지도에 회색 점이 하나 생겼다. 나에게만 보인다.',
   miss:'지도에서 회색 점이 사라졌다. 그날 밤 꿈에 안내 방송이 나왔다. “기다리던 손님은 오지 않았습니다.”',missfx:'sus+10',
-  cols:[[nB('비친 순찰',['mblade','mclean']),nE('매표소','c2_ticket')],[nE('거울 회랑','c2_mirror')],[nR],[nX('얼굴 없는 역무원',['conductor'],2,'c2_conductor','c2_confess',{aid:['rowen','nelly','yuri','cathy']})]]},
+  cols:[[nB('비친 순찰',['mblade','mclean']),nE('매표소','c2_ticket')],[nE('거울 회랑','c2_mirror')],[nR],[nX('역장 이그나츠',['conductor'],2,'c2_conductor','c2_confess',{aid:['rowen','nelly','yuri','cathy']})]]},
  fin:{x:1,r:'hid',n:'마지막 날',s:'새벽 네 시',bg:'station',open:90,due:99,days:0,lv:[11,21],who:'faust',intro:'f_in',pitch:'',cols:[[nX('헤르만',['hermann','dough'],2,'f_herm','f_hend',{aid:['lucio','doh','pwie','moses','library','queequeg','lapis','father','dongrang','ire']})],[nE('뜯긴 스무 장','c2_name')],[nR],[nX('14번의 원본',['origin'],2,'c2_boss','c2_end')]]}
 };
 /* 길에서 만나는 일: [장면, 조건, 인물의 뒷이야기인가] */

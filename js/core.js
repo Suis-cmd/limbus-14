@@ -227,7 +227,7 @@ C.ours=G=>C.owned(G,'us');
 C.own=(G,a,w)=>{if(a)G.own[a]=w};
 C.dist=(a,b)=>{if(a==b)return 0;const p=REG[a],q=REG[b];return clamp(Math.round(Math.hypot(p.x-q.x,(p.y-q.y)*.8)/19),1,4)};
 C.due=(G,id)=>ARC[id].due-(G.shift[id]||0);
-C.state=(G,id)=>{const a=ARC[id];return G.done[id]?G.done[id]:G.day<a.open||a.c&&!C.test(G,a.c)?'wait':G.day>C.due(G,id)?'miss':'open'};
+C.state=(G,id)=>{const a=ARC[id];return G.done[id]?G.done[id]:G.day<a.open||a.iff&&!G.flags['if_'+id]||a.c&&!C.test(G,a.c)?'wait':G.day>C.due(G,id)?'miss':'open'};
 C.openArcs=(G,r)=>Object.keys(ARC).filter(k=>(!r||ARC[k].r==r)&&!ARC[k].x&&C.state(G,k)=='open');
 /* 베르길리우스가 받은 지시: 기한이 가장 가까운 원작 임무 */
 C.order=G=>C.openArcs(G).filter(k=>ARC[k].canon).sort((a,b)=>C.due(G,a)-C.due(G,b))[0]||null;
@@ -236,7 +236,14 @@ C.acc=G=>clamp(100-G.dev*4,10,100);
 C.drift=G=>{const n=G.dev>=18?3:G.dev>=11?2:G.dev>=5?1:0;while((G.cnt.drift||0)<n){G.cnt.drift=(G.cnt.drift||0)+1;for(const k in ARC){const a=ARC[k];if(a.x||G.done[k]||k==G.arc)continue;const h=(k.length*7+k.charCodeAt(0)*3+G.cnt.drift*5)%4,room=C.due(G,k)-Math.max(a.open+6,G.day+4);G.shift[k]=(G.shift[k]||0)+clamp(h,0,Math.max(0,room))}}};
 C.tell=(G,x)=>{G.news.push({d:G.day,x});if(G.news.length>60)G.news.shift()};
 /* 하루씩 넘기며, 기한이 지난 사건은 우리 없이 끝난다 */
-C.pass=(G,n)=>{for(let i=0;i<n;i++){if(G.fin)return;G.day++;G.ap=3;C.stainDay(G);for(const k in ARC){const a=ARC[k];if(a.x)continue;if(G.day==a.open&&a.news&&!G.done[k]&&C.test(G,a.c))C.tell(G,C.text(G,a.news));if(k!=G.arc&&!G.done[k]&&G.day>C.due(G,k)&&C.test(G,a.c)){G.done[k]='miss';const ar=G.arc;G.arc=k;C.apply(G,a.missfx);G.arc=ar;C.tell(G,C.text(G,a.miss))}}}};
+/* 갈림 사건은 한꺼번에 셋까지만 열린다. 먼저 끝나거나 지나간 자리에 다음 것이 들어온다. 열린 날부터 스무 날(늦어도 여든여덟째 날)이 마감이고,
+   조건이 맞아도 자리가 없어 못 열린 것은 놓친 것으로 치지 않는다. 차례는 회차마다 다르다 */
+C.IFMAX=3;
+C.iff=G=>{const l=Object.keys(ARC).filter(k=>ARC[k].iff),on=k=>G.flags['if_'+k],n=l.filter(k=>on(k)&&C.state(G,k)=='open').length;
+ const w=l.filter(k=>!on(k)&&!G.done[k]&&G.day>=ARC[k].open&&G.day<=ARC[k].due&&C.test(G,ARC[k].c));if(!w.length||n>=C.IFMAX)return;
+ const o=k=>(ARC[k].top?0:1e3)+(l.indexOf(k)*7+(G.loop||0)*11+(G.name||'').length*5)%l.length;w.sort((a,b)=>o(a)-o(b));
+ for(const k of w.slice(0,C.IFMAX-n)){G.flags['if_'+k]=1;G.shift[k]=(G.shift[k]||0)+ARC[k].due-Math.min(88,G.day+20);if(ARC[k].news)C.tell(G,C.text(G,ARC[k].news))}};
+C.pass=(G,n)=>{for(let i=0;i<n;i++){if(G.fin)return;G.day++;G.ap=3;C.stainDay(G);C.iff(G);for(const k in ARC){const a=ARC[k];if(a.x)continue;if(!a.iff&&G.day==a.open&&a.news&&!G.done[k]&&C.test(G,a.c))C.tell(G,C.text(G,a.news));if(k!=G.arc&&!G.done[k]&&G.day>C.due(G,k)&&(!a.iff||G.flags['if_'+k])&&C.test(G,a.c)){G.done[k]='miss';const ar=G.arc;G.arc=k;C.apply(G,a.missfx);G.arc=ar;C.tell(G,C.text(G,a.miss))}}}};
 C.rest=(G,h=.4,p=4)=>{for(const k of['me','dante',...Object.keys(SINNER)]){const c=C.cond(G,k);c.hp=Math.min(1,c.hp+h);c.sp=clamp(c.sp+10,-45,45)}G.pain=Math.max(0,G.pain-p)};
 /* 노드의 실제 레벨: 사건의 최소와 최대 안에서 내 레벨을 따라간다 */
 C.lv=(G,n)=>{const a=G.run||G.tl?[1,21]:(ARC[G.arc]||{lv:[1,21]}).lv;return clamp(G.lv+(G.tl?0:G.diff<2&&!G.run?Math.min(n.l||0,G.lv<10?n.l||0:1):n.l||0),a[0],a[1])};
