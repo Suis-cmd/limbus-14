@@ -7,7 +7,7 @@ const L = A.look, PARTS = { idle: '서기', atk: '공격', hurt: '피격' }, OWN
 const ART0 = {}; for (const k in BUS) ART0[k] = BUS[k]; for (const k in IDART) if (IDN[k]) ART0['id_' + k] = IDART[k]; for (const k in PEOP) ART0[k] = PEOP[k]; for (const o of [MINEJ, MINEF]) for (const k in o) if (MIRROR[k.slice(3)]) ART0[k] = o[k];
 const BASE = k => CREW[k] || ART0[k] && ART0[k].u, isBase = k => !!ART0[k] && !!Slot.raw[k] && Slot.raw[k].idle == ART0[k].u;
 /* 이름만 다른 같은 사람은 자기 그림이 없을 때 그 사람의 그림을 쓴다 */
-const SAME = { t_yisang: 'yisang', t_rodya: 'rodya', t_sinc: 'sinclair', t_outis: 'outis', couture: 'jeanne', silence: 'roland' }, whose = k => k && (k.startsWith('id_') ? IDN[k.slice(3)].w : SAME[k]);
+const SAME = { t_yisang: 'yisang', t_rodya: 'rodya', t_sinc: 'sinclair', t_outis: 'outis', couture: 'jeanne', silence: 'roland', ab_doomcal: 'calendar' }, whose = k => k && (k.startsWith('id_') ? IDN[k.slice(3)].w : SAME[k]);
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 /* 장면에만 서는 사람들. 이름표가 따로 없어 여기서 붙인다 */
 const ONLY = { vergil: '베르길리우스', charon: '카론', carmen: '카르멘', asea: '아세아', bluelady: '푸른 여인', sode: '소드' };
@@ -78,6 +78,8 @@ const letter = (im, l, rev) => { const c = mk(im.width, im.height), g = c.getCon
 Px.get = (l, pose = 'idle0', face = 1) => { const s = src(l); if (!s && !l.doll) return get0(l, pose); const q = s ? s.id + '|' + pose : pose + '|' + (face < 0) + JSON.stringify(l); let c = cache.get(q); if (!c) { c = s ? draw({ ...s.s, flip: s.cf.flip }, pose) : letter(get0(l, pose), l, face < 0); cache.set(q, c); if (cache.size > 700) cache.delete(cache.keys().next().value); } return c; };
 /* 누르는 자리와 머리 위 표시가 쓰는 키 */
 Slot.tall = l => { const s = !l.frm && src(l); return s ? Math.min(100, s.s.idle.height - (s.s.idle.pt || 0)) : 0; };
+/* 말을 탄 강적처럼 폭이 넓은 그림은 큰 몸집의 자리를 준다 */
+const big0 = A.big; A.big = id => { if (big0(id)) return true; const l = FOE[id] && L[FOE[id].look || id], s = l && !l.frm && src(l); return !!s && s.s.idle.width > 104; };
 Px.foot = l => lk(l.k) || l.frm || lk(whose(l.k)) ? F : foot0(l);
 const bust0 = A.bust, bs = new Map(); A.bust = (l, cls = '') => { const s = src(l); if (!s && !l.doll) return bust0(l, cls); const q = s ? s.id : JSON.stringify(l); if (!bs.has(q)) { const im = Px.get(l), h = im.head, e = s && s.s.idle, fc = e && e.fc, fz = fc && (e.fz || 1); bs.set(q, (fc ? Px.crop(im, Math.round(F[0] + (s.cf.flip ? -1 : 1) * (fc[0] - e.ax) - 35 * fz - (e.pt ? 18 : 0)), Math.round(F[1] - e.height + fc[1] - 35 * fz - (e.pt ? 26 : 0)), Math.round(70 * fz) + (e.pt ? 44 : 0), Math.round(67 * fz) + (e.pt ? 40 : 0)) : l.frm && !lk(l.k) ? Px.crop(im, F[0] - 46, F[1] - 88, 92, 88) : Px.crop(im, h[0] - 25, h[1] - 24, 50, 48)).toDataURL()); } return `<img class="bust px ${cls}" alt="" src="${bs.get(q)}">`; };
 
