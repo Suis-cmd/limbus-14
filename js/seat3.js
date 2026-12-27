@@ -19,7 +19,7 @@ nbig|N사 큰 망치|ncorp|ncorp|3|bleed|hammer|army|#e2dacb|#c9d2d8|wrath,pride
 soldato2|엄지 솔다토 II|thumb|thumb|2|burn|spear|fur|#5a1c22|#e8bd55|pride,lust,wrath|r:|솔다토로 순서를 틀리지 않는다.|엄지에서 솔다토보다 한 계급 높은 병사. 예의와 서열을 목숨처럼 지킨다.|탄환 배급;dmg=.08;first:burn:2:1,win:burn:1:1||정중한 총검;3;hit:burn:1:1,last:frag:1|두 줄의 예의;hit:burn:4:2|윗분께는 모자를 벗고, 버릇없는 놈에게는 총을 겨눈다. 그게 엄지의 예의입니다.|heath:모자 똑바로 써. …야, 내가 왜 이런 말을 하고 있냐. 그 동네 놈들 보면 옮는다니까.
 proxy|검지 대행자|index|index|3|sink|great|cape|#e2dacb|#4aa3c9|gloom,sloth,pride|r:|수행자로 이유를 묻지 않고 따른다.|남에게 내려진 지령까지 대신 행하는 검지의 간부. 쇠사슬로 묶인 검을 쓴다.|봉해 둔 검;dmg=.08,clash=1;first:sink:3:1,win:sink:1:1||봉인 해제;3;hit:sink:2:1,if:sink:6:5|대행;hit:sink:5:2,last:frag:2|이 검은 필요할 때만 사슬이 풀려요. 언제 필요한지는 저도 몰라요.|yisang:남이 적은 글을 대신 행하는구려. 그대가 정말 하고 싶은 일은 무엇이오?
 maestro|약지 마에스트로|ring|ring|5|rupture|spear|worn|#2b2a33|#ec7a34|lust,envy,pride|r:|도슨트로 남의 작품을 끝까지 설명한다.|약지에서 작품을 만드는 가장 높은 예술가. 무엇을 만들든 다들 작품이라고 부른다.|완성을 미루는 손;dmg=.14;win:rupture:3:1,turn:?rupture:2:1|빈 캔버스;;turn:@sp:-3|점 하나;3;hit:rupture:4:1,if:rupture:8:6|무제;hit:rupture:8:3,last:frag:2|좋은 작품은 많이 봤어. 그런데 완성됐다고 느낀 건 아직 하나도 없어.|ryoshu:그림이 말이 없군. …드.디.어. 볼 만해졌다.
-rabbitcap|R사 제4무리 토끼팀 팀장|rabbit|rcorp|3|charge|dagger|collar|#2b2a33|#ec7a34|wrath,envy,glut|r:|토끼팀 팀원으로 시간 안에 돌아온다.|빠른 기습을 맡는 R사 제4무리 토끼팀의 팀장.|선두 돌입;spd=2,dmg=.06;turn:@charge:0:3||톱니 물기;4;hit:@charge:0:1,if:@charge:4:4|전원 교체;use:@charge:0:6,last:frag:2|내가 먼저 뛸 테니까 따라와. 끝나면 다 있는지 셀 거야. 쉽지?|outis:지휘관이 선두에 서는 부대는 빠르다. 그리고 지휘관이 자주 바뀐다.
+rabbitcap|R사 제 4무리 토끼팀 팀장|rabbit|rcorp|3|charge|dagger|collar|#2b2a33|#ec7a34|wrath,envy,glut|r:|토끼팀 팀원으로 시간 안에 돌아온다.|빠른 기습을 맡는 R사 제 4무리 토끼팀의 팀장.|선두 돌입;spd=2,dmg=.06;turn:@charge:0:3||톱니 물기;4;hit:@charge:0:1,if:@charge:4:4|전원 교체;use:@charge:0:6,last:frag:2|내가 먼저 뛸 테니까 따라와. 끝나면 다 있는지 셀 거야. 쉽지?|outis:지휘관이 선두에 서는 부대는 빠르다. 그리고 지휘관이 자주 바뀐다.
 mate|피쿼드호 일등 항해사|pequod|pequod|3|burn|spear|scarf|#33475c|#ec7a34|wrath,gloom,envy|r:|작살잡이로 고래보다 선원을 먼저 본다.|피쿼드호에서 선장 다음으로 높은 자리. 선장과 선원들 사이에서 말을 전한다.|항로 수정;clash=1,dmg=.06;win:burn:2:1,kill:*sp:3||뱃머리의 작살;3;hit:burn:2:1,if:burn:6:5|돌아가는 길;hit:burn:5:2,use:*shield:6|선장은 고래만 봐. 그러니까 배와 선원은 내가 봐야지.|ishmael:…그 자리, 제가 제일 말을 걸고 싶었던 자리예요. 그때 한 번만 더 말렸으면 어땠을지.
 roseboss|장미스패너 공방 대표|rose|rose|3|tremor|great|brace|#5a1c22|#e8bd55|envy,wrath,pride|r:|공방 해결사로 톱날을 식지 않게 한다.|직원 여섯 명의 월급을 책임지는 작은 공방의 대표.|야근 수당;dmg=.1;win:tremor:2:1,kill:*sp:3||회전수 올려;4;hit:tremor:1:1,last:burst|납품 기한;hit:tremor:5:2,last:burst|고장 난 톱은 고치면 되고, 다친 직원은 쉬게 하면 돼. 그걸 반대로 하는 공방은 오래 못 가.|meur:직원 명부에 병가 칸이 있다. 이 업계에서는 드문 일이다. 유지해라.
 `);
@@ -327,7 +327,7 @@ R사 팀장| 계획서에 서명하시면 지휘관이십니다. 더 살리려�
 ?? 예상 생존자를 사십 명으로 고쳐 쓰고 서명한다 {pr_a,cred+4,sus+5}
 ?? 투입 명단 맨 위에 내 이름을 써넣고 서명한다 {pr_a,pain+5,exp+45}
 ?? “열네 명이 죽는 계획에는 서명 못 한다.” {pr_b,trust.gregor+1}
-[pr_a] 대원 사십 명이 헬멧을 두드리며 환호했다. 나는 제4무리의 지휘관이 되었다.
+[pr_a] 대원 사십 명이 헬멧을 두드리며 환호했다. 나는 제 4무리의 지휘관이 되었다.
 [pr_b] 팀장은 내가 내려놓은 펜을 집었지만, 그도 서명하지 못했다.
 :pr_harpoon
 !sea

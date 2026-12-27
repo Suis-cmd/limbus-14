@@ -196,3 +196,5 @@ label.f{display:block;margin:0 0 18px}label.f>span,.lab{display:block;font-weigh
 .webn{border-left:4px solid #b9231a;background:#ffe27a;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.5}.webn button{margin-top:8px}
 .upd{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#1c1a18;color:#fbfaf4;padding:10px 14px;font-size:14px;box-shadow:4px 4px 0 #0004}.upd span{flex:1 1 100%}
 .upd button{background:#3a3733;color:#fbfaf4}.upd .main{background:#ffe27a;color:#1c1a18}
+/* 이름 앞에 붙는 소속과 직책 */
+.ttl{display:inline-block;font:600 13px/1.3 var(--sans,'IBM Plex Sans KR',sans-serif);color:#5b584f;margin-right:3px;vertical-align:baseline;letter-spacing:0}.pp .ttl{display:block;margin:0}h2 .ttl{display:block;font-size:14px;margin:0 0 2px}

@@ -43,7 +43,7 @@ hong|jiamu,heishou,mao,sa,weima
 sea|ahab,mermaid,pallid
 blade|kimsat,blade
 kuro|kuro
-sisy|brandm,rouge,noir,buffet,warden,couture
+sisy|brandm,rouge,noir,buffet,warden,couture,souschef
 manor|erlking,butler,hunt,hindley
 yuro|yuroT,timekiller
 mirror|conductor,mblade,mclean
@@ -73,7 +73,7 @@ const CALL={yisang:'$N. 그대의 이름이 그러하오. 내가 기억하고 �
 /* 강적을 만났을 때의 본모습 */
 const AWK_OF={};for(const l of `duel|leiheng,kimsat,im,silence,gs_shi,gs_liu,gs_xiao,gs_kurocloud
 guard|guido,dongrang,crab,brandm,gs_thumbs,gs_hana,harvest
-hunger|quixote,dulcinea,sancho,cassetti,barber,buffet,docent
+hunger|quixote,dulcinea,sancho,cassetti,barber,buffet,docent,souschef
 mirror|origin,t_yisang,rufo,callisto,conductor,gs_blueecho,gs_argalia
 fury|kromer,midbro,ricardo,matthias,erlking,hindley,gs_redmist,t_rodya
 chain|yoru,ahab,taxman,priest,saihua,couture,gs_warpcrew

@@ -4,8 +4,8 @@ const mob=(n,hp,look,shard,res,sr,sk,o)=>({n,hp,spd:[3,6],res,sr,slots:1,look,sh
 Object.assign(FOE,{
  sa:mob('흑수 - 사',122,'sa','lesson',[1,1.25,.75],{wrath:1.5},[S('신장수','glut','pierce',4,3,3,'hit:rupture:1:1'),S('사관완','envy','pierce',5,2,4,'hit:rupture:2:1'),S('은격관사','gloom','pierce',6,1,9,'hit:rupture:3:2')],{spd:[4,7]}),
  weima:mob('이성을 잃은 웨이',300,'weima','broom',[1,.75,1.25],{gloom:1.5,wrath:.5},[S('철마쇄','wrath','blunt',5,2,5,'hit:tremor:2:1'),S('격쇄참','wrath','slash',5,3,3,'hit:tremor:1:1'),S('광마열공충','wrath','blunt',7,1,13,'hit:tremor:3:2')],{spd:[5,9],slots:2,pat:[[0,1],[1,0],[2,1]],drop:.4}),
- fauve:mob('야수파 스튜던트',118,'fauve','thread',[1.25,1,.75],{gloom:1.5},[S('야만스러운 타격','wrath','blunt',4,2,5,'hit:bleed:1:1'),S('신속한 데생','lust','slash',4,3,3,'hit:bleed:1:1'),S('야수파 - 칠하고 펼쳐내기','lust','slash',5,2,5,'hit:bleed:2:1')]),
- fauve2:mob('야수파 스튜던트',112,'fauve2','thread',[.75,1,1.25],{lust:1.5},[S('작품 준비','gloom','pierce',4,2,5,'hit:sink:1:1'),S('신속한 표현','envy','pierce',4,3,3,'hit:sink:1:1'),S('작업 마무리','gloom','pierce',5,2,5,'hit:sink:2:1')],{spd:[5,8]})
+ fauve:mob('약지 야수파 스튜던트',118,'fauve','thread',[1.25,1,.75],{gloom:1.5},[S('야만스러운 타격','wrath','blunt',4,2,5,'hit:bleed:1:1'),S('신속한 데생','lust','slash',4,3,3,'hit:bleed:1:1'),S('야수파 - 칠하고 펼쳐내기','lust','slash',5,2,5,'hit:bleed:2:1')]),
+ fauve2:mob('약지 야수파 스튜던트',112,'fauve2','thread',[.75,1,1.25],{lust:1.5},[S('작품 준비','gloom','pierce',4,2,5,'hit:sink:1:1'),S('신속한 표현','envy','pierce',4,3,3,'hit:sink:1:1'),S('작업 마무리','gloom','pierce',5,2,5,'hit:sink:2:1')],{spd:[5,8]})
 });
 Object.assign(FOE.guest,{sk:[S('전선참','gloom','slash',5,2,4),S('취회공','gloom','slash',5,3,3,'use:@poise:2:1'),S('진진종참','pride','slash',7,2,7,'use:@poise:4:2')]});
 Object.assign(FOE.rufo,{sk:[S('강렬한 덧칠','wrath','slash',5,2,4,'hit:bleed:1:1'),S('야수파 - 원초적 전개','lust','slash',5,3,3,'hit:bleed:1:1'),S('당신의 피부 아래 맥동하는 붉은 색감을 거칠게.','wrath','slash',7,2,7,'hit:bleed:3:1')],phase:{at:.5,msg:'루포가 늑대 탈을 고쳐 썼다. 정중하던 어깨가 낮아졌다. 네 발로 서는 자세였다.',pow:1,pat:[[2,1],[1,0],[2,0]]}});
@@ -418,6 +418,6 @@ Object.assign(ARC,{
  skein:{canon:1,r:'hq',n:'타래 엮기',s:'거미집의 뒷문들',bg:'spider',open:56,due:84,days:3,lv:[14,24],who:'ryoshu',c:'done_spider',intro:'tr_in',risk:4,
   pitch:'본사로 갑니다. 거미집에 남은 문들을 정리해야 해요. 료슈 씨가 잊은 게 그 문 뒤에 있습니다.',react:'뒷.정. …뒷정리. 이번 건 줄일 것도 없군.',know:'약지의 야수파가 문으로 넘어온다. 루포가 부엌문을 부수면 갇히고, 료슈는 칼을 뽑아 또 잊는다.',news:'림버스 컴퍼니 본사가 외부 개통 업체와 계약했다. 지하에서 짐승 우는 소리가 난다고 한다.',
   miss:'본사 지하의 문 하나가 끝내 닫히지 않았다. 청소하던 직원 셋이 그림이 되었다고 한다.',missfx:'hurt:hohen,hurt:kira',
-  cols:[[nE('머.절.','tr_kira')],[nB('야수파 스튜던트',['fauve','fauve2'],0,{pre:'tr_first'})],[nE('칼집','tr_sheath'),nR],[nE('개를 산책시키던 공원','tr_saru'),nE('살롱 드 모엘르','tr_salon'),nE('테드 부장의 사무실','tr_ted')],[nB('두더지 잡기',['fauve','fauve2','fauve'],0,{pre:'tr_moles'})],[nE('계단 위의 집','tr_rien'),nR],[nX('루포',['rufo','fauve2'],1,'tr_rufo','tr_end',{aid:['hohen','vespa','kira']})]]}
+  cols:[[nE('머.절.','tr_kira')],[nB('약지 야수파 스튜던트',['fauve','fauve2'],0,{pre:'tr_first'})],[nE('칼집','tr_sheath'),nR],[nE('개를 산책시키던 공원','tr_saru'),nE('살롱 드 모엘르','tr_salon'),nE('테드 부장의 사무실','tr_ted')],[nB('두더지 잡기',['fauve','fauve2','fauve'],0,{pre:'tr_moles'})],[nE('계단 위의 집','tr_rien'),nR],[nX('루포',['rufo','fauve2'],1,'tr_rufo','tr_end',{aid:['hohen','vespa','kira']})]]}
 });
 }

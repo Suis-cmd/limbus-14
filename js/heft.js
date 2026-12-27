@@ -82,6 +82,7 @@ const HEFT={
 'run4.warden':[1, 3, 1.3],/* Lv20 추천 93% 10.2턴 쓰러짐 1.9, 모름 83% */
 'run5.quixote':[1.2, 1, 1.12],/* Lv20 추천 97% 7.8턴 쓰러짐 0.5, 모름 73% */
 'run5.warden':[1, 3, 1.3],/* Lv20 추천 93% 9.9턴 쓰러짐 1.5, 모름 93% */
+'sisyphe.souschef':[1.65, 7, 1.72],/* Lv19 추천 93% 10.3턴 쓰러짐 1.3, 모름 63% */
 'sisyphe.brandm':[1.81, 1, 1.06],/* Lv20 추천 91% 9.2턴 쓰러짐 1.3, 모름 77% */
 'sisyphe.buffet':[1.18, 3, 1.3],/* Lv20 추천 88% 9.7턴 쓰러짐 2.8, 모름 82% */
 'sisyphe.couture':[1.03, 2, 1.24],/* Lv20 추천 90% 10.4턴 쓰러짐 1.9, 모름 55% */
@@ -91,8 +92,8 @@ const HEFT={
 'fin.origin':[1.98, 0, 1],/* Lv21 추천 73% 8.5턴 쓰러짐 0.4, 모름 70% */
 'skein.rufo':[1.14, 3, 1.3],/* Lv21 추천 96% 9.5턴 쓰러짐 1.1, 모름 90% */
 };
-const HDIFF=[.3,1,1.2],BITE=[[17,.4],[14,.3],[11,.2],[8,.1]];
+const HDIFF=[.3,.6,.6],BITE=[[17,.4],[14,.3],[11,.2],[8,.1]];
 /* 강적을 만난 때의 레벨이 낮으면 가볍고, 18부터 제 무게가 나온다 */
 C.ramp=lv=>Math.max(0,Math.min(1,(lv-6)/12));
-C.hard=(G,n)=>{const h=HEFT[C.fkey(G,n)],k=(HDIFF[G.diff]??1)*C.ramp(n.lv);return h?[1+(h[0]-1)*k,Math.round(h[1]*k),1+(h[2]-1)*k,k>=.88?h[3]||0:0]:[1,0,1,0]};
-C.bite=(G,n)=>{if(n.t=='bt')return 0;const b=BITE.find(x=>n.lv>=x[0]);return b?+(b[1]*(HDIFF[G.diff]??1)).toFixed(2):0};
+C.hard=(G,n)=>{const h=HEFT[C.fkey(G,n)],k=(HDIFF[G.diff]??1)*C.ramp(n.lv);return h?[1+(h[0]-1)*k,Math.round(h[1]*k),1+(h[2]-1)*k,G.diff>0&&C.ramp(n.lv)>=.88?h[3]||0:0]:[1,0,1,0]};
+C.bite=(G,n)=>{if(n.t=='bt')return 0;const b=BITE.find(x=>n.lv>=x[0]),t=(DIFF[G.diff]||DIFF[1]).bt;return b||t?+((b?b[1]:0)*(HDIFF[G.diff]??1)+t).toFixed(2):0};

@@ -131,6 +131,10 @@ const MV={
  '삼연참':'^bu:110/down!:120 arc=130,-80,58,1,11,#ff8a3a/rise!:120 arc=-80,90,58,1,11,#ff8a3a/bl:70;flat!:240 arc=220,-20,64,.5,13,#ff8a3a boom=24 sh=8',
  '폭쇄참':'^over:200/down!:140 arc=110,-80,60,1.05,12,#ff8a3a boom=20/bu:70;down!:140 arc=130,-80,60,1.05,12,#ff8a3a boom=24/leap:150 j=30;slam!:320 j=0 arc=100,-90,64,1.1,15,#ff8a3a boom=34 crack=46 sh=13',
  '쾌도난마':'^iai:340/bl!:380 arc=40,-200,70,.32,15,#ff8a3a x=pass ghost cut=0,80 boom=26 sh=13',
+ /* 마왕: 말을 일으켜 세웠다가 달려들어 짓밟는다. 나팔은 행렬이 앞뒤로 휩쓸고 지나간다 */
+ 'erlking.부러진 방망이':'^rear:260 x=-52;gal0:75 x=-50 hoof;gal1:70 x=-44/gal2:75 x=-34 hoof ghost;gal3!:150 x=-14 line=84 hoof sh=6/gal1:80 x=-28;rear:170 x=-26 j=8;stomp!:300 x=-14 j=0 crack=42 hoof boom=20,1 sh=11',
+ 'erlking.사냥 나팔':'^rear:420 x=-46 horn ring=46 fly=18,#3a2a50,#b9a8ff;gal0:80 x=-52 hoof;gal1:70 x=-40/gal2!:130 x=pass hoof ghost arc=30,-190,62,.36,11/gal0:80 x=pass flip hoof;gal1:70 x=30 flip;gal2!:130 x=-52 flip hoof ghost arc=30,-190,62,.36,11/gal3:80 x=-50 hoof;rear:190 x=-30 j=12;stomp!:290 x=-12 j=0 crack=46 hoof ghost sh=9',
+ 'erlking.모든 세계의 나에게':'^rear:380 x=-60 horn ring=60 fly=30,#3a2a50,#c01c28,#b9a8ff;gal0:70 x=-64 hoof ghost;gal1:70 x=-52 ghost;gal2:70 x=-34 hoof ghost/gal3!:170 x=pass hoof ghost cut=8,64 splat=20,#c01c28 sh=8/gal0:80 x=pass flip hoof ghost;rear:260 x=94 flip j=34 ghost;stomp!:460 x=84 flip j=0 crack=66 boom=34,1 spike=46,#7a3ac0 hoof sh=16',
  '초절맹호살격난참':'^stand:260 fly=16,#ff8a3a,#ffd86a;iai:300 dust ring=40/bu!:170 x=8 arc=-80,180,62,.9,14,#ff8a3a boom=22 ghost/down!:160 x=pass arc=150,-80,62,.9,14,#ff8a3a boom=22 ghost/bl!:160 x=0 flip arc=30,-200,68,.36,14,#ff8a3a boom=24 ghost/rise!:160 x=pass arc=-90,100,64,1,14,#ff8a3a boom=26 ghost/bl:60 flip;flat!:170 x=2 arc=230,-30,70,.45,16,#ff8a3a boom=28 ghost sh=9/leap:220 j=54 arc=0,360,54,1,10,#ffd86a;leap:140 j=62 fly=20,#ff8a3a,#ffd86a;slam!:620 j=0 arc=95,-95,76,1.15,20,#ff8a3a boom=48 crack=70 sh=20',
  '천퇴성도 장전':'^stand:180/stand:140 muz=10;bash!:170 line=30/stand:150 muz=12;jab!:220 line=40',
  '심 · 천퇴성':'^stand:360 ring=30/thrust!:420 line=110 x=pass ghost cut=0,90 boom=22 sh=14'
@@ -205,6 +209,8 @@ const Mv={
    else if(k=='gun')st.ink('shot',{x:cx+face*34,y:cy-2,x2:tx,y2:ty,f:face,c:o.col}),Snd.fx('gun');
    else if(k=='crack')st.ink('crack',{x:f.hit?tx-face*8:q.x,y:f.hit?z.y+1:q.y,r:N(0,30),c:o.col});
    else if(k=='dust')st.ink('dust',{x:q.x,y:q.y-1,r:30});
+   else if(k=='hoof'){st.ink('dust',{x:q.x-face*26,y:q.y-1,r:26});st.ink('dust',{x:q.x+face*24,y:q.y-1,r:16});Snd.fx('hoof')}
+   else if(k=='horn')Snd.fx('horn');
    else if(k=='bolt')st.ink('bolt',{x:tx,y:z.y,c:o.col});
    else if(k=='spike')st.ink('spike',{x:tx,y:z.y+3,r:N(0,36),c:C_(v,1)||o.col});
    else if(k=='wave')st.ink('wave',{x:tx-face*20,y:z.y+3,f:face,r:N(0,70),c:C_(v,1)||o.col});

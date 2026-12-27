@@ -17,7 +17,7 @@ function C_line(s){let m;
 C.fall={p0b:'p0c',p1a:'p1b'};
 C.on=(G,l)=>!l.w||C.test(G,l.w);
 
-C.fresh=()=>({v:3,day:1,cred:30,dev:0,own:{},done:{},got:{},wh:{},hurt:{},aid:{},cnt:{},news:[],arc:'',at:'d4',shift:{},fin:0,t:0,name:'',look:null,fac:'lcb',wp:'sword',def:'guard',stat:{hp:4,spd:4,sp:4},weak:'sloth',sk:[],lv:1,exp:0,on:[],bag:[],resid:0,sus:5,pain:0,trust:{},flags:{},col:-1,run:null,ap:3,party:['faust','heath','yisang'],cond:{},deaths:{},seen:{},screen:'title',diff:1,eroSeen:0,mirror:0,proj:[],pon:'',kills:{},loop:0,past:null,tale:{},bt:'',tl:'',hid:{},deeds:{},idn:{},idu:{},cd:{},cdr:{},lk:{},cv:2});
+C.fresh=()=>({v:3,day:1,cred:30,dev:0,own:{},done:{},got:{},wh:{},hurt:{},aid:{},cnt:{},news:[],arc:'',at:'d4',shift:{},fin:0,t:0,name:'',look:null,fac:'lcb',wp:'sword',def:'guard',stat:{hp:4,spd:4,sp:4},weak:'sloth',sk:[],lv:1,exp:0,on:[],bag:[],resid:0,sus:5,pain:0,trust:{},flags:{},col:-1,run:null,ap:3,party:['faust','heath','yisang'],cond:{},deaths:{},seen:{},screen:'title',diff:1,eroSeen:0,mirror:0,proj:[],pon:'',kills:{},loop:0,past:null,tale:{},bt:'',tl:'',hid:{},deeds:{},idn:{},idu:{},cd:{},cdr:{},lk:{},cv:3});
 C.slots=G=>3+(G.lv>=4?1:0)+(G.lv>=7?1:0);
 C.ero=G=>clamp(G.resid+G.on.reduce((s,x)=>s+C.shardEro(x),0),0,100);
 C.shardEro=s=>Math.round(SHARD[s.id].ero*(1+(s.g-1)*.3)*(s.act?1:.6));
@@ -139,7 +139,7 @@ C.draft=(G,f)=>{const m=MIRROR[f];return{k:'',n:C.facN(f),fac:f,wp:m.w,def:'guar
 C.project=(G,k)=>{if(!k){G.pon='';return''}if(G.pon==k)return'';if(!(G.proj||[]).some(p=>p.k==k))return'사라진 투영입니다';const pn=C.wearSp(G.proj.find(p=>p.k==k).fac,G),c=C.cond(G,'me');if(c.sp-pn<-45)return'정신이 버티지 못합니다. 하루 쉬고 나서 바꾸세요';c.sp-=pn;G.pon=k;return''};
 
 /* ---- 전투 준비와 정산 ---- */
-const DIFF=[{n:'이야기',hp:1.1,pow:0,d:'전투보다 이야기를 보고 싶을 때'},{n:'표준',hp:1.55,pow:1,d:'위력과 속도를 보고 골라야 이긴다'},{n:'악몽',hp:1.8,pow:2,d:'공명과 E.G.O까지 계산해야 한다'}];
+const DIFF=[{n:'이야기',hp:1.1,pow:0,dm:1,lo:0,bt:0,d:'전투보다 이야기를 보고 싶을 때'},{n:'표준',hp:1.55,pow:1,dm:1.18,lo:.35,bt:0,d:'위력과 속도를 보고 골라야 이긴다'},{n:'악몽',hp:1.8,pow:2,dm:1.2,lo:.5,bt:.8,d:'거의 매번 최선을 골라야 끝을 본다'}];
 C.foe=(G,id,lv,dp=0,gp=0)=>{const d={...FOE[id],id},df=DIFF[G.diff];if(d.mirror){const p=E.playerDef({...G,lv:Math.ceil(G.lv*.6)},1);d.sk=p.sk;d.res=p.res;d.n=`원본 ${G.name}`;d.sr={[G.weak]:1.5}}
  const pw=df.pow+(d.boss?1:0)+(lv>=6?1:0)+(lv>=13&&!d.mirror?1:0)+(d.boss?dp:gp);return E.unit(d,1,lv,{id,hpm:df.hp*(d.boss?1.25:1)*(d.mirror?1:1+Math.max(0,lv-5)*.018),ps:pw?[P('기세',{pow:pw})]:[]})};
 C.ally=(G,id,l=[])=>{const sl=id=='me'?C.stainLv(G):0;const c=C.cond(G,id),tr=G.trust[id]||0,ps=id!='me'&&tr>=3?[P('신뢰',{dmg:.04*Math.floor(tr/3)},['battle:@sp:5'])]:[];if(sl)ps.push(P('몸에 밴 자리',{dmg:sl*.04}));ps.push(...C.synPs(G,l,id));return E.unit(id=='me'?E.playerDef(G):C.sin(G,id),0,G.lv,{id,hp:c.hp,sp:c.sp,ps})};
@@ -149,7 +149,10 @@ C.cap=n=>n.cap||4;
 /* 반드시 가야 하는 사람을 앞에 세우고, 갈 수 없는 사람을 빼고, 자리만큼 자른다 */
 C.squad=(G,n,l=G.party)=>{const no=n.no||{},m=[].concat(n.must||[]).filter(k=>!no[k]);return[...new Set([...m,...l])].filter(k=>SINNER[k]&&!no[k]).slice(0,C.cap(n)-1)};
 C.dante=G=>{const c=C.cond(G,'dante');return E.dante(G,G.lv,{hp:c.hp,ps:(G.trust.dante||0)>=3?[P('믿음',{taken:-.04*Math.floor(G.trust.dante/3)})]:[]})};
-C.battle=(G,node,known)=>{G.faced=G.faced||{};for(const x of node.foes)G.faced[x]=1;const cap=C.cap(node),fit=C.fit(G,node),hd=node.t=='bt'?[1,0,1]:C.hard(G,node),[hs,sm,ez]=C.SCALE[cap],crew=!node.foes.some(x=>FOE[x].boss),ease=ez*hd[2],f=node.foes.map(x=>{const u=C.foe(G,x,node.lv,fit[1]+hd[1],crew?hd[1]:0);u.max=u.hp=Math.max(1,Math.round(u.hp*hs*fit[0]*hd[0]*C.TUNE));return u}),h=C.helper(G,node);
+/* 난이도의 무게는 몇몇 강적이 아니라 모든 싸움에 고르게 건다. dm 은 우리가 받는 피해, lo 는 강적의 무게(HEFT)가 덜 실리는 중반(레벨 10~14)에 더 얹는 몫. 첫 강적과 마지막 강적에는 얹지 않는다. bt 는 규칙을 어긴 턴에 더 받는 피해(BITE)에 더하는 값 */
+C.early=(G,lv)=>(DIFF[G.diff]||DIFF[1]).lo*Math.max(0,Math.min(1,(lv-5)/5,(19-lv)/5));
+C.press=(G,lv)=>(DIFF[G.diff]||DIFF[1]).dm*(1+C.early(G,lv));
+C.battle=(G,node,known)=>{G.faced=G.faced||{};for(const x of node.foes)G.faced[x]=1;const cap=C.cap(node),fit=C.fit(G,node),hd=node.t=='bt'?[1,0,1]:C.hard(G,node),[hs,sm,ez]=C.SCALE[cap],crew=!node.foes.some(x=>FOE[x].boss),ease=ez*hd[2]*C.press(G,node.lv),f=node.foes.map(x=>{const u=C.foe(G,x,node.lv,fit[1]+hd[1],crew?hd[1]:0);u.max=u.hp=Math.max(1,Math.round(u.hp*hs*fit[0]*hd[0]*C.TUNE*(1+C.early(G,node.lv)*.5)));return u}),h=C.helper(G,node);
  if(node.vr)for(const u of f)if(u.boss){VAR[node.vr].f(u);u.n=VAR[node.vr].n+' '+u.n}
  if(h)for(const u of f){u.hp=Math.round(u.hp*(u.boss?.82:.65));u.th=u.th.filter(t=>u.hp/u.max>t)}
  const g=node.t=='bt'?undefined:E.gimOf(node.foes),B=E.battle([...['me',...C.squad(G,node)].map((x,_,l)=>C.ally(G,x,l)),C.dante(G)],f,{gim:g,smax:sm,cap,ease,bite:C.bite(G,node),more:hd[3]||0,pain:G.pain,trust:Object.fromEntries(Object.keys(SINNER).map(k=>[k,(G.trust[k]||0)+(G.flags['pt_'+k]?3:0)])),cred:G.cred,known:known?1:0});if(h)B.aid=h;
@@ -269,7 +272,7 @@ C.arrive=G=>{if(!G.fin&&G.day>=END_DAY){G.fin=1;G.arc='fin';G.at='hid';G.col=-1;
 /* 결말 뒤에 남은 것들 */
 /* 언제 어디서 그렇게 됐는지 */
 C.where=(G,k)=>{const w=G.wh[k];return w?`${w[1]}일째, ${w[0]?w[0]+'에서 ':''}${w[2]?'우리가 없는 동안 ':''}`:''};
-C.after=G=>{const p=[];for(const k in PPL){const s=C.life(G,k);if(!s||s=='met')continue;p.push([PPL[k].n,s=='dead'?C.where(G,k)+'죽었다.':s=='gone'?C.where(G,k)+'떠났다. 어디 있는지 아무도 모른다.':PPL[k].epi,s])}const c={};for(const k in G.own)c[G.own[k]]=(c[G.own[k]]||0)+1;return{people:p,own:Object.entries(c).map(([k,n])=>`${OWN[k]} ${n}`)}};
+C.after=G=>{const p=[];for(const k in PPL){const s=C.life(G,k);if(!s||s=='met')continue;p.push([C.full(G,PPL[k].n),s=='dead'?C.where(G,k)+'죽었다.':s=='gone'?C.where(G,k)+'떠났다. 어디 있는지 아무도 모른다.':PPL[k].epi,s])}const c={};for(const k in G.own)c[G.own[k]]=(c[G.own[k]]||0)+1;return{people:p,own:Object.entries(c).map(([k,n])=>`${OWN[k]} ${n}`)}};
 if(typeof module!='undefined')module.exports=C;
 
 /* ---- 카드 ---- 손에 든 것은 지금 사건의 것만 보인다. 이미 지나간 일은 손에서 사라진다 */
@@ -308,4 +311,5 @@ C.lookGo=(G,s,p)=>{const st=C.look(G,s),d=st.d[p.k]||0,c=C.lookCost(G,s),r=c?C.a
 /* 카드를 물건에 쓴다. 맞으면 그 물건은 끝까지 본 것이 된다 */
 C.lookUse=(G,s,p,c)=>{const id=(p.use||{})[c];if(!id||C.look(G,s).d[p.k])return'';C.look(G,s).d[p.k]=p.a.length;G.cnt.cdhit=(G.cnt.cdhit||0)+1;return id};
 /* 예전 판의 저장: 사건 도중이면 새로 생긴 칸만큼 자리를 옮기고, 그 사건의 기억을 쥐여 준다. d02 는 한 판 먼저 옮겼으므로 카드가 없던 저장만 옮긴다 */
-C.fix=g=>{if(g.cv>=2)return g;const a=g.arc&&ARC[g.arc],r={...g,cv:2,cd:{...g.cd},cdr:g.cdr||{},done:g.done||{}};if(!a)return r;const old=g.arc=='d02'&&g.cd;if(a.moved&&!old&&g.col>=0)r.col=g.col+a.moved.filter(i=>g.col>=i).length;if(g.arc=='d02'){if(!g.cd&&g.col>=0)Object.assign(r.cd,{m_root:1,m_mask:1,m_apple:1,m_hand:1})}else C.grant(r);return r};
+C.fix=g=>{const o=g.cv||0,r=C.fix2(g);return o>=3?r:{...r,cv:3,col:r.arc=='sisyphe'&&!r.run&&r.col>=ARC.sisyphe.add7?r.col+1:r.col}};
+C.fix2=g=>{if(g.cv>=2)return g;const a=g.arc&&ARC[g.arc],r={...g,cv:2,cd:{...g.cd},cdr:g.cdr||{},done:g.done||{}};if(!a)return r;const old=g.arc=='d02'&&g.cd;if(a.moved&&!old&&g.col>=0)r.col=g.col+a.moved.filter(i=>g.col>=i).length;if(g.arc=='d02'){if(!g.cd&&g.col>=0)Object.assign(r.cd,{m_root:1,m_mask:1,m_apple:1,m_hand:1})}else C.grant(r);return r};

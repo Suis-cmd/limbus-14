@@ -2,9 +2,9 @@
    사실(순서, 이름, 물건, 숫자)은 원작 대본을 따르고 문장은 새로 쓴다. 갈라지는 자리는 14번이 끼어든 자리뿐이다 */
 {const S2=(n,hp,look,shard,res,sr,sk,pat,o)=>({n,hp,spd:[3,6],res,sr,slots:2,boss:1,look,shard,sk,pat,death:'d_field',drop:1,...o}),mob=(n,hp,look,shard,res,sr,sk,o)=>({n,hp,spd:[3,6],res,sr,slots:1,look,shard,drop:.25,sk,pat:[[0,1]],...o});
 Object.assign(FOE,{
- hen:mob('닭머리 사람',46,'hen','oil',[1.25,1,1],{gloom:1.5},[S('쪼기','wrath','pierce',3,2,3),S('푸드덕','glut','blunt',3,2,4)]),
+ hen:mob('닭도리',46,'hen','oil',[1.25,1,1],{gloom:1.5},[S('쪼기','wrath','pierce',3,2,3),S('푸드덕','glut','blunt',3,2,4)]),
  krab:mob('크랲게',62,'krab','shell',[.75,1,1.25],{envy:1.5},[S('고철 집게','glut','slash',4,2,4,'hit:bleed:1:1'),S('옆걸음','sloth','blunt',4,1,7)]),
- gnome:mob('빨간 노움',58,'gnome','gift',[1,1.25,1],{pride:1.5},[S('포장 가위','lust','slash',4,2,4),S('리본 묶기','sloth','blunt',4,2,3,'last:bind:1')]),
+ gnome:mob('초록 노움',58,'gnome','gift',[1,1.25,1],{pride:1.5},[S('포장 가위','lust','slash',4,2,4),S('리본 묶기','sloth','blunt',4,2,3,'last:para:1')]),
  kuro:mob('흑운회 조직원',84,'kuro','ledger',[1,1.25,.75],{wrath:1.5},[S('쓰러뜨리기','pride','slash',4,2,5),S('구름 베기','lust','slash',4,3,3,'hit:bleed:1:1')]),
  blade:mob('검계 살수',80,'blade','poem',[.75,1.25,1],{lust:1.5},[S('발검','pride','slash',4,2,5,'use:@poise:2:1'),S('도약','pride','slash',5,1,9)]),
  yuroT:mob('20구 유로지비',88,'yurot','secs',[1,1,1.25],{gloom:1.5},[S('훔친 회중시계','sloth','blunt',4,2,4,'hit:tremor:2:1'),S('미등록 발명품','wrath','blunt',5,1,10,'hit:burn:2:1')]),
@@ -446,12 +446,12 @@ LCA 대원| 경고. 엄지 도착 임박. 관리자는 즉시 이탈 권장. 사
 단테| 〈…무슨 기사가 났는데, 돈키호테?〉
 돈키호테| 워더링하이츠 사건의 극적인 결말이오! 삼 면에! ‘지나가던 행인들의 도움으로’… 행인이라니! 행인이라니!
 그 신문 위로 그림자가 졌다. 노란 톱니 배지를 단 T사 직원 셋이었다.
-T사 징수원| 림버스 컴퍼니죠. 시간세가 체납되었습니다. 백억 사천만 안.
+T사 징수직 직원| 림버스 컴퍼니죠. 시간세가 체납되었습니다. 백억 사천만 안.
 로쟈| 아하하. 귀가 이상해졌나 봐. 백억 뭐라고?
-T사 징수원| 백억, 사천만 안입니다.
+T사 징수직 직원| 백억, 사천만 안입니다.
 징수소의 서기가 설명했다. 워더링하이츠에서 단테가 시간을 늦췄고, 저택의 시간 장치가 그걸 네 시간어치의 시간 유출로 기록했고, 누진세가 붙었다고.
 갚는 방법은 돈 아니면 시간. 그리고 사람들의 시간을 빼앗아 죽이는 살인마를 잡으면 없던 일이 된다.
-T사 징수원| 수사관 배지는 넷만 나갑니다. 관리자 포함. 나머지는 담보로 유치장에.
+T사 징수직 직원| 수사관 배지는 넷만 나갑니다. 관리자 포함. 나머지는 담보로 유치장에.
 베르길리우스| 로쟈. 료슈. 홍루. 이상은 허가받지 않은 발명 전과가 있어서 안 된다.
 유치장에 남게 된 오티스의 얼굴에서 핏기가 가셨다. 돈키호테는 실망해서 주저앉았다가, 품에서 세 벌의 탐정 외투와 돋보기와 책 세 권을 꺼내 나누어 주었다. 수집용, 독서용, 예비용이라고 했다.
 교수대 옆에서 뫼르소의 목에 밧줄을 걸고 있던 5급 직원이 손을 흔들었다. 검은 곱슬머리에 눈이 노란 톱니처럼 돌았다.
@@ -805,6 +805,6 @@ Object.assign(ARC,{
  checkup:{canon:1,r:'hq',n:'LCB 정기검진',s:'예외의 칸',bg:'lab',open:38,due:60,days:2,lv:[11,20],who:'gregor',intro:'cu_in',risk:4,
   pitch:'정기검진입니다. 키 재고, 시력 재고, 죄종하고 싸우고요. 돈키호테 씨 신발은 절대 벗기지 마세요.',react:'내 뼈 소리 때문이라고? 야, 이거 좀 억울한데.',know:'돈키호테가 1위, 이상이 꼴찌. 그레고르는 예외. 호엔하임이 스스로 뒤틀렸다가 돌아온다.',news:'본사에서 정기검진 독촉장이 열아홉 번째로 왔다.',
   miss:'검진은 서류로 대신했다. 연구실에서는 수석 연구원이 혼자 비석 앞에 섰다. 돌아왔는지는 아무도 알려 주지 않았다.',missfx:'gone:hohen,trust.vergil-1',
-  cols:[[nE('조수 히스클리프','cu_test')],[nB('일곱 가지 죄종',['larva','larva','larva']),nR],[nE('일곱 겹의 매듭','cu_shoes')],[nX('산초',['sancho'],0,'cu_sancho','cu_sanend',{if:'shoes_on'}),nR],[nE('한 줄로 서기','cu_rank')],[nX('뒤틀린 호엔하임',['hohen'],1,'cu_boss','cu_end',{aid:['moses','hopkins','yuri']})]]}
+  cols:[[nE('조수 히스클리프','cu_test')],[nB('일곱 가지 죄종',['pc_wrath','pc_gloom','pc_envy']),nR],[nE('일곱 겹의 매듭','cu_shoes')],[nX('산초',['sancho'],0,'cu_sancho','cu_sanend',{if:'shoes_on'}),nR],[nE('한 줄로 서기','cu_rank')],[nX('뒤틀린 호엔하임',['hohen'],1,'cu_boss','cu_end',{aid:['moses','hopkins','yuri']})]]}
 });
 }

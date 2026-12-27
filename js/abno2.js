@@ -79,11 +79,11 @@ for(const l of AB_L){const[k,n,g,w,form,sin,t,gm,sig,d]=l.split('|'),id='ab_'+k;
 for(const l of AB_E){const[k,n,g,form,d,...c]=l.split('|');ABNO[k]={k,id:'ab_'+k,n,g:g=='t'?0:+g,tool:g=='t'?1:0,form,d,ch:c.map(x=>{const[a,b,fx]=x.split('>');return{a,b,fx}})};
  FOE['ab_'+k]={...MKF('ab_'+k,n,{hp:250,sin:'gloom',t:'blunt',sig:n}),ab:1,still:1,form}}}
 
-/* ===== 시련 ===== 색과 시간대는 설정집의 표. 새벽과 정오는 잔챙이, 어스름과 자정은 강적이다 */
-const ORD_T=['새벽','정오','어스름','자정'];
+/* ===== 시련 ===== 색과 시간대는 설정집의 표. 여명과 정오는 잔챙이, 어스름과 자정은 강적이다 */
+const ORD_T=['여명','정오','어스름','자정'];
 const ORDEAL=`green|녹빛|1111|machine|envy|slash|기계|이 몸은 누구의 것이냐고 묻는 기계들|왜 만들어졌는지 묻는 철탑|charge|type
 violet|자색|1101|eye|gloom|blunt|이형|이해해 달라고 말하는 덩어리|사랑한다는 말을 기둥으로 세우는 것||onesided
-crimson|진홍|1110|doll|lust|slash|광대|웃겨 주겠다며 격리실 문을 여는 광대|셋이 하나로 접힌 광대|mark|
+crimson|핏빛|1110|doll|lust|slash|광대|웃겨 주겠다며 격리실 문을 여는 광대|셋이 하나로 접힌 광대|mark|
 amber|호박색|1011|bug|glut|pierce|벌레|완벽한 한 끼를 찾는 벌레 떼|먹이사슬의 맨 위에서 땅을 파고 온 것|feed|feed
 indigo|쪽빛|0100|ghost|glut|slash|청소부|언제나처럼 새벽 세 시에 온 사람들|||
 white|백색|1111|knight|pride|pierce|해결사|특색에 버금가는 해결사|머리를 대신해 온 발톱|scale|onesided`.split('\n').map(l=>{const[k,n,t,form,sin,ty,who,a,b,g2,g3]=l.split('|');return{k,n,t,form,sin,ty,who,a,b,g:[0,0,g2,g3]}});
