@@ -1,0 +1,228 @@
+/* 게임 데이터: 죄악, 상태이상, 소속, 수감자, 적, 거울 파편 */
+const SIN={wrath:['분노','#d23a35'],lust:['색욕','#ec7a34'],sloth:['나태','#e6bd3c'],glut:['탐식','#86b53f'],gloom:['우울','#4aa3c9'],pride:['오만','#4a6fe0'],envy:['질투','#a457cf']};
+const TYPE={slash:'참격',pierce:'관통',blunt:'타격'};
+const STN_={burn:['화상','턴 종료 시 위력만큼 피해. 횟수 1 감소'],bleed:['출혈','공격 코인을 던질 때마다 위력만큼 피해. 횟수 1 감소'],tremor:['진동','진동 폭발 시 위력만큼 흐트러짐 구간이 앞당겨짐'],rupture:['파열','피격 시 위력만큼 추가 피해. 횟수 1 감소'],sink:['침잠','피격 시 위력만큼 정신력 감소. 정신력이 바닥이거나 없으면 체력 피해'],poise:['호흡','위력당 치명타 확률 5%. 치명타 시 횟수 1 감소'],charge:['충전','횟수를 소모해 기술을 강화. 턴 종료 시 1 감소']};
+if(typeof window!='undefined')window.STN=STN_;
+const BF={pow:['위력 증가','기술 위력 +1 (수치당)'],haste:['신속','속도 +1 (수치당)'],bind:['속박','속도 -1 (수치당)'],prot:['보호','받는 피해 -10% (수치당)'],frag:['취약','받는 피해 +10% (수치당)'],para:['마비','코인 위력 -1 (수치당)']};
+/* 기술: 이름, 죄악, 유형, 기본 위력, 코인 수, 코인 위력, 효과... */
+const S=(n,sin,t,b,c,p,...fx)=>({n,sin,t,b,c,p,fx});
+const D=(n,k,b,p)=>({n,k,b,p});
+const EGO=(n,sin,t,b,c,p,cost,sp,w,...fx)=>({n,sin,t,b,c,p,cost,sp,w,fx,ego:1});
+const P=(n,m,on,cond)=>({n,m:m||{},on:on||[],cond});
+
+/* ---- 소속(거울 세계) ---- */
+const FACTION={
+ /* 누구나 여기서 시작한다. 다른 소속은 진행하며 투영으로 연다 */
+ lcb:{n:'림버스 컴퍼니',kw:'sink',d:'붉은 버스의 열네 번째 자리. 아는 앞일을 한마디 흘릴 때마다 상대의 마음이 가라앉는다.',hp:0,p:P('열네 번째 좌석',{clash:1},['battle:@sp:6'])},
+ kurokumo:{x:1,n:'흑운회',kw:'bleed',d:'뒷골목의 구름. 베고, 흘리게 하고, 밟고 간다.',hp:0,p:P('검은 구름의 규율',{dmg:.15},['win:bleed:2:1'],'t:bleed')},
+ blade:{x:1,n:'검계',kw:'poise',d:'한 호흡에 한 번만 벤다. 두 번은 부끄러운 일이다.',hp:-8,p:P('숨 고르기',{crit:.25},['turn:@poise:2:2'])},
+ liu:{x:1,n:'리우 협회',kw:'burn',d:'주먹보다 먼저 닿는 것은 열기다.',hp:4,p:P('불씨 옮기기',{},['win:burn:2:2','kill:@!pow:1'])},
+ seven:{x:1,n:'세븐 협회',kw:'rupture',d:'조사는 끝났다. 어디를 찌르면 터지는지도.',hp:0,p:P('약점 기록',{clash:1},['first:rupture:2:1'],'t:rupture')},
+ warp:{x:1,n:'W사 정리 요원',kw:'charge',d:'열차 안에서 일어난 일은 열차 안에 둔다.',hp:-2,p:P('차원 가속',{},['turn:@charge:0:3'])},
+ dieci:{x:1,n:'디에치 협회',kw:'sink',d:'지식은 가라앉는다. 듣는 사람과 함께.',hp:8,p:P('밑줄 친 문장',{taken:-.08},['win:sink:2:2'])},
+ tcorp:{x:1,n:'T사 징수직',kw:'tremor',d:'체납된 시간을 회수하러 왔습니다.',hp:6,p:P('시간 추징',{},['first:tremor:3:1','win:burst'])},
+ zwei:{x:1,n:'츠바이 협회',kw:'shield',d:'당신의 방패. 그 문장을 끝까지 지키는 사람들.',hp:18,p:P('의뢰인 보호',{taken:-.08},['turn:@shield:6','win:*shield:4'])},
+ middle:{x:1,n:'중지',kw:'bleed',d:'받은 것은 장부에 적는다. 갚을 때까지 덮지 않는다.',hp:4,p:P('원한 장부',{dmg:.05},['hurt:bleed:1:1'])},
+ ncorp:{x:1,n:'N사',kw:'bleed',d:'불순한 것을 가려내어 못을 박는다. 확신은 의심보다 가볍다.',hp:2,p:P('정화의 확신',{dmg:.08},['win:@sp:4','kill:@sp:6'])},
+ thumb:{x:1,n:'엄지',kw:'poise',d:'예의는 위에서 아래로, 총구는 아래에서 위로 가지 않는다.',hp:6,p:P('상급자의 명령',{clash:1},['kill:@poise:3:2'])},
+ index:{x:1,n:'검지',kw:'sink',d:'지령에는 이유가 적혀 있지 않다. 묻는 사람도 없다.',hp:0,p:P('지령 수행',{dmg:.1},['first:sink:2:1'])},
+ ring:{x:1,n:'약지',kw:'rupture',d:'가장 좋은 물감은 아직 따뜻한 것이다.',hp:-2,p:P('점묘 연습',{dmg:.08},['win:rupture:2:1'])},
+ rabbit:{x:1,n:'R사 토끼팀',kw:'charge',d:'빨리 도착해서 빨리 끝낸다. 다음 의뢰가 있다.',hp:-2,p:P('속전속결',{spd:1},['turn:@charge:0:2'])},
+ pequod:{x:1,n:'피쿼드호',kw:'burn',d:'기름은 끓고 배는 멈추지 않는다.',hp:6,p:P('고래기름',{},['win:burn:2:1','turn:@shield:4'])},
+ rose:{x:1,n:'장미스패너 공방',kw:'tremor',d:'톱날이 달아오를 때까지가 준비 운동이다.',hp:4,p:P('과열된 톱날',{dmg:.05},['first:tremor:2:1','win:burst'])}
+};
+/* 투영용 소속 정보: 투영 조건 [종류, 값], 직급, 제복(옷, 옷 색, 고유색), 어울리는 무기와 죄악 */
+const MIRROR={
+ kurokumo:{q:['trust.ryoshu',2],r:['와카슈'],u:['haori','#25232e','#d23a35'],w:'sword',s:['wrath','lust','pride']},
+ blade:{q:['trust.yisang',2],r:['칼잡이'],u:['haori','#e2dacb','#4aa3c9'],w:'sword',s:['pride','sloth','gloom']},
+ liu:{q:['trust.heath',2],r:['6과 해결사'],u:['open','#5a1c22','#ec7a34'],w:'fist',s:['wrath','envy','lust']},
+ seven:{q:['trust.outis',2],r:['6과 해결사'],u:['coat','#4a4d3c','#86b53f'],w:'sword',s:['glut','gloom','envy']},
+ warp:{q:['trust.donqui',2],r:['2등급 정리 요원'],u:['collar','#33475c','#4aa3c9'],w:'dagger',s:['gloom','envy','glut']},
+ dieci:{q:['trust.honglu',2],r:['6과 해결사'],u:['cape','#33475c','#e8bd55'],w:'fist',s:['sloth','gloom','lust']},
+ tcorp:{q:['trust.meur',2],r:['2등급 징수직 직원'],u:['coat','#6a6256','#e8bd55'],w:'hammer',s:['sloth','wrath','pride']},
+ zwei:{q:['trust.sinclair',2],r:['6과 해결사'],u:['army','#33475c','#ece6dc'],w:'great',s:['gloom','sloth','pride']},
+ middle:{q:['kill.midbro',1],q2:['kills',10],r:['작은 아우'],u:['open','#2b2a33','#a457cf'],w:'fist',s:['envy','wrath','pride']},
+ ncorp:{q:['kill.inq',1],q2:['trust.sinclair',4],r:['작은 망치'],u:['army','#e2dacb','#d23a35'],w:'hammer',s:['wrath','lust','pride']},
+ thumb:{q:['kill.thumb',1],q2:['lv',6],r:['솔다토'],u:['fur','#5a1c22','#e8bd55'],w:'spear',s:['pride','wrath','lust']},
+ index:{q:['trust.dante',3],r:['수행자'],u:['cape','#e2dacb','#4aa3c9'],w:'great',s:['gloom','pride','sloth']},
+ ring:{q:['kill.painter',1],q2:['shards',4],r:['점묘파 스튜던트'],u:['worn','#6a6256','#ec7a34'],w:'spear',s:['lust','envy','glut']},
+ rabbit:{q:['boss',3],r:['팀원'],u:['collar','#2b2a33','#ec7a34'],w:'dagger',s:['wrath','glut','envy']},
+ pequod:{q:['trust.ishmael',3],r:['선원'],u:['scarf','#5a1c22','#ec7a34'],w:'spear',s:['wrath','envy','gloom']},
+ rose:{q:['kill.rose',1],q2:['lv',5],r:['해결사'],u:['brace','#33475c','#e8bd55'],w:'great',s:['envy','sloth','wrath']}
+};
+const WEAPON={sword:['도검','slash'],great:['대검','slash'],scythe:['낫','slash'],spear:['창','pierce'],dagger:['단검','pierce'],lance:['기창','pierce'],hammer:['전투망치','blunt'],fist:['건틀릿','blunt'],staff:['장봉','blunt']};
+
+/* 인격 조립 규칙 */
+const BUILD={budget:[13,18,24],coin:[0,0,2,5,9,14],maxB:10,maxP:15,maxC:5,stat:12};
+const kwFx=(kw,mode)=>{const self=kw=='poise'||kw=='charge';
+ if(kw=='shield')return{hit:'hit:@shield:3',c1:'c1:@shield:8',iff:'if:@shield:1:3'}[mode];
+ if(kw=='charge')return{hit:'hit:@charge:0:1',c1:'use:@charge:0:3',iff:'if:@charge:4:4'}[mode];
+ if(self)return{hit:'hit:@poise:1:1',c1:'use:@poise:3:2',iff:'if:@poise:5:3'}[mode];
+ return{hit:`hit:${kw}:1:1`,c1:`c1:${kw}:3:2`,iff:`if:${kw}:5:3`}[mode]};
+const EFFECT={
+ none:{n:'없음',c:()=>0,f:()=>[]},
+ hit:{n:'키워드 연타',c:n=>n,f:k=>[kwFx(k,'hit')]},
+ c1:{n:'키워드 집중',c:()=>3,f:k=>[kwFx(k,'c1')]},
+ iff:{n:'키워드 추격',c:()=>2,f:k=>[kwFx(k,'iff')]},
+ clash:{n:'합 강화',c:()=>3,f:()=>['if:clash:0:2']},
+ calm:{n:'평정',c:()=>2,f:()=>['win:@sp:6']},
+ drain:{n:'갈취',c:()=>2,f:()=>['kill:@heal:14']},
+ bind:{n:'발 묶기',c:()=>2,f:()=>['last:bind:2']},
+ frag:{n:'틈 만들기',c:()=>3,f:()=>['last:frag:2']},
+ wide:{n:'휩쓸기',c:()=>5,f:()=>[],w:1,s3:1}
+};
+
+/* ---- 수감자 12인 ---- */
+const SINNER={
+ yisang:{n:'이상',no:1,hp:100,spd:[4,7],res:[1,.75,1.25],weak:'wrath',strong:'gloom',kw:'침잠',
+  sk:[S('쳐내기','gloom','slash',4,2,3,'c1:sink:2:1'),S('밀어 찌르기','envy','pierce',4,2,5,'win:@sp:5'),S('연격','sloth','pierce',5,3,5,'hit:sink:1:1','if:sink:4:2')],
+  def:D('가드','guard',10,8),ego:EGO('까마귀의 눈','gloom','blunt',14,1,10,{gloom:2,envy:1,sloth:1},15,2,'hit:sink:3:3'),p:P('박제된 천재',{dmg:.12},['win:@sp:3'],'sp>0')},
+ faust:{n:'파우스트',no:2,hp:104,spd:[3,6],res:[1.25,1,.75],weak:'lust',strong:'pride',kw:'보조',
+  sk:[S('내려베기','pride','blunt',4,1,8),S('올려베기','sloth','slash',5,2,4,'win:*pow:1'),S('후벼찌르기','glut','slash',6,3,4,'last:frag:3')],
+  def:D('회피','evade',4,9),ego:EGO('표상 방출','pride','slash',16,1,10,{pride:2,sloth:2},10,1,'use:*sp:8'),p:P('파우스트는 알고 있다',{},['turn:*sp:2'])},
+ donqui:{n:'돈키호테',no:3,hp:98,spd:[4,8],res:[1,.75,1.25],weak:'gloom',strong:'lust',kw:'출혈',
+  sk:[S('찌르기','lust','pierce',4,2,3,'c1:bleed:2:1'),S('모아 찌르기','envy','pierce',3,3,3,'use:@!haste:1'),S('정의를 위해!','lust','pierce',5,3,5,'hit:bleed:1:1','if:bleed:4:2')],
+  def:D('회피','evade',4,9),ego:EGO('라 상그레','lust','pierce',14,2,7,{lust:2,envy:2},15,1,'hit:bleed:3:2','kill:@heal:15'),p:P('편력기사의 사명',{pow:1},['kill:@!pow:1'],'faster')},
+ ryoshu:{n:'료슈',no:4,hp:96,spd:[3,6],res:[.75,1.25,1],weak:'sloth',strong:'lust',kw:'호흡',
+  sk:[S('칠하기','glut','slash',4,2,3,'use:@poise:2:1'),S('흩뿌리기','lust','slash',4,2,5,'win:@poise:3:2'),S('그려내기','pride','slash',6,4,4,'if:@poise:5:2')],
+  def:D('회피','evade',4,9),ego:EGO('숲의 화염','lust','slash',15,2,8,{lust:2,glut:2},20,2,'hit:burn:3:2'),p:P('탐미',{crit:.3},['kill:@poise:3:3'])},
+ meur:{n:'뫼르소',no:5,hp:122,spd:[2,4],res:[1,1.25,.75],weak:'lust',strong:'sloth',kw:'진동',
+  sk:[S('원, 투','sloth','blunt',5,2,3,'c1:tremor:2:1'),S('주먹꽂기','gloom','blunt',4,3,3,'win:burst'),S('연격','pride','blunt',7,2,7,'hit:tremor:2:1','last:burst')],
+  def:D('가드','guard',12,8),ego:EGO('사슬 채운 분노','pride','blunt',17,1,11,{pride:2,sloth:1,gloom:1},10,1,'use:@!prot:3','hit:tremor:5:2'),p:P('무감각',{taken:-.12},[],'hp<70')},
+ honglu:{n:'홍루',no:6,hp:106,spd:[3,6],res:[.75,1,1.25],weak:'envy',strong:'pride',kw:'파열',
+  sk:[S('내려베기','pride','slash',4,2,3,'c1:rupture:2:1'),S('이연격','sloth','slash',5,2,4,'win:@heal:5'),S('선풍','pride','slash',5,3,5,'hit:rupture:1:1')],
+  def:D('회피','evade',4,8),ego:EGO('환상의 땅','pride','blunt',15,1,11,{pride:2,lust:1,gloom:1},10,2,'hit:rupture:4:2'),p:P('부잣집 도련님',{},['battle:@sp:10','win:*sp:2'])},
+ heath:{n:'히스클리프',no:7,hp:116,spd:[2,5],res:[1,1.25,.75],weak:'pride',strong:'envy',kw:'진동',
+  sk:[S('배트 치기','envy','blunt',4,2,3),S('내려박기','wrath','blunt',5,2,5,'c1:tremor:3:1'),S('분풀기','lust','blunt',7,1,15,'hit:tremor:4:1','last:burst')],
+  def:D('반격','counter',6,7),ego:EGO('천둥 치는 주먹','envy','blunt',16,2,8,{envy:2,wrath:2},15,1,'hit:para:1'),p:P('원한',{dmg:.2},['hurt:@!pow:1'],'hp<60')},
+ ishmael:{n:'이스마엘',no:8,hp:112,spd:[3,6],res:[1,1,1],weak:'glut',strong:'wrath',kw:'방어',
+  sk:[S('강타','wrath','blunt',4,2,3,'win:@shield:6'),S('슬라이딩','gloom','pierce',5,2,4,'last:bind:2'),S('방어','wrath','blunt',5,3,5,'use:*shield:6')],
+  def:D('가드','guard',10,9),ego:EGO('갑판 쓸기','gloom','slash',14,2,7,{gloom:2,wrath:1,glut:1},10,2,'use:*shield:12'),p:P('현실적인 판단',{clash:1},[],'hp>50')},
+ rodya:{n:'로쟈',no:9,hp:114,spd:[2,5],res:[.75,1,1.25],weak:'pride',strong:'gloom',kw:'화력',
+  sk:[S('내려찍기','glut','slash',4,2,4),S('연속 베기','pride','slash',4,2,6),S('처단','wrath','slash',5,1,18,'kill:*sp:6')],
+  def:D('반격','counter',5,7),ego:EGO('던져진 것','gloom','slash',16,1,12,{gloom:2,glut:1,pride:1},15,2,'hit:bind:3'),p:P('운도 실력',{dmg:.1},['kill:@sp:8'],'sp>0')},
+ sinclair:{n:'싱클레어',no:11,hp:100,spd:[3,7],res:[1,.75,1.25],weak:'gloom',strong:'wrath',kw:'후반',
+  sk:[S('내려베기','pride','slash',4,2,3),S('연속 베기','wrath','slash',4,3,3,'if:@low:50:3'),S('헤집어 베기','envy','slash',5,3,5,'if:@low:50:5')],
+  def:D('반격','counter',5,7),ego:EGO('가지 뻗은 상처','envy','pierce',15,2,8,{envy:1,wrath:1,pride:2},15,1,'use:@!pow:2'),p:P('껍질 속',{pow:1,taken:-.08},[],'hp<60')},
+ outis:{n:'오티스',no:12,hp:104,spd:[3,6],res:[1.25,.75,1],weak:'envy',strong:'gloom',kw:'파열',
+  sk:[S('칼날 빼기','sloth','pierce',4,2,3,'c1:rupture:2:1'),S('배후 베기','gloom','slash',4,2,5,'if:rupture:3:3'),S('뚫어내기','pride','pierce',6,3,4,'hit:rupture:2:1')],
+  def:D('회피','evade',4,9),ego:EGO('가야만 하는 길','glut','pierce',15,2,7,{glut:2,sloth:1,pride:1},10,1,'hit:rupture:4:2'),p:P('부관의 보고',{},['turn:lead:1'])},
+ gregor:{n:'그레고르',no:13,hp:112,spd:[2,6],res:[.75,1.25,1],weak:'sloth',strong:'glut',kw:'회복',
+  sk:[S('베기','gloom','slash',4,2,3,'win:@heal:4'),S('후비기','glut','pierce',5,2,4,'hit:rupture:1:1'),S('썰어내기','glut','slash',5,3,5,'hit:rupture:1:1','last:@heal:10')],
+  def:D('가드','guard',10,8),ego:EGO('갈라진 등껍질','glut','pierce',14,2,8,{glut:3,gloom:1},10,2,'hit:rupture:3:2','use:@heal:12'),p:P('재생',{},['turn:@heal:3'],'hp<80')}
+};
+
+/* ---- 적: res=[참,관,타], sr=죄악 내성 ---- */
+const FOE={
+ hunter:{n:'숲의 추적자',hp:52,spd:[2,5],res:[1,1.25,1],sr:{gloom:1.5},slots:1,look:'hunter',sk:[S('도끼질','wrath','slash',3,2,3),S('쫓아가 찍기','wrath','slash',4,1,7)],pat:[[0,0,1]],shard:'hound',drop:.5},
+ crossbow:{n:'석궁잡이',hp:44,spd:[3,6],res:[1.25,1,1],sr:{lust:1.5},slots:1,look:'crossbow',sk:[S('견제 사격','sloth','pierce',3,2,3),S('조준','sloth','pierce',4,1,8,'hit:bleed:2:1')],pat:[[0,0,1]],shard:'marks',drop:.5},
+ wolf:{n:'늑대',hp:150,spd:[3,6],res:[1,1.25,1],sr:{pride:1.5,wrath:.75},slots:2,boss:1,look:'wolf',sk:[S('할퀴기','wrath','slash',4,2,3,'c1:bleed:2:1'),S('물어뜯기','glut','pierce',4,2,4,'hit:bleed:1:1'),S('사냥 끝','wrath','slash',5,2,6)],pat:[[0,1],[0,0],[2,1]],shard:'wolf',death:'d_wolf',drop:1,p:[P('무리의 우두머리',{dmg:.05},[])]},
+ rat:{n:'뒷골목의 쥐',hp:58,spd:[3,7],res:[1.25,1,1],sr:{wrath:1.5},slots:1,look:'rat',sk:[S('쑤시기','glut','pierce',3,3,2),S('주머니 털기','envy','slash',4,2,4,'win:@sp:5')],pat:[[0,1]],shard:'rat',drop:.4},
+ gsold:{n:'G사 잔당',hp:80,spd:[2,5],res:[1,1,1.25],sr:{pride:1.5},slots:1,look:'gsold',sk:[S('총검술','gloom','pierce',4,2,4),S('제압 사격','sloth','pierce',4,3,3,'last:bind:1')],pat:[[0,1]],shard:'gsold',drop:.45},
+ gbug:{n:'G사 변이병',hp:104,spd:[2,4],res:[.75,1.25,1],sr:{lust:1.5,glut:.75},slots:1,look:'gbug',sk:[S('집게 휘두르기','glut','slash',5,2,4,'c1:rupture:2:1'),S('갑각 돌진','glut','blunt',6,1,10,'hit:rupture:3:1')],pat:[[0,0,1]],shard:'gbug',drop:.45,p:[P('재생하는 갑각',{},['turn:@heal:3'])]},
+ calendar:{n:'재의 달력',hp:330,spd:[2,5],res:[1,.75,1.25],sr:{gloom:1.5,wrath:.5},slots:2,boss:1,nosp:1,look:'calendar',sk:[S('한 장 찢기','wrath','slash',5,2,4,'hit:burn:1:1'),S('오늘의 운세: 흉','gloom','blunt',5,2,5,'win:sink:3:2'),S('종말의 날짜','wrath','blunt',7,2,7,'hit:burn:3:2')],pat:[[0,1],[0,0],[1,0],[2,1]],shard:'calendar',death:'d_calendar',drop:1},
+ hopkins:{n:'홉킨스',hp:165,spd:[4,7],res:[1,1,1],sr:{lust:1.5},slots:2,boss:1,look:'hopkins',sk:[S('뒤에서 하는 계약','envy','pierce',4,2,4,'c1:bleed:2:2'),S('손절','sloth','slash',5,2,5),S('이건 장사야','envy','slash',5,3,4,'last:frag:2')],pat:[[0,1],[1,0],[2,0]],shard:'hopkins',drop:1},
+ larva:{n:'사과벌레',hp:36,spd:[1,4],res:[1.25,1.25,1.25],sr:{wrath:1.5},slots:1,nosp:1,look:'larva',sk:[S('파먹기','glut','pierce',4,2,3,'win:rupture:1:1')],pat:[[0]],shard:'larva',drop:.2},
+ apple:{n:'황금 사과',hp:340,spd:[2,5],res:[1,1.25,.75],sr:{wrath:1.5,glut:.5},slots:3,boss:1,nosp:1,look:'apple',sk:[S('달콤한 향','lust','blunt',5,2,4,'win:sink:3:1'),S('뿌리 뻗기','glut','pierce',5,3,3,'hit:rupture:1:1'),S('과육 붕괴','glut','blunt',8,2,7,'hit:rupture:2:1')],pat:[[0,1],[1,1,0],[2,0]],summon:{id:'larva',every:3,max:2},phase:{at:.5,msg:'껍질이 갈라진다. 안쪽에서 무수한 턱이 웃는다.',pow:1,pat:[[1,2],[0,1,1],[2,1,0]]},shard:'apple',death:'d_apple',drop:1},
+ mblade:{n:'비친 검객',hp:96,spd:[4,8],res:[.75,1.25,1],sr:{gloom:1.5},slots:1,look:'mblade',sk:[S('일섬','pride','slash',5,2,5,'use:@poise:3:2'),S('달 가르기','pride','slash',6,3,4,'if:@poise:5:2')],pat:[[0,0,1]],shard:'mblade',drop:.4},
+ mclean:{n:'비친 정리 요원',hp:104,spd:[3,6],res:[1,1,1.25],sr:{sloth:1.5},slots:1,look:'mclean',sk:[S('수하물 정리','gloom','slash',5,2,4,'use:@charge:0:3'),S('차원 절단','gloom','slash',6,3,4,'if:@charge:4:3')],pat:[[0,1]],shard:'mclean',drop:.4},
+ mnail:{n:'비친 쇠못',hp:120,spd:[2,5],res:[1,.75,1.25],sr:{pride:1.5},slots:1,look:'mnail',sk:[S('못 박기','wrath','blunt',5,2,5,'c1:bleed:3:2'),S('정화','wrath','blunt',7,1,13,'hit:bleed:4:2')],pat:[[0,0,1]],shard:'mnail',drop:.4},
+
+ /* ---- 구역의 적 ---- */
+ punk:{n:'중지 작은 아우',hp:66,spd:[3,6],res:[1,1.25,1],sr:{gloom:1.5},slots:1,look:'punk',sk:[S('빚 독촉','envy','blunt',4,2,3),S('이자까지','wrath','blunt',4,2,5,'hit:tremor:2:1')],pat:[[0,0,1]],shard:'ledger',drop:.35},
+ midbro:{n:'중지 큰 아우',hp:300,spd:[3,6],res:[1,1.25,.75],sr:{gloom:1.5,envy:.75},slots:2,boss:1,look:'midbro',sk:[S('장부 넘기기','envy','blunt',4,2,4,'c1:tremor:2:1'),S('머리값','wrath','blunt',5,2,5,'hit:bleed:2:1'),S('셈은 끝까지','envy','blunt',6,3,4,'last:burst')],pat:[[0,1],[1,0],[2,0]],shard:'ledger',death:'d_field',drop:1,p:[P('셈이 맞지 않다',{},['hurt:tremor:1:1'])]},
+ mariachi:{n:'로스 마리아치스',hp:160,spd:[4,7],res:[1.25,1,1],sr:{sloth:1.5},slots:1,look:'mariachi',sk:[S('흥겨운 찌르기','lust','pierce',4,3,2),S('파냐타 파티~!','lust','pierce',4,2,5,'hit:bleed:2:1')],pat:[[0,1]],shard:'marks',drop:.35},
+ icefolk:{n:'얼어붙은 이웃',hp:88,spd:[1,4],res:[1,.75,1.25],sr:{wrath:1.5,gloom:.5},slots:1,nosp:1,look:'icefolk',sk:[S('차가운 손','gloom','blunt',4,2,4,'win:sink:2:1'),S('왜 우리였어','gloom','slash',5,2,4,'hit:bind:1')],pat:[[0,1]],shard:'frost',drop:.3},
+ taxman:{n:'도끼 자국의 노파',hp:385,spd:[2,5],res:[1.25,.75,1],sr:{wrath:1.5,gloom:.5},slots:2,boss:1,nosp:1,look:'taxman',sk:[S('명부 확인','gloom','slash',5,2,4,'win:sink:2:2'),S('체납 압류','sloth','pierce',5,3,3,'last:bind:2'),S('마지막 줄','gloom','slash',7,2,6,'hit:sink:3:1')],pat:[[0,1],[1,0],[2,0]],phase:{at:.5,msg:'얼음 장부의 마지막 줄에 로쟈의 이름이 떠오른다.',pow:1,pat:[[2,1],[0,1,0]]},shard:'frost',death:'d_field',drop:1},
+ villager:{n:'웃는 이웃',hp:62,spd:[2,5],res:[1,1,1],sr:{sloth:1.5},slots:1,nosp:1,look:'villager',sk:[S('화관 씌우기','lust','blunt',4,2,3,'win:sink:1:2'),S('같이 웃어요','lust','blunt',4,3,3)],pat:[[0,1]],shard:'wreath',drop:.3},
+ harvest:{n:'추수제',hp:380,spd:[2,5],res:[1.25,1,.75],sr:{wrath:1.5,lust:.5},slots:2,boss:1,nosp:1,look:'harvest',sk:[S('기쁨을 심다','lust','blunt',5,2,4,'win:sink:2:2'),S('슬픔을 베다','gloom','slash',5,3,3,'hit:bleed:1:1'),S('마흔다섯 번째','glut','blunt',7,2,6,'hit:rupture:3:2')],pat:[[0,1],[1,0],[2,1]],phase:{at:.5,msg:'가지마다 달린 얼굴이 한꺼번에 다른 표정을 짓는다.',pow:1,pat:[[2,1],[0,1,0]]},shard:'wreath',death:'d_field',drop:1},
+ inq:{n:'N사 심문관',hp:78,spd:[3,6],res:[1,.75,1.25],sr:{pride:1.5},slots:1,look:'inq',sk:[S('못질','wrath','pierce',4,2,4,'c1:bleed:2:1'),S('이단 심판','wrath','blunt',5,1,9,'hit:bleed:3:1')],pat:[[0,0,1]],shard:'mnail',drop:.3},
+ kromer:{n:'크로머',hp:290,spd:[3,7],res:[1.25,.75,1],sr:{lust:1.5,wrath:.75},slots:2,boss:1,look:'kromer',sk:[S('깊은 찌르기','wrath','pierce',5,2,5,'hit:bleed:2:2'),S('쥐어짐','lust','slash',5,3,3,'win:frag:1'),S('죄악을 꿰뚫는 못','wrath','blunt',7,2,7,'hit:bleed:4:2')],pat:[[0,1],[1,0],[2,0]],phase:{at:.5,msg:'“싱클레어~ 우리 아직 덜 놀았잖아?” 피부 아래의 금빛이 끓어오른다.',pow:1,pat:[[2,1],[0,1,0]]},shard:'kromer',death:'d_field',drop:1},
+ clerk:{n:'퇴근 못 한 사람',hp:66,spd:[2,5],res:[1,1,1.25],sr:{wrath:1.5},slots:1,nosp:1,look:'clerk',sk:[S('네, 알겠습니다','sloth','blunt',4,2,3,'win:bind:1'),S('재검토 부탁드립니다','sloth','slash',4,3,3)],pat:[[0,1]],shard:'stamp',drop:.3},
+ boxboss:{n:'결재 도장',hp:460,spd:[1,4],res:[.75,1.25,1],sr:{wrath:1.5,sloth:.5},slots:2,boss:1,nosp:1,look:'boxboss',sk:[S('반려','sloth','blunt',5,1,11,'hit:tremor:3:1'),S('승인','pride','blunt',5,2,5,'win:frag:1'),S('전원 야근','sloth','blunt',7,2,7,'hit:bind:2')],pat:[[0,1],[1,0],[2,0]],phase:{at:.5,msg:'상자가 덜컹거리며 열린다. 안에서 미뤄 둔 감정이 쏟아진다.',pow:1,pat:[[2,0],[1,1,0]]},shard:'stamp',death:'d_field',drop:1},
+ kguard:{n:'K사 경비',hp:84,spd:[3,6],res:[1,1,1.25],sr:{envy:1.5},slots:1,look:'kguard',sk:[S('제압','sloth','blunt',4,2,4),S('거수자 차단','gloom','pierce',4,3,3,'use:@heal:6')],pat:[[0,1]],shard:'ampule',drop:.35},
+ rose:{n:'장미스패너 해결사',hp:245,spd:[3,6],res:[1,1.25,1],sr:{gloom:1.5},slots:1,look:'rose',sk:[S('톱날 시동','envy','slash',4,3,3,'use:@charge:0:3'),S('해체','envy','slash',5,2,6,'if:@charge:3:2')],pat:[[0,0,1]],shard:'mclean',drop:.3},
+ dongbaek:{n:'동백',hp:350,spd:[3,7],res:[1,1.25,1],sr:{gloom:1.5,lust:.5},slots:2,boss:1,look:'dongbaek',sk:[S('흩날리는 향기','lust','pierce',5,2,4,'win:burn:2:2'),S('피어나는 봉우리','lust','blunt',5,3,4,'hit:burn:1:1'),S('흐드러지는 꽃','wrath','pierce',7,2,7,'hit:burn:3:2')],pat:[[0,1],[1,0],[2,0]],shard:'camellia',death:'d_field',drop:1},
+ dongrang:{n:'동랑',hp:350,spd:[3,6],res:[1,1,1],sr:{lust:1.5,envy:.5},slots:2,boss:1,look:'dongrang',sk:[S('가지치기','envy','blunt',5,2,5,'win:bind:1'),S('솎아내기','glut','slash',5,3,4,'hit:rupture:1:1'),S('채워야 해...','envy','slash',7,2,7,'hit:rupture:3:2')],pat:[[0,1],[1,0],[2,1]],phase:{at:.5,msg:'“하나쯤은 내 것이어도 되잖아.” 울타리가 텃밭을 가둔다.',pow:1,pat:[[2,1],[0,1,0]]},shard:'camellia',death:'d_field',drop:1},
+ mermaid:{n:'인어',hp:78,spd:[2,6],res:[1.25,1,1],sr:{wrath:1.5},slots:1,nosp:1,look:'mermaid',sk:[S('울부짖는 물결','gloom','blunt',4,2,4,'win:sink:2:1'),S('파도의 손아귀','glut','pierce',4,3,3,'hit:bind:1')],pat:[[0,1]],shard:'whale',drop:.3},
+ pirate:{n:'쌍갈고리 해적',hp:175,spd:[3,7],res:[1,1.25,1],sr:{pride:1.5},slots:1,look:'pirate',sk:[S('갈고리 걸기','envy','pierce',4,2,4,'c1:bleed:2:1'),S('갈고리 훅','envy','slash',4,3,3)],pat:[[0,1]],shard:'rat',drop:.35},
+ pallid:{n:'창백한 선원',hp:96,spd:[1,4],res:[.75,1.25,1],sr:{wrath:1.5,gloom:.5},slots:1,nosp:1,look:'pallid',sk:[S('하얀 손','gloom','blunt',5,2,3,'win:sink:2:2'),S('막을 씌우다','sloth','blunt',5,2,5,'hit:bind:1')],pat:[[0,1]],shard:'whale',drop:.35},
+ ahab:{n:'에이해브',hp:430,spd:[3,6],res:[1,1,1],sr:{sloth:1.5,pride:.75},slots:2,boss:1,look:'ahab',sk:[S('노련한 작살질','pride','pierce',5,1,12,'hit:bleed:3:1'),S('내 지시에 복종해','pride','slash',5,3,4,'win:@!pow:1'),S('불 같은 작살','wrath','pierce',8,2,7,'hit:rupture:3:2')],pat:[[0,1],[1,0],[2,0]],phase:{at:.5,msg:'“비켜라! 저것은 나의 고래다!” 남은 줄이 전부 그녀의 손으로 감긴다.',pow:1,pat:[[2,1],[0,1,1]]},shard:'whale',death:'d_field',drop:1},
+ butler:{n:'언쇼가 집사',hp:92,spd:[3,6],res:[1,1,1.25],sr:{lust:1.5},slots:1,look:'butler',sk:[S('정중한 거절','pride','slash',4,3,3),S('쫓아내기','pride','pierce',5,2,5)],pat:[[0,1]],shard:'hunt',drop:.3},
+ hunt:{n:'사냥 유령',hp:100,spd:[3,7],res:[.75,1,1.25],sr:{gloom:1.5},slots:1,nosp:1,look:'hunt',sk:[S('쫓기는 자의 비명','wrath','slash',5,2,4,'win:sink:2:1'),S('목덜미','envy','pierce',5,3,3,'hit:bleed:1:1')],pat:[[0,1]],shard:'hunt',drop:.35},
+ erlking:{n:'마왕',hp:335,spd:[3,7],res:[1,1,1],sr:{lust:1.5,envy:.75},slots:3,boss:1,look:'erlking',sk:[S('부러진 방망이','envy','blunt',5,2,5,'hit:tremor:2:1'),S('사냥 나팔','wrath','slash',5,3,4,'hit:sink:1:1'),S('모든 세계의 나에게','envy','blunt',8,2,7,'hit:sink:3:2')],pat:[[0,1],[1,0,0],[2,1]],phase:{at:.5,msg:'“네가 없어야 그 애가 웃는다.” 유령들이 그의 등 뒤로 모여든다.',pow:1,pat:[[2,1,0],[1,1,0]]},shard:'hunt',death:'d_king',drop:1},
+ bloodbag:{n:'혈낭',hp:96,spd:[2,5],res:[1.25,1,1],sr:{pride:1.5},slots:1,nosp:1,look:'bloodbag',sk:[S('마른 목','lust','pierce',5,2,4,'hit:bleed:2:1'),S('행렬에 끼세요','lust','slash',5,3,3,'win:@heal:5')],pat:[[0,1]],shard:'thirst',drop:.3},
+ dulcinea:{n:'돌시네아',hp:300,spd:[3,6],res:[1,1.25,1],sr:{pride:1.5,lust:.5},slots:2,boss:1,look:'dul',sk:[S('부채 끝','lust','slash',5,2,5,'hit:bleed:2:1'),S('이백 년의 식탁','glut','pierce',5,3,4,'win:@heal:8'),S('여왕의 행차','lust','slash',7,2,7,'hit:bleed:3:2')],pat:[[0,1],[1,0],[2,0]],shard:'thirst',death:'d_field',drop:1},
+ quixote:{n:'첫 번째 혈귀',hp:250,spd:[2,6],res:[1,1,1],sr:{gloom:1.5,lust:.5},slots:3,boss:1,look:'quixote',sk:[S('가시 창','lust','pierce',6,2,5,'hit:bleed:3:1'),S('풍차가 아니란다','pride','slash',6,3,4,'win:@heal:8'),S('꿈의 끝','lust','pierce',8,3,5,'hit:bleed:2:2')],pat:[[0,1],[1,0,0],[2,1]],phase:{at:.5,msg:'“산초야, 더 세게. 그래야 네가 기사다.”',pow:1,pat:[[2,1,0],[2,0,1]]},shard:'thirst',death:'d_king',drop:1},
+ heishou:{n:'야음의 자객',hp:195,spd:[4,7],res:[1,1.25,1],sr:{sloth:1.5},slots:1,look:'heishou',sk:[S('그림자 밟기','pride','slash',5,2,4,'use:@poise:2:2'),S('소리 없이','gloom','pierce',5,2,5,'if:@poise:4:2')],pat:[[0,1]],shard:'mblade',drop:.3},
+ jiamu:{n:'가모',hp:330,spd:[2,5],res:[1.25,1,.75],sr:{envy:1.5,gloom:.5},slots:3,boss:1,nosp:1,look:'jiamu',sk:[S('보옥요람','gloom','blunt',6,2,4,'win:sink:3:2'),S('괴력난신 - 인사유','sloth','blunt',6,3,4,'hit:bind:1'),S('극선착적공양','gloom','slash',8,2,7,'hit:sink:3:2')],pat:[[0,1],[1,0,0],[2,1]],phase:{at:.5,msg:'가모의 몸에 꽂힌 황금가지가 울었다. 목에서 솟은 선황충이 역대 가주의 목소리로 한꺼번에 말한다.',pow:1,pat:[[2,1,0],[1,1,0]]},shard:'jade',death:'d_king',drop:1},
+ painter:{n:'점묘파 스튜던트',hp:98,spd:[3,6],res:[1,1,1.25],sr:{gloom:1.5},slots:1,look:'painter',sk:[S('점 하나','lust','pierce',4,4,2,'hit:bleed:1:1'),S('번지는 색','envy','slash',5,2,5,'hit:rupture:2:1')],pat:[[0,1]],shard:'paint',drop:.35},
+ docent:{n:'도슨트',hp:365,spd:[3,7],res:[1.25,1,1],sr:{sloth:1.5,lust:.5},slots:3,boss:1,look:'docent',sk:[S('작품 해설','lust','pierce',5,3,3,'hit:rupture:1:1'),S('덧칠','envy','slash',6,2,5,'win:frag:1'),S('원제 〈당신〉','lust','slash',8,3,5,'hit:rupture:2:1')],pat:[[0,1],[1,0,0],[2,1]],phase:{at:.5,msg:'“떼지 마시라니까요.” 물감이 천장까지 차오른다.',pow:1,pat:[[2,1,0],[0,0,1]]},shard:'paint',death:'d_king',drop:1},
+ thumb:{n:'엄지 솔다토',hp:140,spd:[3,6],res:[1,1,1],sr:{envy:1.5},slots:1,look:'thumb',sk:[S('예의를 갖춰라','pride','pierce',5,2,4,'hit:tremor:2:1'),S('일제 사격','wrath','pierce',5,3,4,'hit:burn:1:1')],pat:[[0,1]],shard:'salute',drop:.35},
+ yoru:{n:'소지 아비',hp:355,spd:[4,8],res:[.75,1.25,1],sr:{lust:1.5,pride:.75},slots:3,boss:1,look:'yoru',sk:[S('이연[二連]','pride','slash',6,2,4,'use:@poise:3:2'),S('쾌섬[快閃]','gloom','slash',6,3,4,'if:@poise:5:2'),S('절명[絶命]','pride','slash',8,2,7,'hit:sink:3:1')],pat:[[0,1],[1,0,0],[2,0]],shard:'web',death:'d_king',drop:1},
+ valen:{n:'발렌치나',hp:205,spd:[3,7],res:[1,1,1],sr:{envy:1.5,wrath:.75},slots:3,boss:1,look:'valen',sk:[S('콜피 디 탈리오','wrath','blunt',6,2,5,'hit:tremor:3:1'),S('세치오나투라 디 체르보','wrath','pierce',6,3,3,'hit:burn:2:1'),S('꿰뚫는 탄환','pride','pierce',7,2,6,'last:burst')],pat:[[0,1],[1,0,1],[2,0]],phase:{at:.5,msg:'“기꺼이 이 탄환으로 꿰뚫어 주지.” 한쪽 눈에서 피가 흐른다. 예지안이 둘을 동시에 본다.',pow:1,pat:[[2,1,0],[1,1,0]]},shard:'salute',death:'d_king',drop:1},
+ rouge:{n:'르루주 고위 스태프',hp:108,spd:[4,7],res:[1.25,1,1],sr:{sloth:1.5},slots:1,look:'rouge',sk:[S('이 낫으로 답하나이다!','lust','slash',5,2,4,'hit:bleed:2:1'),S('남김없이 먹어치우겠나이다!','glut','pierce',5,3,4,'win:@heal:5')],pat:[[0,1]],shard:'appetite',drop:.35},
+ noir:{n:'르누아르 메종',hp:195,spd:[3,6],res:[1,1,1.25],sr:{lust:1.5},slots:1,look:'noir',sk:[S('당신 가격은?','pride','blunt',5,2,5,'win:bind:1'),S('하자 투성이군','sloth','pierce',6,2,5,'hit:rupture:2:1')],pat:[[0,1]],shard:'receipt',drop:.35},
+ brandm:{n:'르누아르 브랜드 매니저',hp:215,spd:[3,6],res:[1,1,1.25],sr:{lust:1.5,sloth:.75},slots:2,boss:1,look:'brandm',sk:[S('못 박히라','pride','pierce',5,2,5,'win:bind:1'),S('두드림','sloth','blunt',6,2,5,'hit:rupture:2:1'),S('탄생을 끊으리라','pride','pierce',7,3,4,'hit:rupture:2:1')],pat:[[0,1],[1,0],[2,0]],phase:{at:.5,msg:'“보존 신역을 선포한다.” 못이 박힌 자리마다 시간이 멎는다.',pow:1,pat:[[2,1],[0,1]]},shard:'receipt',death:'d_field',drop:1},
+ couture:{n:'재단사 잔느',hp:300,spd:[3,7],res:[1.25,1,1],sr:{wrath:1.5,gloom:.5},slots:3,boss:1,nosp:1,look:'couture',sk:[S('재단 못 준비','pride','pierce',5,3,3,'win:frag:1'),S('시점 고정','gloom','slash',6,2,5,'hit:sink:2:1'),S('패턴과 설계','envy','slash',6,3,4,'last:bind:1'),S('권한: 재구축','gloom','blunt',8,2,7,'hit:sink:3:2')],pat:[[0,1],[1,0,2],[2,1]],phase:{at:.5,msg:'흰 옷자락이 붉은 풍차처럼 돈다. 물랑루주. 방 전체가 그의 시선이 되었다.',pow:1,pat:[[3,1,0],[2,1,0]]},shard:'receipt',death:'d_king',drop:1},
+ buffet:{n:'뷔페',hp:270,spd:[2,6],res:[1,1,1],sr:{gloom:1.5,glut:.5},slots:3,boss:1,nosp:1,look:'buffet',sk:[S('주 멕스퓔스','glut','pierce',6,2,4,'win:@heal:6'),S('주 므 크라슈','glut','slash',6,3,4,'hit:rupture:1:1'),S('라 퓔시옹','glut','blunt',9,2,7,'hit:rupture:3:2')],pat:[[0,1],[1,0,0],[2,1]],phase:{at:.45,msg:'붉은 몸 안쪽에서 작은 목소리가 들린다. “…배 안 고파지면, 또 따라가도 돼?”',pow:1,pat:[[2,1,0],[1,1,0]]},shard:'appetite',death:'d_king',drop:1},
+ warden:{n:'간수',hp:390,spd:[3,6],res:[.75,1.25,1],sr:{lust:1.5,pride:.5},slots:3,boss:1,nosp:1,look:'warden',sk:[S('죄악감이 그대를 옥죈다','sloth','pierce',6,3,3,'win:bind:1'),S('단죄','pride','slash',6,2,5,'last:frag:1'),S('심판','pride','blunt',9,2,7,'hit:tremor:4:2')],pat:[[0,1],[1,0,0],[2,1]],phase:{at:.5,msg:'두건 아래에서 늙은 사제의 한숨이 샌다. “몇 번을 돌려보내야 알아듣겠나. 뉘우쳐라. 뉘우치란 말이다.”',pow:1,pat:[[2,1,0],[1,0,1]]},shard:'receipt',death:'d_king',drop:1},
+ book:{n:'날아다니는 책',hp:92,spd:[4,8],res:[1.25,1.25,1],sr:{wrath:1.5},slots:1,nosp:1,look:'book',sk:[S('종이 모서리','gloom','slash',5,4,2,'hit:bleed:1:1'),S('밑줄','gloom','pierce',6,2,5,'win:sink:2:1')],pat:[[0,1]],shard:'page',drop:.35},
+ silence:{n:'검은 침묵의 책',hp:290,spd:[4,8],res:[1,1,1],sr:{glut:1.5,gloom:.5},slots:3,boss:1,nosp:1,look:'silence',sk:[S('장갑 갈아 끼기','gloom','slash',6,3,3,'use:@poise:3:2'),S('그건 그거고','sloth','blunt',7,2,5,'hit:tremor:3:1'),S('이건 이거지','wrath','slash',8,4,4,'if:@poise:5:1')],pat:[[0,1],[1,0,0],[2,1]],phase:{at:.5,msg:'책장이 저절로 마지막 장까지 넘어간다. 롤랑이 고개를 돌린다.',pow:1,pat:[[2,1,0],[2,0,0]]},shard:'page',death:'d_king',drop:1},
+ dough:{n:'이름 없는 반죽',hp:120,spd:[1,5],res:[.75,1,1.25],sr:{wrath:1.5},slots:1,nosp:1,look:'dough',sk:[S('얼굴 빌리기','envy','blunt',5,2,5,'win:frag:1'),S('들러붙기','sloth','blunt',6,2,4,'hit:bind:1')],pat:[[0,1]],shard:'crumb',drop:.35},
+ gubo:{n:'구보',hp:250,spd:[4,8],res:[1,1.25,1],sr:{lust:1.5,gloom:.75},slots:2,boss:1,look:'gubo',sk:[S('굽은 칼','gloom','slash',5,2,4,'c1:bleed:2:1'),S('산책자의 관찰','pride','pierce',5,3,3,'win:frag:1'),S('소설의 결말','gloom','slash',7,2,6,'hit:sink:2:2')],pat:[[0,1],[1,0],[2,0]],shard:'crumb',death:'d_field',drop:1},
+ hermann:{n:'헤르만',hp:270,spd:[3,6],res:[1,1,1],sr:{lust:1.5,sloth:.75},slots:3,boss:1,look:'hermann',sk:[S('너는 참 약하구나','gloom','blunt',6,2,5,'win:sink:3:2'),S('엄마 말 들어야지','pride','blunt',6,3,4,'hit:tremor:2:1'),S('모든 거울을 깨는 손','pride','blunt',9,2,7,'hit:sink:3:1')],pat:[[0,1],[1,0,0],[2,1]],phase:{at:.5,msg:'거울 속의 헤르만들이 한꺼번에 입을 연다. “착하지.”',pow:1,pat:[[2,1,0],[1,1,0]]},shard:'crumb',death:'d_king',drop:1},
+ conductor:{n:'얼굴 없는 역무원',hp:310,spd:[3,6],res:[1.25,1,.75],sr:{envy:1.5,gloom:.5},slots:3,boss:1,nosp:1,look:'conductor',sk:[S('검표','sloth','pierce',6,2,4,'win:bind:2'),S('무임승차 적발','envy','blunt',6,2,6,'last:frag:1'),S('이번 역은 당신입니다','gloom','blunt',8,3,5,'hit:sink:2:1')],pat:[[0,1],[0,1,0],[2,0]],phase:{at:.45,msg:'“안내 말씀 드립니다. 좌석은 열두 개입니다.”',pow:1,pat:[[2,1],[0,1,2]]},shard:'conductor',death:'d_conductor',drop:1},
+ origin:{n:'14번의 원본',hp:290,spd:[4,7],res:[1,1,1],sr:{},slots:3,boss:1,look:'origin',mirror:1,sk:[],pat:[[0,1],[0,0,1],[2,0]],phase:{at:.5,msg:'“그 몸짓, 그 숨, 그 이름. 전부 내 거였어.”',pow:2,pat:[[2,1,0],[1,1,0],[2,2]]},shard:'origin',death:'d_origin',drop:0},
+ clock:{n:'되감긴 시계',hp:460,spd:[3,7],res:[1,1,1],sr:{sloth:1.5,pride:.75},slots:3,boss:1,nosp:1,look:'clock',sk:[S('초침','pride','pierce',5,4,3),S('분침','sloth','slash',6,2,6,'last:bind:2'),S('시침','gloom','blunt',9,1,14,'hit:tremor:5:2')],pat:[[0,1],[2,0,1],[1,1,0]],phase:{at:.5,msg:'톱니가 거꾸로 돌기 시작한다.',pow:1,pat:[[2,1,0],[2,0,0]]},shard:'clock',death:'d_clock',drop:1}
+};
+
+/* ---- 거울 파편 (정수) ----  ero=침식, t=대체할 기술 칸, voice=침식된 말투 */
+const SHARD={
+ hound:{n:'사냥개의 파편',life:'숲에서 이름 대신 휘파람으로 불리던 나',sin:'wrath',ero:7,p:P('냄새 추적',{dmg:.08},[]),t:0,sk:S('쫓아가 찍기','wrath','slash',4,1,9),voice:'쫓아라. 피 냄새가 식기 전에.'},
+ marks:{n:'명사수의 파편',life:'한쪽 눈을 감고 평생을 산 나',sin:'sloth',ero:7,p:P('숨 참기',{crit:.15},['battle:@poise:3:3']),t:0,sk:S('조준','sloth','pierce',4,2,4,'c1:@poise:2:1'),voice:'숨을 참아. 세상이 멈출 때까지.'},
+ wolf:{n:'늑대의 파편',life:'스승의 가르침만 물고 다니던 나',sin:'wrath',ero:14,p:P('우두머리',{dmg:.1,hp:10},['kill:*!pow:1']),t:1,sk:S('물어뜯기','glut','pierce',4,3,4,'hit:bleed:1:1'),voice:'시간 끌지 마. 냄새는 외웠어.'},
+ rat:{n:'쥐의 파편',life:'훔친 빵을 나눠 먹던 나',sin:'envy',ero:6,p:P('재빠른 손',{spd:1},['win:@sp:2']),t:0,sk:S('쑤시기','glut','pierce',3,4,2),voice:'먼저 먹어. 먼저 도망쳐.'},
+ gsold:{n:'낙오병의 파편',life:'끝난 전쟁에서 제대하지 못한 나',sin:'gloom',ero:9,p:P('참호의 기억',{taken:-.06,hp:8},[]),t:1,sk:S('제압 사격','sloth','pierce',4,3,4,'last:bind:2'),voice:'전방에 적. 후방에도 적.'},
+ gbug:{n:'갑각의 파편',life:'거울을 전부 깨뜨린 나',sin:'glut',ero:12,p:P('재생하는 갑각',{hp:12},['turn:@heal:3']),t:1,sk:S('갑각 돌진','glut','blunt',6,1,13,'hit:rupture:4:2'),voice:'등이 가렵다. 여섯 번째 다리가 가렵다.'},
+ calendar:{n:'재의 달력 파편',life:'내일의 날짜를 이미 태워 버린 나',sin:'wrath',ero:16,p:P('정해진 날',{},['turn:?burn:2:2','win:burn:1:1']),t:2,sk:Object.assign(S('종말의 날짜','wrath','blunt',7,2,8,'hit:burn:3:2'),{w:1}),voice:'오늘은 끝났다. 내일도 끝났다.'},
+ hopkins:{n:'배신자의 파편',life:'가격표를 붙이지 못한 게 없던 나',sin:'envy',ero:12,p:P('손익 계산',{clash:1},['win:frag:1'],'faster'),t:1,sk:S('손절','sloth','slash',5,2,6,'last:frag:2'),voice:'이 사람은 얼마짜리지?'},
+ larva:{n:'벌레 먹은 파편',life:'속부터 비어 간 나',sin:'glut',ero:5,p:P('파먹기',{},['first:rupture:2:1']),t:0,sk:S('파먹기','glut','pierce',4,2,4,'win:rupture:2:1'),voice:'달다. 달다. 달다.'},
+ apple:{n:'황금 사과의 파편',life:'한 입에 전부를 건 나',sin:'glut',ero:20,p:P('썩지 않는 과육',{hp:15,dmg:.08},['kill:@heal:15']),t:2,sk:Object.assign(S('과육 붕괴','glut','blunt',8,2,8,'hit:rupture:3:2'),{w:1}),voice:'한 입만 더. 한 사람만 더.'},
+ mblade:{n:'검객의 파편',life:'벤 것보다 베지 않은 것을 세던 나',sin:'pride',ero:12,p:P('한 호흡',{crit:.25},['turn:@poise:2:1']),t:1,sk:S('일섬','pride','slash',5,2,6,'use:@poise:3:2'),voice:'벨 가치가 있는가.'},
+ mclean:{n:'정리 요원의 파편',life:'승객 명단을 외우고 잊기를 반복한 나',sin:'gloom',ero:12,p:P('비상 동력',{},['turn:@charge:0:2','kill:@!haste:2']),t:2,sk:S('차원 절단','gloom','slash',6,3,6,'if:@charge:4:4'),voice:'특이사항 없음. 특이사항 없음.'},
+ mnail:{n:'쇠못의 파편',life:'옳다고 믿은 만큼 못을 박은 나',sin:'wrath',ero:13,p:P('확신',{pow:1},[],'sp>0'),t:2,sk:S('정화','wrath','blunt',7,1,17,'hit:bleed:5:3'),voice:'불순하다. 전부.'},
+ conductor:{n:'역무원의 파편',life:'내릴 역을 끝내 안내받지 못한 나',sin:'sloth',ero:17,p:P('정시 운행',{spd:1,clash:1},['win:bind:1']),t:2,sk:S('이번 역은 당신입니다','gloom','blunt',7,3,6,'hit:sink:2:1'),voice:'다음 역은 없습니다.'},
+ clock:{n:'시계의 파편',life:'같은 하루를 만 번 산 나',sin:'pride',ero:18,p:P('되감기',{taken:-.08},['turn:@heal:4','turn:@sp:3']),t:1,sk:S('초침','pride','pierce',5,4,4),voice:'다시. 다시. 다시.'},
+ ledger:{n:'장부의 파편',life:'받을 빚만 세며 늙은 나',sin:'envy',ero:9,p:P('이자 계산',{},['first:tremor:2:1','win:burst']),t:0,sk:S('이자까지','envy','blunt',4,2,5,'hit:tremor:3:1'),voice:'하나 줬으면 둘을 받아야지.'},
+ frost:{n:'서리의 파편',life:'이웃의 문을 끝내 두드리지 못한 나',sin:'gloom',ero:10,p:P('녹지 않는 것',{taken:-.05},['win:sink:1:1']),t:1,sk:S('마지막 줄','gloom','slash',5,2,6,'hit:sink:2:1'),voice:'춥다. 문을 열어 줘.'},
+ wreath:{n:'화관의 파편',life:'슬픈 날을 전부 남에게 맡긴 나',sin:'lust',ero:10,p:P('맡겨 둔 기분',{},['turn:@sp:3','battle:@sp:5']),t:1,sk:S('같이 웃어요','lust','blunt',4,3,4,'win:sink:2:1'),voice:'괜찮아. 다 괜찮아.'},
+ kromer:{n:'심문관의 파편',life:'사랑한다며 못을 건넨 나',sin:'wrath',ero:15,p:P('순수의 증명',{dmg:.08},['c1:bleed:1:1']),t:2,sk:S('죄악을 꿰뚫는 못','wrath','blunt',7,2,9,'hit:bleed:4:2'),voice:'너도 사실 원했잖아?'},
+ stamp:{n:'도장의 파편',life:'싫다는 말을 석 달째 미룬 나',sin:'sloth',ero:10,p:P('결재 대기',{hp:12},['win:bind:1']),t:1,sk:S('반려','sloth','blunt',5,1,13,'hit:tremor:3:1'),voice:'네. 알겠습니다. 네.'},
+ ampule:{n:'앰플의 파편',life:'다치기 전으로만 돌아가던 나',sin:'gloom',ero:10,p:P('초과 치유',{},['turn:@heal:3']),t:0,sk:S('거수자 차단','gloom','pierce',4,2,4,'use:@heal:6'),voice:'한 번만 더 맞으면 돼.'},
+ camellia:{n:'동백의 파편',life:'꽃째로 떨어지는 쪽을 고른 나',sin:'lust',ero:13,p:P('낙화',{dmg:.05},['win:burn:2:1']),t:2,sk:Object.assign(S('피어나는 봉우리','lust','blunt',6,3,5,'hit:burn:2:1'),{w:1}),voice:'시들기 전에 떨어질 거야.'},
+ whale:{n:'창백한 파편',life:'고래 배 속에서 이름을 묻은 나',sin:'gloom',ero:14,p:P('하얀 막',{taken:-.07,hp:8},[]),t:1,sk:S('작살 던지기','pride','pierce',5,1,14,'hit:bleed:3:1'),voice:'저기 있다. 하얗게, 저기.'},
+ hunt:{n:'사냥꾼의 파편',life:'모든 세계에서 나를 쫓은 나',sin:'envy',ero:15,p:P('쫓는 자와 쫓기는 자',{dmg:.1},['kill:@sp:10'],'boss'),t:2,sk:S('모든 세계의 나에게','envy','blunt',7,2,9,'hit:sink:3:2'),voice:'나만 없으면 된다.'},
+ thirst:{n:'갈증의 파편',life:'이백 년째 한 모금을 참은 나',sin:'lust',ero:15,p:P('참는 법',{},['win:@heal:4','win:bleed:1:1']),t:1,sk:S('마른 목','lust','pierce',5,3,4,'hit:bleed:2:1'),voice:'한 모금이면 된다고 했잖아.'},
+ jade:{n:'옥의 파편',life:'구경거리로 태어난 나',sin:'gloom',ero:17,p:P('보고 있는 눈',{clash:1},['battle:@sp:10']),t:2,sk:Object.assign(S('극선착적공양','gloom','slash',7,2,8,'hit:sink:3:2'),{w:1}),voice:'웃으렴. 보고 계시잖니.'},
+ paint:{n:'물감의 파편',life:'액자 안에서 마르기를 기다린 나',sin:'lust',ero:13,p:P('덜 마른 색',{},['hit:rupture:1:0','first:rupture:1:1']),t:0,sk:S('점 하나','lust','pierce',4,4,2,'hit:rupture:1:1'),voice:'움직이지 마. 번진다.'},
+ salute:{n:'경례의 파편',life:'예의로 사람을 쏜 나',sin:'pride',ero:14,p:P('위계',{clash:1},['win:tremor:2:1']),t:2,sk:S('일제 사격','wrath','pierce',6,3,6,'hit:burn:1:1'),voice:'고개를 숙여라. 순서대로.'},
+ web:{n:'거미줄의 파편',life:'자장가로 사람을 벤 나',sin:'pride',ero:16,p:P('한 가닥',{crit:.2},['turn:@poise:2:1']),t:2,sk:S('절명[絶命]','pride','slash',7,2,9,'use:@poise:4:2'),voice:'착하지. 움직이지 마라.'},
+ appetite:{n:'식욕의 파편',life:'배가 고파서 신이 된 나',sin:'glut',ero:15,p:P('끝없는 식탁',{hp:10},['win:@heal:3','kill:@heal:10']),t:1,sk:S('주 므 크라슈','glut','slash',5,3,4,'win:@heal:5'),voice:'배고파. 아직도 배고파.'},
+ receipt:{n:'영수증의 파편',life:'규칙을 어긴 적이 한 번도 없는 나',sin:'pride',ero:13,p:P('규정 준수',{taken:-.06,clash:1},[]),t:1,sk:S('당신 가격은?','pride','blunt',5,2,6,'win:bind:1'),voice:'규정에 없습니다. 불가합니다.'},
+ page:{n:'책장의 파편',life:'끝까지 읽히지 않은 나',sin:'gloom',ero:15,p:P('다음 장',{},['turn:@haste:1','win:sink:1:1']),t:2,sk:S('이건 이거지','wrath','slash',6,4,5,'use:@poise:3:1'),voice:'그건 그거고, 이건 이거지.'},
+ crumb:{n:'반죽의 파편',life:'이름을 받지 못하고 구워진 나',sin:'envy',ero:16,p:P('빌린 얼굴',{pow:1},['turn:@sp:-2']),t:1,sk:S('얼굴 빌리기','envy','blunt',5,2,7,'win:frag:1'),voice:'나는 누구 얼굴이었지?'},
+ origin:{n:'원본의 파편',life:'이 몸의 첫 번째 주인',sin:'envy',ero:0,p:P('겹쳐진 두 사람',{pow:1,hp:20},['turn:@sp:4']),t:2,sk:S('돌려받은 이름','envy','slash',7,4,5,'win:@sp:8'),voice:'고마워.'},
+ /* 사인 파편: 보스에게 죽었을 때 단 한 번 */
+ d_wolf:{n:'사인 파편 · 찢긴 목',life:'늑대에게 물려 죽은 나',sin:'lust',ero:10,death:1,p:P('두 번은 안 물려',{dmg:.12},['hurt:bleed:2:2']),t:1,sk:S('마지막 숨으로','lust','slash',5,2,7,'hit:bleed:2:2'),voice:'목이 시리다.'},
+ d_field:{n:'사인 파편 · 이름 없는 골목',life:'지도에도 없는 자리에서 죽은 나',sin:'sloth',ero:10,death:1,p:P('두 번째 지도',{taken:-.08},['battle:@haste:2']),t:0,sk:S('막다른 길','sloth','blunt',4,2,6,'hit:tremor:2:1'),voice:'여기, 와 본 적 있어.'},
+ d_king:{n:'사인 파편 · 왕의 발치',life:'이야기의 주인에게 죽은 나',sin:'pride',ero:14,death:1,p:P('조연의 고집',{dmg:.12,clash:1},[],'boss'),t:2,sk:S('각본에 없는 한 수','pride','slash',7,3,7,'win:@sp:6'),voice:'이번엔 내 장면이다.'},
+ d_calendar:{n:'사인 파편 · 타 버린 날짜',life:'정해진 날에 죽은 나',sin:'wrath',ero:12,death:1,p:P('기일',{},['turn:?burn:3:1','battle:@!pow:2']),t:2,sk:S('내 제삿날','wrath','blunt',7,3,6,'hit:burn:2:2'),voice:'오늘이 그날이다.'},
+ d_apple:{n:'사인 파편 · 삼켜진 이름',life:'사과 속에서 녹은 나',sin:'glut',ero:14,death:1,p:P('안쪽에서부터',{hp:15},['hurt:rupture:3:1']),t:2,sk:S('역류','glut','pierce',6,4,5,'hit:rupture:1:1'),voice:'아직 소화되지 않았어.'},
+ d_conductor:{n:'사인 파편 · 하차 처리',life:'명단에서 지워져 죽은 나',sin:'sloth',ero:14,death:1,p:P('명단에 없는 승객',{taken:-.1,spd:1},[]),t:1,sk:S('무임승차','sloth','slash',5,3,6,'last:frag:2'),voice:'나는 원래 없었다.'},
+ d_origin:{n:'사인 파편 · 나에게 죽은 나',life:'빼앗은 이름을 도로 빼앗긴 나',sin:'envy',ero:12,death:1,p:P('자기혐오',{dmg:.15,clash:1},[],'boss'),t:2,sk:S('자문자답','envy','pierce',7,3,7,'win:@sp:8'),voice:'누가 누구를 죽였지?'},
+ d_clock:{n:'사인 파편 · 멈춘 초침',life:'0초에 갇혀 죽은 나',sin:'pride',ero:14,death:1,p:P('영원한 찰나',{pow:1},['turn:@haste:1']),t:1,sk:S('영시','pride','slash',6,2,8),voice:'똑. 딱. 똑.'}
+};
+const GRADE=['','희미한','선명한','완전한'];
+const POOL=[['hunter','crossbow','rat','larva','punk'],['rat','gsold','gbug','villager','mariachi','icefolk'],['gsold','gbug','inq','clerk','kguard','rose'],['mblade','mclean','mermaid','pallid','butler','hunt'],['mnail','bloodbag','heishou','painter','thumb','noir','rouge','book']];
+if(typeof module!='undefined')module.exports={SIN,TYPE,STN_,BF,S,D,P,FACTION,MIRROR,WEAPON,BUILD,EFFECT,SINNER,FOE,SHARD,GRADE,POOL,kwFx};

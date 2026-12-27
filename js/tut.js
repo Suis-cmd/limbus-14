@@ -1,0 +1,65 @@
+/* 튜토리얼: 화면의 한 곳만 밝히고 그 자리에서 설명한다. do 가 있는 단계는 직접 눌러야 넘어간다 */
+const Tut = {
+  l: null, i: 0, k: '', tm: 0,
+  seen: k => !!(M.tt && (M.tt.off || M.tt[k])),
+  start(k, l, o = {}) {
+    if (!o.force && this.seen(k)) { if (o.end) o.end(); return; }
+    this.close(); this.k = k; this.o = o; this.i = 0; this.tk = token; this.l = l.filter(s => !s.if || s.if()); if (!this.l.length) return;
+    const d = this.d = document.createElement('div'); d.className = 'tut'; d.innerHTML = '<i class="dm"></i><i class="dm"></i><i class="dm"></i><i class="dm"></i><i class="hole"></i><div class="tb" role="dialog" aria-label="튜토리얼"><p class="tn"></p><h3></h3><p class="tx"></p><div class="row sp"><button class="sk_">건너뛰기</button><button class="main nx"></button></div></div>';
+    document.body.append(d); d.querySelector('.sk_').onclick = () => this.skip(); d.querySelector('.nx').onclick = () => this.next(); this.tm = setInterval(() => this.tick(), 90); this.show();
+  },
+  el(s) { const e = typeof s.at == 'function' ? s.at() : $(s.at); return e && e.isConnected && e.getClientRects().length ? e : null; },
+  show() {
+    const s = this.l[this.i]; if (!s) return this.done(); const e = this.el(s); if (!e) { this.i++; return this.show(); }
+    const r = e.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 20) e.scrollIntoView({ block: r.height > innerHeight * .6 ? 'start' : 'center' }); if (r.height > innerHeight * .6) scrollBy(0, -60);
+    const q = x => this.d.querySelector(x); q('.tn').textContent = `튜토리얼 ${this.i + 1}/${this.l.length}`; q('h3').textContent = s.t; q('.tx').textContent = s.x; q('.nx').textContent = this.i == this.l.length - 1 ? '알겠습니다' : '다음'; q('.nx').hidden = !!s.do; q('.hole').classList.toggle('free', !!s.do); if (s.on) s.on(); this.tick(); if (!s.do) q('.nx').focus({ preventScroll: true });
+  },
+  tick() {
+    if (!this.l) return; if (token != this.tk) return this.close(); const hide = !$('#modal').hidden || playing; this.d.hidden = hide; if (hide) return; const s = this.l[this.i]; if (s.do && s.do()) return this.next();
+    const e = this.el(s); if (!e) return; const b = e.getBoundingClientRect(), g = 6, W = innerWidth, H = innerHeight, x = Math.max(2, b.left - g), y = Math.max(2, b.top - g), r = Math.min(W - 2, b.right + g), t = Math.min(H - 2, b.bottom + g), k = [x, y, r, t].map(Math.round).join(); if (k == this.lk && this.li == this.i) return; this.lk = k; this.li = this.i;
+    const set = (n, l, u, w, h) => Object.assign(n.style, { left: l + 'px', top: u + 'px', width: Math.max(0, w) + 'px', height: Math.max(0, h) + 'px' }), m = this.d.children; set(m[0], 0, 0, W, y); set(m[1], 0, t, W, H - t); set(m[2], 0, y, x, t - y); set(m[3], r, y, W - r, t - y); set(m[4], x, y, r - x, t - y);
+    const c = m[5], bw = c.offsetWidth, bh = c.offsetHeight, mid = clamp((x + r) / 2 - bw / 2, 8, W - bw - 8), my = clamp((y + t) / 2 - bh / 2, 8, H - bh - 8); let p = H - t > bh + 16 ? [mid, t + 10] : y > bh + 16 ? [mid, y - bh - 10] : W - r > bw + 16 ? [r + 10, my] : x > bw + 16 ? [x - bw - 10, my] : [[8, H - bh - 8], [W - bw - 8, H - bh - 8], [8, 8], [W - bw - 8, 8], [mid, H - bh - 8]].map(q => [Math.max(0, Math.min(q[0] + bw, r) - Math.max(q[0], x)) * Math.max(0, Math.min(q[1] + bh, t) - Math.max(q[1], y)), q]).sort((a, b) => a[0] - b[0])[0][1]; c.style.left = p[0] + 'px'; c.style.top = p[1] + 'px';
+  },
+  next() { this.i++; this.show(); },
+  mark() { M.tt = M.tt || {}; M.tt[this.k] = 1; saveMeta(); },
+  done() { const o = this.o; this.mark(); this.close(); if (o.end) o.end(); },
+  skip() { this.done(); },
+  close() { clearInterval(this.tm); if (this.d) this.d.remove(); this.d = this.l = null; this.lk = ''; }
+};
+const TUT = {
+  make: () => [
+    { at: '.tabs', t: '네 칸을 차례로 정합니다', x: '모습, 소속, 기술, 확인 순서입니다. 처음이라면 이름만 바꾸고 바로 확인으로 가도 됩니다. 기본 구성으로도 충분히 싸울 수 있습니다.' },
+    { at: () => $('.nav .bk'), t: '뒤로 가는 단추', x: '어느 화면에서든 왼쪽 위의 이 단추로 돌아갑니다. 기기의 뒤로 가기와 Esc도 같은 일을 합니다. 진행은 저장됩니다.' }],
+  scene: () => [
+    { at: '#box', t: '이야기를 넘기는 법', x: '화면 아무 곳이나 누르면 다음 대사가 나옵니다. 글자가 나오는 도중에 누르면 한꺼번에 보입니다.' },
+    { at: '.hud', t: '놓친 대사는 다시', x: '지난 대사를 다시 읽거나, 선택지가 나올 때까지 건너뛸 수 있습니다.' }],
+  pick: () => [{ at: '#chs', t: '선택은 뒤까지 남습니다', x: '색 딱지가 붙은 선택지는 특별한 근거로 하는 말입니다. 앞일을 아는 척하면 잘 통하지만 의심이 오를 수 있습니다. 무엇을 골랐는지에 따라 뒤의 사건과 살아남는 사람이 달라집니다.' }],
+  card: () => [
+    { at: '#cb', if: () => $('#cb') && !$('#cb').hidden, t: '아는 것을 직접 꺼낼 수 있습니다', x: '선택지를 기다리지 않아도 됩니다. 대사가 나오는 중이든 고르는 중이든 이 단추로 카드를 꺼내, 곁에 있는 누구에게나 보여 줄 수 있습니다. 맞는 사람에게 제때 꺼내면 이야기가 바뀝니다.' },
+    { at: '#cb', if: () => $('#cb') && !$('#cb').hidden, t: '기억에는 의심이 따릅니다', x: '엉뚱한 사람에게 꺼내면 의심만 오릅니다. 현장에서 찾아낸 증거로 말하면 같은 일을 의심 없이 할 수 있습니다. 꺼내지 않고 지나가도 됩니다.' }],
+  look: () => [
+    { at: '#lkv', t: '여기서는 직접 돌아다닙니다', x: '바닥을 누르면 걸어가고, 물건이나 사람을 누르면 다가갑니다. 화면을 옆으로 밀면 안 보이는 곳까지 볼 수 있습니다. 어디부터 볼지 정해진 순서는 없습니다.' },
+    { at: '#tm', t: '시간은 넉넉하지 않습니다', x: '다가가서 보는 건 공짜지만, 뒤지거나 말을 걸 때마다 한 칸을 씁니다. 다 쓴 뒤에도 계속할 수는 있습니다. 대신 모두가 다칩니다.' },
+    { at: '.lf', t: '찾은 것은 카드가 됩니다', x: '카드는 여기 있는 사람에게 바로 보여 줘도 되고, 물건에 써 봐도 되고, 나중 대화까지 들고 가도 됩니다. 언제든 그만두고 떠날 수 있습니다.' }],
+  map: () => [{ at: '.fork', t: '다음에 부딪칠 일', x: '하나를 고르면 바로 시작됩니다. 강적이라고 적힌 곳은 제대로 된 전투이고, 잔챙이는 한 번 고르면 끝납니다.' }],
+  sortie: () => [
+    { at: '.crew', if: () => $('.crew'), t: '함께 갈 사람을 고릅니다', x: '얼굴을 누르면 넣고 뺍니다. 형광펜을 칠한 사람이 데려가는 사람입니다. 자리마다 들어갈 수 있는 수가 다릅니다.' },
+    { at: '[data-a=ok]', t: '준비가 되면 들어갑니다', x: '단테와 14번은 언제나 함께 갑니다.' }],
+  hub: () => [
+    { at: '.jh', t: '아흔째 날까지 갑니다', x: '여기는 버스입니다. 날이 지나면 우리가 가지 않은 사건은 우리 없이 끝나고, 그 결과도 뒤에 남습니다.' },
+    { at: '.city', if: () => $('.city'), t: '검게 칠한 곳에서 사건이 벌어집니다', x: '아래 숫자는 남은 날입니다. 붉은 테두리는 본사가 가라고 한 곳입니다. 누르면 자세한 내용이 나옵니다.' },
+    { at: '[data-a=goto]', if: () => $('[data-a=goto]'), t: '갈 곳을 정했다면', x: '이 단추로 회의를 엽니다. 본사 지시와 다른 곳을 고르면 신용으로 설득해야 합니다.' },
+    { at: '.tb2 [data-v=do]', t: '출발하기 전에 할 일', x: '할 일 칸입니다. 하루에 쓸 수 있는 시간이 정해져 있습니다. 의심, 침식, 단테의 고통이 100이 되면 여정이 끝나니 높아진 것부터 낮추세요.' },
+    { at: '.tb2 [data-v=mate]', t: '말을 걸면 신뢰가 쌓입니다', x: '동료 칸입니다. 신뢰가 높을수록 전투에서 내 부탁을 잘 들어줍니다.' },
+    { at: '.tb2 [data-v=me]', t: '나를 강하게', x: '적을 쓰러뜨리고 얻은 파편을 몸에 비추고, 기술을 고치는 곳입니다. 숫자가 붙으면 새로 볼 것이 있다는 뜻입니다.' }],
+  bt: () => { const f = B.en.find(alive), mt = ally_().length; return [
+    { at: () => { const u = me_(), e = el(u); return e && e.querySelector('.bd'); }, t: '이 사람이 당신입니다', x: mt ? '당신이 직접 움직이는 건 14번 한 명뿐입니다. 나머지 동료는 스스로 싸웁니다.' : '이번 싸움은 혼자 합니다. 당신은 14번을 움직입니다.' },
+    { at: () => { const e = el(B.dt); return e && e.querySelector('.bd'); }, t: '단테를 지켜야 합니다', x: '수감자는 쓰러져도 단테가 되살립니다. 하지만 단테가 쓰러지면 이야기가 처음으로 돌아갑니다.' },
+    { at: () => $('#sl .slot'), t: '적이 이번 턴에 할 공격', x: '위 숫자는 공격의 세기, 아래는 노리는 사람입니다. 붉은 테두리는 나를, 노란 테두리는 단테를 노립니다.' },
+    { at: '.tl', if: () => $('.tile:not(:disabled)'), t: '1. 내 기술을 고르세요', x: '두 장 중 하나를 누르세요. 위력이 높을수록 맞부딪칠 때 유리합니다. 동료가 추천도 해 주지만, 동료의 눈도 틀릴 때가 있습니다.', do: () => B && me_() && !!B.act[me_().uid] },
+    { at: '#info', if: () => canAct(me_()), t: '2. 누구를 칠지 확인합니다', x: '알맞은 상대는 저절로 골라집니다. 바꾸고 싶으면 적 위의 공격 칸을 누르세요. 이기면 그 공격은 사라지고 내 기술만 들어갑니다.' },
+    { at: '.mates', if: () => mt, t: '동료에게는 부탁을 합니다', x: '카드에 지금 하려는 행동이 적혀 있습니다. 누르면 “단테를 지켜 달라” 같은 부탁을 할 수 있습니다. 들어줄지는 신뢰와 성격에 달렸습니다.' },
+    { at: '#gim', if: () => B.g, t: '이 강적만의 규칙', x: '강적은 저마다 규칙이 있습니다. 규칙에 맞게 움직인 턴에는 우리가 받는 피해가 줄어듭니다. 누르면 전부 읽을 수 있습니다.' },
+    { at: '.bar .bk', t: '물러날 수도 있습니다', x: '전투를 저장하고 나가거나, 대가를 치르고 후퇴하는 단추입니다.' },
+    { at: '#exec', t: '3. 준비가 되면 누르세요', x: '이 단추를 누르면 모두가 한꺼번에 움직입니다. 도움말에서 이 안내를 다시 볼 수 있습니다.' }]; }
+};
