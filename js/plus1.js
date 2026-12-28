@@ -29,11 +29,11 @@ Object.assign(FOE,{
 });
 const sh=(n,life,sin,ero,p,t,sk,voice)=>({n,life,sin,ero,p,t,sk,voice});
 Object.assign(SHARD,{
- tiger:sh('범의 파편','박도에 화약을 재고 다리를 막아선 나','wrath',17,P('장전',{clash:1},['c1:burn:1:1']),2,S('쾌도난마','wrath','slash',7,1,17,'hit:burn:3:2'),'한 방이여. 딱 한 방만 받아 보랑께.'),
+ tiger:sh('범의 파편','박도에 화약을 재고 다리를 막아선 나','wrath',17,P('장전',{clash:1},['first:burn:1:1']),2,S('쾌도난마','wrath','slash',7,1,17,'hit:burn:3:2'),'한 방이여. 딱 한 방만 받아 보랑께.'),
  deck:sh('잃은 저택의 파편','받지 못한 선물을 평생 센 나','envy',10,P('본전 생각',{},['hurt:@pow:1'],'hp<60'),0,S('판돈 올리기','envy','blunt',4,3,3,'win:sink:2:1'),'한 판만. 이번 판만 이기면 돼.'),
  silver:sh('은빛 갑옷의 파편','아픈 사람만 믿은 나','wrath',12,P('참는 자의 복',{taken:-.07},['hurt:@sp:2']),1,S('아픔은 정화다','wrath','slash',5,2,7,'hit:bleed:3:1'),'아프냐. 그럼 아직 깨끗하다.'),
  velvet:sh('붉은 객석의 파편','막이 내린 뒤에도 의상을 벗지 못한 나','lust',13,P('분장',{},['win:bleed:1:1','kill:@heal:8']),1,S('왕자의 인사','lust','slash',5,3,4,'hit:bleed:1:1'),'박수를. 조금만 더.'),
- oil:sh('기름 솥의 파편','아무도 모르는 비법을 태워 버린 나','wrath',9,P('적당한 온도',{dmg:.05},['c1:burn:1:1']),0,S('반죽 튀기기','wrath','blunt',4,2,5,'hit:burn:2:1'),'뒤집을 때를 놓치면 안 돼.'),
+ oil:sh('기름 솥의 파편','아무도 모르는 비법을 태워 버린 나','wrath',9,P('적당한 온도',{dmg:.05},['first:burn:1:1']),0,S('반죽 튀기기','wrath','blunt',4,2,5,'hit:burn:2:1'),'뒤집을 때를 놓치면 안 돼.'),
  shell:sh('껍데기의 파편','바다에 눕기만 한 나','gloom',9,P('딱딱한 등',{hp:15},[]),0,S('뇌즙 뿌리기','gloom','blunt',4,3,3,'hit:sink:1:1'),'파도가 온다. 엎드려.'),
  gift:sh('선물 상자의 파편','착한 일의 재료를 묻지 않은 나','lust',11,P('리본',{},['battle:@sp:8','kill:@sp:6']),1,S('착한 아이 나쁜 아이','sloth','blunt',5,3,4,'win:sink:2:1'),'열어 보지 마. 고마워하기만 해.'),
  poem:sh('찢긴 시권의 파편','제 조상을 욕하고 장원을 한 나','gloom',14,P('삿갓 아래',{crit:.2},['turn:@poise:2:1']),1,S('조상을 벤 붓','gloom','slash',5,2,7,'use:@poise:3:2'),'하늘을 볼 낯이 없구나.'),

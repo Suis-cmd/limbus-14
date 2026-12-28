@@ -222,7 +222,7 @@ IFR({"t": "열아홉 장의 이불", "s": "보냐텔리의 부엌", "pitch": "�
 맨 아래에 작은 글씨가 있었다. ‘어머니 것은 뺐습니다. 그건 제가 낼 돈입니다.’
 이스마엘은 연필을 깎아 와서 서명했다. 깎아 달라는 말은 누구도 하지 않았다. {trust.ishmael+1}
 `},({say,can,live,def,open,pct,good,aim,josa,boss})=>({top:1,k:'maids',f:'i02_foe',re:'orsina',ally:'orsina',camp:'thumb',awk:'chain',
- sh:['nohorn','불지 않은 뿔나팔의 파편','서른 해 동안 남의 등 뒤에 서 있던 나','gloom',14,P('몰이',{hit:1},['hit:bleed:1:1']),1,S('불 꺼진 숲','gloom','pierce',5,3,5,'hit:bleed:2:1'),'말로 풀린 일은 하나도 없었습니다.'],
+ sh:['nohorn','불지 않은 뿔나팔의 파편','서른 해 동안 남의 등 뒤에 서 있던 나','gloom',14,P('몰이',{dmg:.06},['first:bleed:1:1']),1,S('불 꺼진 숲','gloom','pierce',5,3,5,'hit:bleed:2:1'),'말로 풀린 일은 하나도 없었습니다.'],
  foe:{i02_foe:boss('브루노',320,'i02_foe','nohorn',[1.25,.75,1],{wrath:1.5,gloom:.5},[S('사냥개 풀기','wrath','slash',5,2,4,'hit:bleed:2:1'),S('몰이 사격','gloom','pierce',5,3,3,'hit:bind:1'),S('장궁 조준 사격','gloom','pierce',7,2,7,'if:bleed:4:2')],{spd:[4,6]})},
  g:{n:'몰이',r:'브루노는 매 턴 <b>가장 많이 다친 사람</b>에게 개를 보낸다. 그 사람 말고 <b>다른 사람이</b> 수비하면 개를 가로막아 브루노가 개부터 뒤로 물리느라 취약해진다. 개에게 쫓기는 사람이 직접 수비하면 물리지는 않지만 한곳으로 몰린다. 몰린 자리가 세 칸 차면 전원이 체력 20%를 잃는다.',
   st(B,s){const u=s.t;if(!u||!alive(u))return null;const o=def(B).filter(x=>x!==u);return o.length?2:Hp_.isDef(B,u)?1:0},
@@ -450,7 +450,7 @@ IFR({"t": "자정의 배달", "s": "읽지 않는 전령", "pitch": "검지의 �
 뤼엔| 글쎄. 아빠는 책장을 붙여 놨거든. 떼어 볼까?
 파우스트는 한참 만에 고개를 저었다. 정답을 미루는 것을 나는 처음 보았다. {trust.faust+1}
 `},({say,can,live,def,att,open,pct,good,aim,josa,boss})=>({top:1,k:'courier',f:'theofil',re:'theofil',ally:'theofil',camp:'index',awk:'count',
- sh:['noname','받는 사람 없는 쪽지의 파편','사십 년 동안 쪽지를 나르며 한 번도 읽지 않은 나','sloth',13,P('배달',{spd:1},['hit:@haste:1']),1,S('틀림없는 배달','sloth','blunt',5,3,5,'hit:bind:1'),'읽지 않았습니다. 한 번도요.'],
+ sh:['noname','받는 사람 없는 쪽지의 파편','사십 년 동안 쪽지를 나르며 한 번도 읽지 않은 나','sloth',13,P('배달',{spd:1},['first:@haste:1']),1,S('틀림없는 배달','sloth','blunt',5,3,5,'hit:bind:1'),'읽지 않았습니다. 한 번도요.'],
  foe:{theofil:boss('테오필',320,'theofil','noname',[1.25,1,.75],{lust:1.5,sloth:.5},[S('지나가겠습니다','sloth','blunt',5,2,4,'hit:bind:1'),S('가방끈으로 조르기','gloom','blunt',5,3,3,'win:para:1'),S('자정까지 배달','sloth','blunt',7,2,7,'win:bind:2')],{phase:{at:.4,msg:'테오필이 시계를 보았다. 자정이 코앞이었다. 테오필의 걸음이 빨라졌다.',pow:1,pat:[[2,0],[2,1]]}})},
  g:{n:'이름이 지워진 지령',r:'매 턴 지령이 한 장 온다. 받는 사람의 이름은 긁혀서 읽을 수 없고, 어떤 사람인지만 적혀 있다(가장 빠른 사람, 가장 느린 사람, 가장 많이 다친 사람, 가장 멀쩡한 사람). 그 사람이 지령에 적힌 대로 공격하거나 수비하면 테오필이 크게 취약해진다. 다르게 하면 그 사람이 체력 12%를 잃고 테오필의 다음 턴 위력이 2 오른다.',
   Q:{fast:['가장 빠른 사람',l=>l.sort((a,b)=>b.cs-a.cs)],slow:['가장 느린 사람',l=>l.sort((a,b)=>a.cs-b.cs)],hurt:['가장 많이 다친 사람',l=>l.sort((a,b)=>a.hp/a.max-b.hp/b.max)],well:['가장 멀쩡한 사람',l=>l.sort((a,b)=>b.hp/b.max-a.hp/a.max)]},
@@ -669,7 +669,7 @@ IFR({"t": "미완성 세 점", "s": "칼리스토 유작전", "pitch": "칼리�
 [irene] 료슈가 그것을 창문에 걸었다. 액자 안으로 골목이 보였고, 사람들이 지나갔다. 가만히 있는 사람은 아무도 없었다.
 [irene] 료슈| …이제야 볼만하군. 별은 안 준다. {trust.ryoshu+1}
 `},({say,can,live,def,att,open,good,boss})=>({k:'unfinished',f:'irene',re:'irene',ally:'irene',camp:'ring',awk:'hunger',
- sh:['reddot','붉은 점의 파편','이미 완성된 줄 모르고 완성을 기다린 나','sloth',14,P('관람선',{def:1},['win:bind:1']),1,S('선을 넘지 마세요','sloth','pierce',5,3,5,'hit:bind:2'),'저는 저를 못 보니까요.'],
+ sh:['reddot','붉은 점의 파편','이미 완성된 줄 모르고 완성을 기다린 나','sloth',14,P('관람선',{taken:-.05},['win:bind:1']),1,S('선을 넘지 마세요','sloth','pierce',5,3,5,'hit:bind:2'),'저는 저를 못 보니까요.'],
  foe:{irene:boss('이레네',330,'irene','reddot',[1,.75,1.25],{wrath:1.5,sloth:.5},[S('관람선 긋기','sloth','pierce',5,2,4,'hit:bind:1'),S('제목표 박기','gloom','slash',5,3,3,'hit:sink:2:1'),S('다음 단계로 굳히기','sloth','pierce',7,2,7,'win:frag:1')],{spd:[1,3],phase:{at:.45,msg:'이레네의 왼팔마저 천 속에서 돌처럼 굳었다. 이제 막대를 쥔 오른손만 움직인다.',pow:1,pat:[[2,0],[1,2]]}})},
  g:{n:'관람 순서',r:'이레네는 매 턴 자기를 맨 먼저 공격하는 사람을 본다. 그 공격의 유형이 지난 턴의 첫 공격과 다르면</b> 이레네의 자세가 흐트러져 취약해지고 굳음이 한 겹 풀린다. 같으면 굳음이 한 겹 쌓이고, 굳음 한 겹마다 이레네가 받는 피해가 12% 줄어든다(다섯 겹까지).',
   f:B=>{const l=att(B).slice().sort((x,y)=>y.u.cs-x.u.cs);return l.length?l[0]:null},
@@ -913,7 +913,7 @@ IFR({"t": "숫돌과 칼집", "s": "먼저 버려진 아이", "pitch": "료슈 �
 [harumi] 하루미| 둘 데가 없어서요. 나 혼자 갖고 있기엔 반은 남의 거더라고요.
 [harumi] 료슈는 목검을 받아 우산꽂이에 꽂았다. 비 오는 날이면 누가 그걸 우산인 줄 알고 들고 나갔다가 돌아온다. {sp+4}
 `},({say,can,live,def,att,open,good,boss,hits})=>({k:'scabbard',f:'harumi',re:'harumi',ally:'harumi',camp:'web',awk:'duel',
- sh:['slipblade','놓친 칼의 파편','살아 있는 것 앞에서 손이 풀리던 나','envy',13,P('칼갈이',{hit:1},['win:@poise:1:1']),1,S('옆으로 흐르는 칼끝','envy','slash',5,3,5,'use:@poise:2:1'),'또 놓쳤네.'],
+ sh:['slipblade','놓친 칼의 파편','살아 있는 것 앞에서 손이 풀리던 나','envy',13,P('칼갈이',{dmg:.06},['win:@poise:1:1']),1,S('옆으로 흐르는 칼끝','envy','slash',5,3,5,'use:@poise:2:1'),'또 놓쳤네.'],
  foe:{harumi:boss('하루미',320,'harumi','slipblade',[1,1.25,.75],{sloth:1.5,envy:.5},[S('똑같이 받아 베기','envy','slash',5,2,5,'use:@poise:2:1'),S('날 무디게 하기','gloom','blunt',5,3,3,'hit:para:1'),S('수선비 청구','envy','slash',7,2,7,'if:@poise:4:2')],{phase:{at:.5,msg:'“왜 진짜로 뽑지 않아요?” 하루미가 칼을 고쳐 쥐었다. 칼끝이 떨리고 있었다.',pow:1,pat:[[2,1],[0,2]]}})},
  g:{n:'무뎌진 날',r:'하루미를 공격한 무기는 날이 무뎌진다. 공격한 사람은 턴마다 날이 한 단계 무뎌져 <b>위력이 1씩</b> 떨어진다(세 단계까지). 수비한 사람은 숫돌에 날을 세워 무뎌진 것이 전부 풀리고, <b>다음 턴 위력이 3</b> 오른다. 날을 세운 사람이 하루미를 치면 하루미가 크게 취약해진다. 돌아가며 수비하는 것이 좋다.',
   pow:(B,b,s,u)=>u.side?0:(s.h||{})[u.uid]?3:-((s.d||{})[u.uid]||0),
@@ -1347,7 +1347,7 @@ IFR({"t": "거울 앞의 의자", "s": "삼 년째 웃는 동생", "pitch": "이
 [eunsu] 어느 날 버스 앞유리를 닦아 주고 갔다. 다 닦아 놓고는 한쪽 귀퉁이에 손가락으로 콩을 하나 그렸다.
 [eunsu] 이상은 그것이 지워지지 않게 비 오는 날마다 카론에게 와이퍼를 천천히 돌려 달라고 부탁한다. 카론은 들어준다. 가끔. {trust.charon+1,sp+4}
 `},({say,can,live,def,att,open,pct,good,aim,josa,boss,hits})=>({k:'chair',f:'i07_foe',re:'eunsu',ally:'eunsu',camp:'mirror',awk:'mirror',
- sh:['fogglass','김 서린 거울의 파편','지친 사람들의 거울을 매일 닦아 주던 나','sloth',14,P('흐린 유리',{def:1},['hit:sink:1:1']),2,S('더 나은 쪽','sloth','blunt',5,3,5,'win:sink:2:1'),'여기서는 아무도 안 지쳐요.'],
+ sh:['fogglass','김 서린 거울의 파편','지친 사람들의 거울을 매일 닦아 주던 나','sloth',14,P('흐린 유리',{taken:-.05},['first:sink:1:1']),2,S('더 나은 쪽','sloth','blunt',5,3,5,'win:sink:2:1'),'여기서는 아무도 안 지쳐요.'],
  foe:{i07_foe:boss('거울 속의 은수',330,'i07_foe','fogglass',[1,1.25,.75],{envy:1.5,sloth:.5},[S('감싸 안기','sloth','blunt',5,2,4,'hit:bind:1'),S('더 나은 나','pride','pierce',5,3,3,'hit:sink:2:1'),S('지치지 않는 손','sloth','blunt',7,2,7,'hit:para:1')],{nosp:1})},
  g:{n:'맑은 거울',r:'거울은 매 턴 한 사람의 더 나은 모습을 비춘다. 비친 사람이 손에 쥔 두 기술 가운데 <b>위력이 낮은 쪽</b>으로 공격하면 거울에 김이 서려 취약해지고, 김 한 겹마다 받는 피해가 12% 늘어난다(네 겹까지). <b>높은 쪽</b>이나 E.G.O를 쓰면 거울이 도로 맑아져 김이 전부 걷히고 체력을 4% 회복한다. 수비하면 김이 한 겹 걷힌다.',
   low(B,u){const a=B.act[u.uid];if(!a)return null;if(a.kind=='def'||E.idle(a))return 0;if(a.kind=='ego')return-1;const l=u.hand.map(i=>Hp_.pow(u.sk[i])),k=E.skOf(u,a.kind);return Hp_.pow(k)<=Math.min(...l)+.01?1:-1},
@@ -1556,7 +1556,7 @@ IFR({"t": "스물일곱 번째 질문", "s": "깨진 커피 잔", "pitch": "휴�
 [isolde] 못이 모자라서 히스클리프가 하나를 더 박았다. 열두 번째 잔 옆에.
 [isolde] 파우스트는 가끔 그 잔에 커피를 따라 식혀 둔다. 마시는 사람은 없다. 저녁에 이졸데가 와서 버리고 한 번 웃는다. 씻는 것은 파우스트가 한다. {sp+4}
 `},({say,can,live,def,att,open,pct,good,josa,boss})=>({k:'twentyseven',f:'isolde',re:'isolde',ally:'isolde',camp:'street',awk:'chain',
- sh:['chipcup','깨진 커피 잔의 파편','없었다는 사람을 혼자 기억하는 나','envy',13,P('반 바퀴',{clash:1},['clash:sink:1:1']),1,S('시각 맞추기','envy','pierce',5,3,5,'win:bind:2'),'씻을 게 있으면 있었던 거니까요.'],
+ sh:['chipcup','깨진 커피 잔의 파편','없었다는 사람을 혼자 기억하는 나','envy',13,P('반 바퀴',{clash:1},['win:sink:1:1']),1,S('시각 맞추기','envy','pierce',5,3,5,'win:bind:2'),'씻을 게 있으면 있었던 거니까요.'],
  foe:{isolde:boss('이졸데',320,'isolde','chipcup',[1.25,1,.75],{lust:1.5,envy:.5},[S('연결선으로 묶기','envy','pierce',5,2,4,'hit:bind:1'),S('구 년 넉 달의 관찰','gloom','blunt',5,3,3,'hit:sink:2:1'),S('자리를 비켜 주세요','envy','pierce',7,2,7,'hit:para:1')],{spd:[4,7]})},
  g:{n:'구 년 넉 달의 눈',r:'이졸데는 사람마다 지난 턴에 <b>무슨 기술을 썼는지</b> 기억한다. 같은 사람이 같은 행동을 되풀이하면 미리 알고 묶어 그 공격의 피해가 절반이 된다. 한 턴에 <b>두 사람까지만 빼고 모두</b>가 지난 턴과 다르게 움직이면(셋 이하면 한 사람까지만 빼고) 이졸데가 우리를 읽지 못해 취약해진다. 수비도 행동으로 친다.',
   key(B,u){const a=B.act[u.uid];if(!a||!canAct(u))return null;return a.kind=='def'||E.idle(a)?'수비':a.kind=='ego'?'E.G.O':E.skOf(u,a.kind).n},
@@ -1753,7 +1753,7 @@ IFR({"t": "열한 개의 의자", "s": "꿈을 따라 한 장로", "pitch": "라
 [vasily] 다음 달 첫날 바실리의 마차가 왔다. 창마다 천이 걷혀 있었다. 뺨이 전보다 홀쭉했다.
 [vasily] 돈키호테의 아버지가 컵을 내밀었다. 바실리는 그것을 두 손으로 받았다. 둘 다 조금씩 흘렸다. {sp+4}
 `},({say,can,live,att,open,pct,good,heal,boss,hits})=>({k:'eleven',f:'vasily',re:'vasily',ally:'vasily',camp:'manor',awk:'hunger',
- sh:['smallchair','작은 의자의 파편','굶는 아이들에게 참으라고 읽어 주던 나','glut',15,P('은머리 지팡이',{hit:1},['hit:bleed:1:1']),2,S('인사하고 치는 지팡이','glut','blunt',5,3,5,'hit:bleed:2:1'),'착한 아이들이었습니다.'],
+ sh:['smallchair','작은 의자의 파편','굶는 아이들에게 참으라고 읽어 주던 나','glut',15,P('은머리 지팡이',{dmg:.06},['first:bleed:1:1']),2,S('인사하고 치는 지팡이','glut','blunt',5,3,5,'hit:bleed:2:1'),'착한 아이들이었습니다.'],
  foe:{vasily:boss('바실리',330,'vasily','smallchair',[1,1.25,.75],{envy:1.5,glut:.5},[S('실례하겠습니다','glut','blunt',5,2,4,'hit:bleed:2:1'),S('그림자 아이들 부르기','gloom','slash',5,3,3,'hit:bind:1'),S('은머리 지팡이로 내려치기','glut','blunt',7,2,7,'hit:bleed:3:1')],{phase:{at:.45,msg:'바실리가 장갑을 벗었다. 그림자 아이 열한 명이 바실리를 지키려고 앞으로 나왔다.',pow:1,pat:[[2,1],[0,2]]}})},
  g:{n:'한 마디씩 부르는 노래',r:'바실리의 그림자 아이들은 작은 아이부터 차례로 노래한다. 바실리를 치는 사람이 둘 이상일 때, <b>빠른 사람부터 차례대로 기술 위력이 점점 커지면</b> 그림자들이 제자리에 앉아 바실리가 취약해진다. 차례가 엉키면 그림자가 흩어져 그 피를 바실리가 마신다. 체력을 3% 회복하고, 가장 많이 다친 사람이 출혈을 얻는다.',
   l:(B,b)=>hits(B,b).slice().sort((x,y)=>y.u.cs-x.u.cs),
@@ -1978,7 +1978,7 @@ IFR({"t": "백십사 분의 문답", "s": "증인과 아들", "pitch": "역에�
 [gone_haben] 며칠 뒤 뫼르소가 단테에게 말했다. 아침 식사가 짰습니다. 그뿐이었다. 단테는 하루 종일 기분이 좋아 보였다.
 [gone_haben] 뫼르소의 책상에 작은 톱니바퀴가 하나 놓여 있다. 대합실 바닥에서 주웠다고 했다. 어디서 빠진 것인지는 모른다. 물었더니 그렇게 대답했다. {sp+2}
 `},({say,can,live,att,open,pct,good,boss,hits})=>({k:'answer',f:'haben',re:'haben',ally:'haben',camp:'street',awk:'count',
- sh:['sootwatch','그을린 회중시계의 파편','물어보지 않은 것을 끝내 묻지 못한 나','sloth',14,P('삼 초 뒤',{spd:1},['clash:tremor:1:1']),1,S('큰 망치로 내려치기','sloth','blunt',6,2,6,'hit:tremor:3:1'),'틀린 데가 한 군데는 있을 거예요.'],
+ sh:['sootwatch','그을린 회중시계의 파편','물어보지 않은 것을 끝내 묻지 못한 나','sloth',14,P('삼 초 뒤',{spd:1},['win:tremor:1:1']),1,S('큰 망치로 내려치기','sloth','blunt',6,2,6,'hit:tremor:3:1'),'틀린 데가 한 군데는 있을 거예요.'],
  foe:{haben:boss('하벤',310,'haben','sootwatch',[1.25,.75,1],{wrath:1.5,sloth:.5},[S('작은 망치로 못 박기','sloth','blunt',5,2,4,'hit:tremor:2:1'),S('초를 세며 누르기','gloom','blunt',5,3,3,'hit:bind:1'),S('큰 망치로 내려치기','wrath','blunt',7,2,7,'hit:tremor:4:1')],{phase:{at:.4,msg:'하벤의 회중시계가 네 시 십 분에서 멎었다. 하벤은 시계를 흔들어 보다가 더 큰 망치를 집어 들었다.',pow:1,pat:[[2,0],[2,1]]}})},
  g:{n:'물은 만큼만',r:'하벤은 한 번 칠 때마다 <b>지난 턴의 일</b>을 하나 묻는다(누가 가장 아프게 쳤는지, 누가 가장 많이 맞았는지, 누가 막고 있었는지, 누가 가장 먼저 쳤는지). <b>대답이 되는 사람</b>이 하벤을 치면 바른 대답이다. 하벤의 망치가 가벼워져 이번 턴 위력이 3 내리고 취약해진다. 다른 사람만 하벤을 공격하면 거짓 대답이 되어 다음 턴 위력이 3 오른다. 첫 턴에는 뫼르소가 하벤을 공격하면 된다.',
   Q:{hard:'지난 턴에 가장 아프게 친 사람은?',took:'지난 턴에 가장 많이 맞은 사람은?',held:'지난 턴에 막고 있던 사람은?',fast:'지난 턴에 가장 먼저 친 사람은?',call:'첫 턴은 뫼르소가 대답할 차례'},L:{hard:'가장 아프게 때린',took:'가장 많이 맞은',held:'수비하던',fast:'가장 먼저 때린'},
@@ -2206,7 +2206,7 @@ IFR({"t": "벽 속의 열아홉", "s": "세지 않은 아이들", "pitch": "홍�
 [simgong] 저녁마다 새 방에서 심공이 밥을 푼다. 그릇을 다 채우고 나면 아이들이 그의 그릇을 뺏어 가서 채워 준다. 넘치게.
 [simgong] 심공이 솥 바닥을 긁어 홍루에게 내밀었다. 누룽지였다. 홍루가 받아 반으로 쪼갰다. 큰 쪽을 도로 내밀었다. {sp+4}
 `},({say,can,live,def,att,open,pct,good,boss})=>({k:'rats',f:'simgong',re:'simgong',ally:'simgong',camp:'hong',awk:'guard',
- sh:['emptybowl','비워 둔 밥그릇의 파편','식구를 셀 때마다 자기를 빼먹던 나','glut',15,P('솥',{def:1},['win:@shield:4']),1,S('반쪽 발톱으로 할퀴기','glut','slash',6,2,6,'hit:bleed:2:1'),'나는 안 세도 돼.'],
+ sh:['emptybowl','비워 둔 밥그릇의 파편','식구를 셀 때마다 자기를 빼먹던 나','glut',15,P('솥',{taken:-.05},['win:@shield:4']),1,S('반쪽 발톱으로 할퀴기','glut','slash',6,2,6,'hit:bleed:2:1'),'나는 안 세도 돼.'],
  foe:{simgong:boss('심공',340,'simgong','emptybowl',[.75,1.25,1],{pride:1.5,glut:.5},[S('솥으로 밀어내기','glut','blunt',5,2,4,'hit:tremor:2:1'),S('“물러서.”','wrath','slash',5,3,3,'hit:bleed:2:1'),S('반쪽 발톱으로 할퀴기','glut','slash',7,2,7,'hit:bleed:3:1')],{spd:[3,6],phase:{at:.45,msg:'심공의 등까지 짐승의 털이 돋았다. 벽 안에서 아이가 심공의 이름을 부르자 털이 조금 가라앉았다.',pow:1,pat:[[2,0],[1,2]]}})},
  g:{n:'우는 벽',r:'벽은 세 턴마다 한 번 기운다. 그때까지 우리가 수비를 세 번 채워 벽을 받쳐 두면 심공이 돌아보고 크게 취약해진다. 모자라면 벽이 기울어 전원이 체력 14%를 잃는다. 남은 횟수는 다음으로 넘어가지 않는다.',
   c:B=>def(B).reduce((n,u)=>n+(u.id=='honglu'?2:1),0),
@@ -2602,7 +2602,7 @@ IFR({"t": "남은 등불호", "s": "유족들의 배", "pitch": "대호수에 �
 [adela] 버스 앞으로 상자가 하나 왔다. 건포도 빵이었다. 건포도를 전부 골라낸 빵과, 골라낸 건포도가 따로 담긴 봉지였다.
 [adela] 이스마엘이 봉지를 열어 한 알씩 먹었다. 달지 않다고 했다. 그러면서 다 먹었다. {sp+4}
 `},({say,can,live,def,att,open,pct,good,aim,josa,boss,hits})=>({k:'lantern',f:'adela',re:'adela',ally:'adela',camp:'sea',awk:'fury',
- sh:['boatlock','구명정 자물쇠의 파편','같이 탄 사람을 세지 않게 된 나','wrath',15,P('쫓는 배',{hit:1},['win:@haste:1']),2,S('끝까지 쫓는 작살','wrath','pierce',6,2,7,'hit:bleed:3:1'),'다 같이 가는 거야. 전부.'],
+ sh:['boatlock','구명정 자물쇠의 파편','같이 탄 사람을 세지 않게 된 나','wrath',15,P('쫓는 배',{dmg:.06},['win:@haste:1']),2,S('끝까지 쫓는 작살','wrath','pierce',6,2,7,'hit:bleed:3:1'),'다 같이 가는 거야. 전부.'],
  foe:{adela:boss('아델라',340,'adela','boatlock',[1,.75,1.25],{sloth:1.5,wrath:.5},[S('밧줄 감기','wrath','blunt',5,2,4,'hit:bind:1'),S('배급은 나중에','glut','pierce',5,3,3,'hit:bleed:2:1'),S('끝까지 쫓는 작살','wrath','pierce',7,2,7,'hit:bleed:3:2')],{spd:[3,6],phase:{at:.45,msg:'아델라가 돛을 끝까지 올렸다. 갑판에서 선원이 넘어졌지만 아델라는 돌아보지 않았다.',pow:1,pat:[[2,0],[2,2]]}})},
  g:{n:'한 사람만 쫓는 배',r:'아델라는 <b>지난 턴에 자기를 가장 아프게 친 사람</b>만 쫓는다. 이번 턴에 <b>다른 사람</b>이 더 아프게 치면 뱃머리가 급히 돌아가 아델라가 휘청이며 취약해진다. 쫓기는 사람이 또 가장 아프게 치면 작살이 깊이 박혀 그 사람이 체력 16%를 잃는다. 누가 가장 셀지는 예상 피해로 따진다.',
   e(B,b){return hits(B,b).map(x=>({u:x.u,d:E.expDmg(B,x.k,x.u,b)})).sort((x,y)=>y.d-x.d)},
@@ -2803,7 +2803,7 @@ IFR({"t": "고기 두 근", "s": "삼 층 끝 집", "pitch": "25구에서 로쟈
 [grazia] 그라치아| 짜요. 엄청.
 [grazia] 로쟈는 맛을 다시 보지 않았다. 의자를 하나 더 갖다 놓았다. {sp+4}
 `},({say,can,live,def,att,open,pct,good,josa,boss,hits})=>({k:'thirteenth',f:'i14_foe',re:'grazia',ally:'grazia',camp:'middle',awk:'guard',
- sh:['spoonfive','남은 숟가락의 파편','셈에서 자기 몫을 빼놓은 나','pride',14,P('셈',{clash:1},['clash:@shield:3']),1,S('받은 만큼 돌려주기','pride','blunt',5,3,5,'hit:tremor:2:1'),'셈은 맞아야 합니다. 그게 예의지요.'],
+ sh:['spoonfive','남은 숟가락의 파편','셈에서 자기 몫을 빼놓은 나','pride',14,P('셈',{clash:1},['win:@shield:3']),1,S('받은 만큼 돌려주기','pride','blunt',5,3,5,'hit:tremor:2:1'),'셈은 맞아야 합니다. 그게 예의지요.'],
  foe:{i14_foe:boss('발레리오',330,'i14_foe','spoonfive',[.75,1,1.25],{envy:1.5,pride:.5},[S('한 대에 한 대','pride','blunt',5,2,4,'hit:tremor:2:1'),S('장부 모서리로 찍기','envy','blunt',5,3,3,'win:para:1'),S('받은 만큼 돌려주기','pride','blunt',7,2,7,'hit:tremor:3:1')],{phase:{at:.4,msg:'발레리오가 장부를 덮었다. “이제 적지 않아도 다 외웠네.”',pow:1,pat:[[2,1],[2,0]]}})},
  g:{n:'받은 만큼 돌려주는 셈',r:'발레리오는 지난 턴에 <b>몇 사람에게 맞았는지</b> 세어 두었다가, 이번 턴에 꼭 그만큼 갚는다. 이번 턴에 <b>수비하는 사람 수가 지난 턴에 때린 사람 수와 같으면 셈이 맞아 그가 크게 취약해진다. 다르면 한 명 차이 날 때마다 전원이 체력 4%를 잃는다. 이번 턴에 때린 사람 수만큼 다음 턴에 수비해야 한다.',
   start(B,b,s){s.n=s.nx||0},
@@ -3010,7 +3010,7 @@ IFR({"t": "비워 둔 한 줄", "s": "칼프의 비석", "pitch": "칼프에서 
 [kaspar] 싱클레어는 값을 치렀다. 우체국에 가서 돈을 부치고 왔다. 공짜로 받으면 안 될 것 같았다고 했다.
 [kaspar] 그날 밤 난로에 불을 피웠다. 싱클레어가 불 앞에 손을 폈다가, 조금 뒤로 물러앉았다. 그래도 자리를 뜨지는 않았다. {sp+3}
 `},({say,can,live,att,open,pct,good,aim,josa,boss,pairs})=>({k:'stone',f:'i15_foe',re:'kaspar',ally:'kaspar',camp:'nine',awk:'fury',
- sh:['twentytwo','스물두 번째 줄의 파편','삼 년 동안 모르는 척하던 나','wrath',14,P('모르는 척',{def:1},['win:burn:1:1']),1,S('비석 앞에서 멈춘 망치','wrath','blunt',7,1,9,'hit:tremor:3:1'),'먼저 안 놈이 제일 오래 입을 다물지.'],
+ sh:['twentytwo','스물두 번째 줄의 파편','삼 년 동안 모르는 척하던 나','wrath',14,P('모르는 척',{taken:-.05},['win:burn:1:1']),1,S('비석 앞에서 멈춘 망치','wrath','blunt',7,1,9,'hit:tremor:3:1'),'먼저 안 놈이 제일 오래 입을 다물지.'],
  foe:{i15_foe:boss('마르틴',340,'i15_foe','twentytwo',[1,1.25,.75],{gloom:1.5,wrath:.5},[S('비켜라','wrath','blunt',5,2,4,'hit:tremor:2:1'),S('달군 집게로 집기','wrath','pierce',5,3,3,'hit:burn:2:1'),S('대장간 망치 내려치기','wrath','blunt',7,2,7,'hit:tremor:4:1')],{spd:[2,5],phase:{at:.4,msg:'마르틴이 손목에 묶고 다니던 머리끈을 풀어 망치 자루에 단단히 감았다.',pow:1,pat:[[2,0],[2,1]]}})},
  g:{n:'비석 앞까지',r:'마르틴은 비석 앞에서는 힘을 뺀다. 이번 턴에 합을 거는 사람이 한 명 이하면 마르틴이 비석 쪽으로 한 걸음 온다. 세 걸음을 다 오면 <b>비석 앞</b>이다. 그 턴에는 마르틴의 위력이 3 내리고 크게 취약하다. 대신 비석 앞에서 누구라도 합을 걸면 비석에 금이 가 전원이 체력 12%를 잃는다. 그 턴이 지나면 마르틴이 도로 물러난다. 비석 앞에서는 합을 걸지 말고 공격만 해야 한다.',
   start(B,b,s){s.n=s.n||0;s.at=s.n>=3?1:0;if(s.at&&E.gimCan(b)){E.buff(b,'pow',-3,1);E.buff(b,'frag',7,1);B.msg='마르틴이 비석 앞에 섰다. 망치가 낮아졌다. 이번 턴 취약 7'}},
@@ -3209,7 +3209,7 @@ IFR({"t": "의자 없는 청문", "s": "번진 서명", "pitch": "연기전쟁 �
 [arturo] 어느 날 아르투로가 의자를 하나 더 끌어다 놓았다. 오티스가 그것을 보고 한참 서 있었다.
 [arturo] 앉는 데 십 분이 걸렸다. 등은 기대지 않았다. {trust.outis+1,sp+3}
 `},({say,can,live,def,att,open,pct,good,boss})=>({k:'fiftysix',f:'arturo',re:'arturo',ally:'arturo',camp:'head',awk:'guard',
- sh:['smudgedorder','번진 명령서의 파편','곧 교대가 온다고 말하던 나','sloth',14,P('다리목',{def:1},['win:@shield:4']),1,S('녹슬지 않은 총검','sloth','pierce',6,2,6,'hit:bind:2'),'곧 온다. 조금만 더.'],
+ sh:['smudgedorder','번진 명령서의 파편','곧 교대가 온다고 말하던 나','sloth',14,P('다리목',{taken:-.05},['win:@shield:4']),1,S('녹슬지 않은 총검','sloth','pierce',6,2,6,'hit:bind:2'),'곧 온다. 조금만 더.'],
  foe:{arturo:boss('아르투로',350,'arturo','smudgedorder',[1.25,.75,1],{lust:1.5,sloth:.5},[S('자리 사수','sloth','blunt',5,2,4,'win:@shield:5'),S('부상자는 뒤로','gloom','pierce',5,3,3,'hit:bind:1'),S('녹슬지 않은 총검','sloth','pierce',7,2,7,'hit:bleed:3:1')],{spd:[2,5]})},
  g:{n:'여섯 시간',r:'아르투로는 명령받은 여섯 시간을 버틴다. 그동안 받는 피해가 <b>35% 줄어든다</b>. 턴마다 한 시간이 가고, <b>교대</b>가 이루어진 턴에는 세 시간이 간다. 교대란 지난 턴에 수비한 사람이 공격하고, 지난 턴에 공격한 사람이 수비하는 것이다. 여섯 시간이 지나면 힘이 빠져 크게 취약해지고, 한 턴 동안 피해가 줄지 않는다. 그 뒤에 다시 여섯 시간이 시작된다.',
   sw(B,s){const p=s.p||{},l=Hp_.acts(B);return l.some(x=>x.a.kind=='def'&&p[x.u.uid]==1)&&l.some(x=>!E.idle(x.a)&&p[x.u.uid]==2)},
@@ -3422,7 +3422,7 @@ IFR({"t": "열일곱째의 그림", "s": "구해지기 싫은 아이", "pitch": 
 [seorin] 그레고르는 답장에 칭찬을 쓰지 않는다. 대신 그림이 뭘 그린 것인지 묻는다. 세 개쯤 묻는다. 국물에 그렸던 것이 무엇이냐는 말은 매번 맨 끝에 쓴다.
 [seorin] 답장이 길게 온다. 모서리를 맞춰 접은 종이로 네 장씩. 그는 식탁에 접시를 하나 더 놓고, 밥을 먹으면서 읽는다. {trust.gregor+1,sp+4}
 `},({say,can,live,def,att,open,pct,good,josa,boss})=>({k:'praise',f:'i17_foe',re:'seorin',ally:'seorin',camp:'manor',awk:'mind',
- sh:['thirdpraise','세 번째 칭찬의 파편','칭찬받은 횟수를 손가락으로 세던 나','lust',14,P('잘했어요',{dmg:.06},['win:heal:2']),1,S('가느다란 회초리','lust','slash',5,3,5,'hit:bind:1'),'오늘은 벌써 세 번이에요.'],
+ sh:['thirdpraise','세 번째 칭찬의 파편','칭찬받은 횟수를 손가락으로 세던 나','lust',14,P('잘했어요',{dmg:.06},['win:@heal:2']),1,S('가느다란 회초리','lust','slash',5,3,5,'hit:bind:1'),'오늘은 벌써 세 번이에요.'],
  foe:{i17_foe:boss('오델',320,'i17_foe','thirdpraise',[.75,1.25,1],{wrath:1.5,lust:.5},[S('조용히 하세요','gloom','slash',5,2,4,'hit:para:1'),S('등 펴세요','lust','slash',5,3,3,'hit:bind:1'),S('가느다란 회초리','lust','slash',7,2,7,'hit:bleed:3:1')],{spd:[4,7],phase:{at:.45,msg:'오델이 호루라기를 물었다가 도로 뺐다. 왼손 장갑의 넷째 손가락 자리가 비어 있는 것이 보였다.',pow:1,pat:[[2,1],[2,0]]}})},
  g:{n:'하루 세 번의 칭찬',r:'오델은 매 턴 한 사람을 칭찬한다. 칭찬받은 사람은 그 턴 <b>위력이 4 오른다</b>. 칭찬받은 채로 <b>공격하면</b> 칭찬을 받아들인 것이 되어 한 번으로 센다. <b>수비하면 칭찬을 거절한 것이 되어, 그때까지 센 만큼 오델이 취약해지고(한 번마다 3, 센 것이 없으면 2) 다시 처음부터 센다. <b>세 번</b>을 받아들이면 오델이 입을 닫고, 받아들인 사람들이 저마다 체력 20%를 잃는다.',
   start(B,b,s){s.n=s.n||0;s.w=s.w||[];const l=can(B),r=l.filter(u=>u!==s.t);s.t=(r.length?pick(r):l[0])||null;if(s.t&&E.gimCan(b)){E.buff(s.t,'pow',4,1);B.msg=`“${s.t.n}, 잘했어요.” 이번 턴 위력 +4`}},
@@ -3643,7 +3643,7 @@ IFR({"t": "명패 없는 아들", "s": "유리의 저녁 약속", "pitch": "유�
 [paola] 파올라| 겉에 안 보이게 해 놨어요. 회사가 모르게. 그래야 안 지우지.
 [paola] 내 옷에는 $N 하고 적혀 있었다. 하늘색 실이었다. {sp+4}
 `},({say,can,live,att,open,pct,good,josa,boss})=>({k:'thirtyninth',f:'i18_foe',re:'paola',ally:'paola',camp:'limbus',awk:'fury',
- sh:['temporary','임시 출입증의 파편','태우기 전에 꼭 한 번 읽던 나','wrath',13,P('기름통',{hit:1},['hit:burn:1:1']),1,S('불붙은 성냥 던지기','wrath','blunt',5,3,5,'hit:burn:2:2'),'읽은 사람은 저 하나면 됩니다.'],
+ sh:['temporary','임시 출입증의 파편','태우기 전에 꼭 한 번 읽던 나','wrath',13,P('기름통',{dmg:.06},['first:burn:1:1']),1,S('불붙은 성냥 던지기','wrath','blunt',5,3,5,'hit:burn:2:2'),'읽은 사람은 저 하나면 됩니다.'],
  foe:{i18_foe:boss('도스',320,'i18_foe','temporary',[1,1.25,.75],{gloom:1.5,wrath:.5},[S('비켜 주시죠','wrath','blunt',5,2,4,'hit:burn:2:1'),S('기름 붓기','sloth','blunt',5,3,3,'hit:bind:1'),S('불붙은 성냥 던지기','wrath','pierce',7,2,7,'hit:burn:4:2')],{phase:{at:.4,msg:'도스가 목에 걸고 있던 방독면을 썼다. 이제 건물째 태울 생각이었다.',pow:1,pat:[[2,1],[2,0]]}})},
  g:{n:'종이부터',r:'도스의 공격 하나에는 매 턴 <b>성냥</b>이 붙어 있다. 그 공격에 합을 걸면 성냥이 꺼지고 도스가 취약해진다. 아무도 합을 걸지 않으면 남은 기록이 한 묶음 탄다. 세 묶음이 다 타면 연기가 차서 전원이 체력 18%를 잃는다. 성냥을 끈 사람은 옷에 기름이 튄다. <b>기름이 튄 사람이 다음 턴에 또 끄면</b> 불이 옮겨붙어 체력 12%를 잃는다.',
   start(B,b,s){s.n=s.n==null?3:s.n;const l=B.slots.filter(x=>x.u===b),C0=can(B),r=l.filter(x=>C0.some(u=>u!==s.o&&E.reach(u,x)));const x=r.length?pick(r):l[0];s.m=x?x.id:null;s.mt=x&&x.t},
@@ -3841,7 +3841,7 @@ K사의 보안과장이 찾아왔다. 고정원이라고 했다. 류진서를 �
 [jinseo] 류진서| 보셨습니까? 대답을 안 합니다. 당연한 줄 아는 겁니다.
 [jinseo] 그가 그 말을 세 번 했다. {sp+4}
 `},({say,can,live,att,open,pct,good,heal,boss,hits})=>({k:'queue',f:'i19_foe',re:'jinseo',ally:'jinseo',camp:'kcorp',awk:'chain',
- sh:['ampoule22','스물두 번째 앰플의 파편','상처를 지울 때마다 하루씩 잊던 나','lust',14,P('앰플',{def:1},['battle:heal:6']),1,S('처음으로','lust','pierce',5,3,5,'win:heal:4'),'처음 뵙겠습니다. 또 뵙네요.'],
+ sh:['ampoule22','스물두 번째 앰플의 파편','상처를 지울 때마다 하루씩 잊던 나','lust',14,P('앰플',{taken:-.05},['turn:@heal:2']),1,S('처음으로','lust','pierce',5,3,5,'win:@heal:4'),'처음 뵙겠습니다. 또 뵙네요.'],
  foe:{i19_foe:boss('고정원',330,'i19_foe','ampoule22',[1.25,1,.75],{envy:1.5,lust:.5},[S('줄에서 물러서십시오','pride','blunt',5,2,4,'hit:bind:1'),S('열쇠 꾸러미 휘두르기','lust','blunt',5,3,3,'hit:para:1'),S('빈 앰플 찌르기','lust','pierce',7,2,7,'hit:rupture:3:1')],{phase:{at:.4,msg:'고정원이 마지막 상자를 열었다. 여섯 병이 들어 있던 상자였다.',pow:1,pat:[[2,0],[2,1]]}})},
  g:{n:'앰플 한 병',r:'고정원은 세 턴마다 앰플을 맞고 체력을 12% 회복한다. 앰플을 맞기 전까지는 어떤 죄악에 맞았는지 기억해서, 이미 맞은 죄악으로 또 때리면 피해가 <b>35% 줄어든다</b>. 세 턴 안에 <b>서로 다른 죄악 다섯 가지</b>로 맞히면 앰플을 놓쳐 회복하지 못하고 크게 취약해진다.',
   start(B,b,s){s.t=(B.turn-1)%3;if(!s.t||!s.m)s.m=[]},
@@ -4239,7 +4239,7 @@ IFR({"t": "세 사람의 불", "s": "고아원 옆 과수원", "pitch": "탄내 
 [lorenzo] 베르길리우스가 넷을 접시에 담아 창가에 놓았다. 햇빛이 드는 자리였다. 갈색이 될 때까지 아무도 손대지 않았다.
 [lorenzo] 저녁에 그가 혼자 다 먹었다. 달더군요, 하고 말했다. 정중하지 않은 목소리였다. {sp+4,trust.vergil+1}
 `},({say,can,live,def,att,open,pct,good,boss,pairs,aim})=>({top:1,k:'threefires',f:'i21_foe',re:'lorenzo',ally:'lorenzo',camp:'ring',awk:'fury',
- sh:['burnedpalm','덴 손바닥의 파편','뜨거운 자물쇠를 놓지 못한 나','wrath',15,P('뜨거운 손',{hit:1},['hit:burn:2:1']),2,S('앞을 가리는 불','wrath','blunt',6,2,6,'use:@shield:5'),'문으로 가라고 한 적은 없었습니다.'],
+ sh:['burnedpalm','덴 손바닥의 파편','뜨거운 자물쇠를 놓지 못한 나','wrath',15,P('뜨거운 손',{dmg:.06},['first:burn:2:1']),2,S('앞을 가리는 불','wrath','blunt',6,2,6,'use:@shield:5'),'문으로 가라고 한 적은 없었습니다.'],
  foe:{i21_foe:boss('파비올라',330,'i21_foe','burnedpalm',[1,.75,1.25],{gloom:1.5,wrath:.5},[S('밑그림 긋기','sloth','pierce',5,2,4,'hit:bind:1'),S('흰 물감으로 덮기','gloom','blunt',5,3,3,'hit:para:1'),S('붉은 물감 끼얹기','wrath','pierce',7,2,7,'hit:burn:3:2')],{spd:[4,6],phase:{at:.45,msg:'파비올라가 새 종이를 걸었다. “다시요. 이번에는 더 진짜처럼.”',pow:1,pat:[[2,1],[0,2]]}})},
  g:{n:'순서가 있는 불',r:'파비올라는 그 밤을 <b>순서대로</b> 그린다. 매 턴 그리는 장면에 맞게 움직이면 다음 장면으로 넘어가며 그가 취약해진다. 셋을 다 이으면 붓이 멎어 취약이 네 배가 된다. 어긋나면 붉은 물감이 번져 전원이 체력 8%를 잃고 첫 장면으로 돌아간다.<br>① 앞을 가린 불: <b>아무도 합을 걸지 않고 한 명 이상이 공격한다.<br>② 안아 준 손: 파비올라가 노리는 사람 가운데 <b>한 명 이상이 수비</b>한다.<br>③ 다 탄 과수원: 움직일 수 있는 사람이 모두 공격한다.',
  H:['합을 걸지 말고 공격해야 한다','공격받는 사람 가운데 한 명 이상이 수비해야 한다','모두 공격하기'],T:['앞을 가린 불','안아 준 손','다 탄 과수원'],
@@ -4452,7 +4452,7 @@ IFR({"t": "담장에 난 문", "s": "토마토 밭의 부탁", "pitch": "알티�
 [i22_said] 날이 선선해지자 토마토가 정말로 달아졌다. 알티시도라는 장갑을 끼고 제일 단 것을 골라 담장 문 안쪽에 놓았다.
 [i22_said] 다음 날 토마토는 없었다. 새가 물어 갔을 것이다. 알티시도라는 새한테 물어봤다고 했다. 달았대, 하고 말했다. {sp+4}
 `},({say,can,live,def,att,open,pct,good,josa,boss})=>({top:1,k:'gate',f:'i22_foe',re:'i22_said&nina',camp:'street',awk:'guard',
- sh:['tremblingstake','떨리는 말뚝의 파편','지키는지 보려고 밤마다 등불을 든 나','envy',14,P('등불',{clash:1},['clash:frag:1']),1,S('떨리는 손의 말뚝','envy','pierce',6,2,6,'hit:bleed:3:1'),'못 믿는 게 제 잘못입니까?'],
+ sh:['tremblingstake','떨리는 말뚝의 파편','지키는지 보려고 밤마다 등불을 든 나','envy',14,P('등불',{clash:1},['win:frag:1']),1,S('떨리는 손의 말뚝','envy','pierce',6,2,6,'hit:bleed:3:1'),'못 믿는 게 제 잘못입니까?'],
  foe:{i22_foe:boss('토마소',320,'i22_foe','tremblingstake',[.75,1,1.25],{pride:1.5,envy:.5},[S('등불 들이대기','envy','blunt',5,2,4,'hit:burn:2:1'),S('비켜 주십시오','sloth','blunt',5,3,3,'hit:bind:1'),S('떨리는 손의 말뚝','envy','pierce',7,2,7,'hit:bleed:4:1')],{phase:{at:.4,msg:'토마소가 주머니 속 사진을 한 번 만지고 말뚝을 두 손으로 고쳐 쥐었다.',pow:1,pat:[[2,0],[2,1]]}})},
  g:{n:'대신 대답하지 않기',r:'토마소가 매 턴 한 사람에게 등불을 비추고 묻는다. 비춰진 사람은 <b>무엇을 하고 싶은지</b> 스스로 말한다. <b>그 말대로 하게 두면</b> 토마소의 손이 떨려 취약해지고 이번 턴 위력이 2 내린다. 다르게 시키면 남이 대신 대답한 것이 되어, 그 사람이 정신력을 12 잃고 토마소의 다음 턴 위력이 2 오른다. 본인이 원하는 일이 언제나 유리한 것은 아니다.',
   start(B,b,s){const l=can(B).filter(u=>u.id!='me'),r=l.filter(u=>u!==s.t),p=r.length?r:l;s.t=p.length?pick(p):can(B)[0]||null;s.w=null;if(!s.t)return;const u=s.t,r1=E.rng();s.w=u.hp/u.max<.4||r1<.34?'def':u.sk[u.hand[r1<.67?0:1]]?u.sk[u.hand[r1<.67?0:1]].n:u.sk[u.hand[0]].n;B.msg=s.w=='def'?`${u.n}: 이번에는 막고 싶다고 했다.`:`${u.n}: ‘${s.w}’, 그걸 쓰고 싶다고 했다.`},
@@ -4648,7 +4648,7 @@ R사는 용병 회사다. 병사를 똑같이 여럿 만들어서 제일 뛰어�
 [anzolo] 그는 요즘 벽을 훑지 않고 걷는 연습을 한다. 자꾸 벽 쪽으로 기운다. 싱클레어가 반대쪽에서 걸어 준다.
 [anzolo] 안졸로| 이거 하나는 아무도 안 써 놨더라고요. 누가 옆에서 걸으면 어떤지. {sp+4}
 `},({say,can,live,att,open,pct,good,josa,boss,hits})=>({k:'twentyseventh',f:'i23_foe',re:'anzolo',ally:'anzolo',camp:'head',awk:'chain',
- sh:['mark26','스물여섯 번째 표시의 파편','다음 사람이 있을 거라고 믿은 나','sloth',14,P('이어 쓰기',{spd:1},['clash:@haste:1']),1,S('고통 없이 한 번에','sloth','slash',7,1,9,'use:@poise:2:1'),'여기까지 왔음. 다음.'],
+ sh:['mark26','스물여섯 번째 표시의 파편','다음 사람이 있을 거라고 믿은 나','sloth',14,P('이어 쓰기',{spd:1},['win:@haste:1']),1,S('고통 없이 한 번에','sloth','slash',7,1,9,'use:@poise:2:1'),'여기까지 왔음. 다음.'],
  foe:{i23_foe:boss('추격대장',330,'i23_foe','mark26',[1.25,1,.75],{wrath:1.5,sloth:.5},[S('앞질러 기다리기','sloth','slash',5,2,4,'hit:bind:1'),S('손끝으로 훑기','gloom','pierce',5,3,3,'hit:bleed:2:1'),S('고통 없이 한 번에','sloth','slash',7,2,7,'if:@poise:4:2')],{spd:[4,7],phase:{at:.4,msg:'추격대장이 군모를 벗어 던졌다. 안졸로와 똑같은 얼굴이었지만 웃고 있지는 않았다.',pow:1,pat:[[2,0],[2,1]]}})},
  g:{n:'이어 쓰는 표시',r:'우리가 쓴 죄악은 벽에 표시로 남는다. 지난 턴에 <b>다른 사람이 남긴 죄악</b>으로 추격대장을 치면 표시를 이어 쓴 것이 되어 화살표가 한 칸 길어지고 그가 취약해진다. 화살표 한 칸마다 우리가 주는 피해가 6% 늘어나고(다섯 칸까지), 다섯 칸을 채우면 따라잡지 못해 크게 취약해진다. <b>자기가 남긴 죄악을 자기가 또</b> 쓰면 먼저 가서 기다리던 그에게 잡혀 체력 10%를 잃는다. 이어 쓴 사람이 없는 턴에는 화살표가 한 칸 지워진다.',
   l(B,b,s){const p=s.p||{};let on=[],bad=[];for(const x of hits(B,b)){const c=x.k.sin;if(Object.keys(p).some(id=>id!=x.u.uid&&p[id]==c))on.push(x.u);else if(p[x.u.uid]==c)bad.push(x.u)}return{on,bad}},
@@ -4854,7 +4854,7 @@ IFR({"t": "십 초의 평생", "s": "승강장의 부부", "pitch": "워프 열�
 [erno] 처음 몇 장은 이름 칸이 비어 있었다. 다섯 번째 엽서부터 채워졌다. ‘아직모르는할아버지역. 맑음.’
 [erno] 단테는 엽서를 받으면 뒷면까지 읽고, 날짜 순서대로 꽂아 둔다. 답장은 쓰지 못한다. 대신 창가에 세워 놓고 그쪽 날씨에 맞춰 옷을 입는다. {sp+5}
 `},({say,can,live,att,open,pct,good,heal,boss,hits})=>({k:'tenseconds',f:'i24_foe',re:'erno',ally:'erno',camp:'tech',awk:'count',
- sh:['foldedticket','접힌 표의 파편','대답이 없는 자리를 비워 두고 부르던 나','gloom',15,P('긴 것에는 자신이 있다',{def:1},['battle:heal:5']),2,S('상처 되돌리기','gloom','pierce',5,3,5,'hit:tremor:2:1'),'다 왔습니다, 손님.'],
+ sh:['foldedticket','접힌 표의 파편','대답이 없는 자리를 비워 두고 부르던 나','gloom',15,P('긴 것에는 자신이 있다',{taken:-.05},['turn:@heal:2']),2,S('상처 되돌리기','gloom','pierce',5,3,5,'hit:tremor:2:1'),'다 왔습니다, 손님.'],
  foe:{i24_foe:boss('마르코',330,'i24_foe','foldedticket',[1,.75,1.25],{envy:1.5,gloom:.5},[S('원래대로','gloom','pierce',5,2,4,'hit:bind:1'),S('작은 연장 던지기','sloth','pierce',5,3,3,'hit:rupture:2:1'),S('상처 되돌리기','gloom','pierce',7,2,7,'hit:para:1')],{phase:{at:.4,msg:'막차가 들어온다는 방송이 나왔다. 마르코의 손이 더 심하게 떨렸다.',pow:1,pat:[[2,0],[2,1]]}})},
  g:{n:'되돌리는 손',r:'마르코는 턴이 끝날 때 가장 큰 피해를 준 사람의 피해를 70% 되돌린다. 다만 비슷한 상처가 둘이면 어느 쪽을 되돌릴지 몰라 손이 떨린다. 예상 피해가 가장 큰 두 사람의 차이가 30% 안이면 되돌리지 못하고 취약해진다. 한 사람이 크게 때리는 것보다 둘이 비슷하게 때리는 것이 좋다.',
   e(B,b){const m={};for(const x of hits(B,b))m[x.u.uid]=(m[x.u.uid]||0)+E.expDmg(B,x.k,x.u,b);return Object.entries(m).map(([id,d])=>({u:B.al.find(u=>u.uid==id),d})).sort((x,y)=>y.d-x.d)},
@@ -5048,7 +5048,7 @@ IFR({"t": "열세 번째 빵", "s": "먼저 깨어난 사람", "pitch": "밤에 
 [i25_next] 카론은 그 뒤로 정류장마다 그 말을 두 번씩 한다. 한 번은 버스에게, 한 번은 그에게.
 창밖이 밝아 왔다. 나는 깔고 앉은 손을 꺼냈다. 떨리지 않았다. 떨렸더라도 꺼냈을 것이다. {sp+5}
 `},({say,can,live,def,att,open,pct,good,boss})=>{const L=(q,t)=>[['온','i25_on'],['다음','i25_next'],['열세 번째','!i25_on&!i25_next']].map(([n,c])=>`[thirteen&${c}] ${n}| ${typeof t=='string'?t:t[n]}`).join('\n');return{k:'thirteen',f:'thirteen',re:'thirteen',ally:'thirteen',camp:'mirror',awk:'mirror',
- sh:['seat13','구겨진 종이 상자의 파편','창문 너머로 말을 배우던 나','envy',16,P('따라 하기',{clash:1},['clash:@haste:1']),2,S('이미 본 동작','envy','blunt',5,3,5,'win:para:1'),'왔네. 왔어요. 오셨습니까. 어느 게 맞아?'],
+ sh:['seat13','구겨진 종이 상자의 파편','창문 너머로 말을 배우던 나','envy',16,P('따라 하기',{clash:1},['win:@haste:1']),2,S('이미 본 동작','envy','blunt',5,3,5,'win:para:1'),'왔네. 왔어요. 오셨습니까. 어느 게 맞아?'],
  foe:{thirteen:boss('열세 번째',340,'thirteen','seat13',[1,1,1],{pride:1.5,envy:.5},[S('어깨너머로 배운 동작','envy','blunt',5,2,4,'hit:bind:1'),S('한 박자 늦은 흉내','gloom','slash',5,3,3,'hit:sink:2:1'),S('하나도 안 무서워','envy','blunt',7,2,7,'hit:para:1')],{phase:{at:.4,msg:'그가 불에 덴 손을 등 뒤로 숨겼다. 거짓말할 때처럼 왼쪽을 보았다.',pow:1,pat:[[2,0],[2,1]]}})},
  g:{n:'벽에 적힌 장면',r:'그는 언덕 위에서 우리가 싸우는 것을 전부 보고 배웠다. <b>14번이 하는 행동</b>과 <b>그 옆에서 수비하는 사람 수</b>를 한 장면으로 외운다. 이미 본 장면이 나오면 뒷일을 알아 14번이 체력 9%를 잃고 그가 받는 피해가 이번 턴 25% 줄어든다. <b>처음 보는 장면</b>이면 어떻게 해야 할지 몰라 멈춰 서서 취약해진다. 같은 기술이라도 옆 사람이 다르게 움직이면 처음 보는 장면이다.',
   key(B){const m=B.al.find(u=>u.id=='me');if(!m||!canAct(m)||!B.act[m.uid])return null;const a=B.act[m.uid],n=def(B).filter(u=>u!==m).length;return{k:(a.kind=='def'?'수비':a.kind=='ego'?'E.G.O':E.idle(a)?'말':E.skOf(m,a.kind).n)+' · 옆에서 막는 사람 '+n+'명',m}},

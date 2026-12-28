@@ -106,6 +106,12 @@ label.f{display:block;margin:0 0 18px}label.f>span,.lab{display:block;font-weigh
 .sk{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.sk>i{align-self:start;background:var(--c);color:#fff;font-style:normal;font-weight:700;min-width:46px;padding:3px 7px;text-align:center;font-size:14px;line-height:1.4;text-shadow:0 1px 1px #000a}.sk div{font-size:15px;line-height:1.5}.sk b{font-size:17px}.sk p{color:var(--dim);font-size:14px}button.sk{display:block}
 .fork.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));border:0;padding:0}.fork.sk b{font-size:21px}
 .shs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:14px 24px}.sh{border-top:2px solid var(--ink);padding-top:10px;display:grid;gap:6px;align-content:start}.sh h3{font-size:19px;display:flex;gap:8px;align-items:center}.sh h3::before{content:'';width:15px;height:15px;background:var(--c);flex:none}.sh p{font-size:15px;line-height:1.5}.sh .life{color:var(--pen)}
+.shr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 8px}.shr>b{color:var(--dim);font-size:14px;line-height:1.7}.empty.free{padding:12px 14px;margin-top:14px;font-size:15px}.shs:empty+.empty.free{margin-top:0}
+.how{margin:12px 0 4px;border:1px solid var(--line);padding:0 14px}.how[open]{padding-bottom:12px}.how p,.how li{font-size:15px;line-height:1.6}.how ol{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}
+.gain{display:grid;gap:12px;margin:14px 0}.gain>.shr{border-top:1px solid var(--line);padding-top:10px}.gain p{font-size:15px;line-height:1.55}.gain .small{font-size:14px}
+.wrn{color:var(--red)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px;font-size:15px;line-height:1.5}.cmp i{font-style:normal;display:grid;gap:1px;align-content:start;padding-left:10px;border-left:3px solid var(--line)}.cmp i.nw_{border-color:var(--pen)}.cmp small{font-size:13px;color:var(--dim)}.cmp b{font-size:16px}.cmp em{font-style:normal;font-size:14px;color:var(--dim)}.cmp em+b{margin-top:6px}.was{border-top:1px solid var(--line);padding:10px 0;margin-top:10px}
+.kt{border-top:2px solid var(--ink);padding-top:8px;margin-bottom:10px}.kt .sk:last-of-type{border-bottom:0}.org{padding:0 0 8px}.hl_{background:var(--hl);padding:8px 12px;margin-bottom:12px;font-size:15px}
 
 /* ==== 창 ==== */
 #modal{position:fixed;inset:0;background:#23241fb3;z-index:50;display:grid;place-items:center;padding:12px;overflow:auto}

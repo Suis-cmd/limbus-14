@@ -20,7 +20,7 @@ C.on=(G,l)=>!l.w||C.test(G,l.w);
 C.fresh=()=>({v:3,day:1,cred:30,dev:0,own:{},done:{},got:{},wh:{},hurt:{},aid:{},cnt:{},news:[],arc:'',at:'d4',shift:{},fin:0,t:0,name:'',look:null,fac:'lcb',wp:'sword',def:'guard',stat:{hp:4,spd:4,sp:4},weak:'sloth',sk:[],lv:1,exp:0,on:[],bag:[],resid:0,sus:5,pain:0,trust:{},flags:{},col:-1,run:null,ap:3,party:['faust','heath','yisang'],cond:{},deaths:{},seen:{},screen:'title',diff:1,eroSeen:0,mirror:0,proj:[],pon:'',kills:{},loop:0,past:null,tale:{},bt:'',tl:'',hid:{},deeds:{},idn:{},idu:{},cd:{},cdr:{},lk:{},cv:3});
 C.slots=G=>3+(G.lv>=4?1:0)+(G.lv>=7?1:0);
 C.ero=G=>clamp(G.resid+G.on.reduce((s,x)=>s+C.shardEro(x),0),0,100);
-C.shardEro=s=>Math.round(SHARD[s.id].ero*(1+(s.g-1)*.3)*(s.act?1:.6));
+C.shardEro=s=>Math.round(SHARD[s.id].ero*(1+(s.g-1)*.3));
 C.crew=G=>Object.keys(SINNER).reduce((s,k)=>s+(G.trust[k]||0),0);
 C.domi=G=>[...G.on].sort((a,b)=>C.shardEro(b)-C.shardEro(a))[0];
 C.need=lv=>Math.round(34+lv*16+lv*lv*2.2);
@@ -73,7 +73,7 @@ C.cond=(G,id)=>G.cond[id]||(G.cond[id]={hp:1,sp:0});
 C.sid=0;
 C.gain=(G,id,g=1)=>{const same=[...G.on,...G.bag].find(s=>s.id==id&&s.g<3);if(same&&!SHARD[id].death){same.g++;return{s:same,fused:1}}if(G.bag.length>=C.BAG&&!SHARD[id].death&&id!='origin'){C.addExp(G,25);return{broken:1}}const s={id,g,k:Date.now().toString(36)+(C.sid++)};G.bag.push(s);return{s}};
 C.BAG=8;
-C.equip=(G,s,act)=>{if(G.on.length>=C.slots(G))return'빈 칸이 없습니다';const t=SHARD[s.id].t;if(act&&G.on.some(x=>x.act&&SHARD[x.id].t==t))return`기술 ${t+1}번은 이미 다른 파편이 차지했습니다`;G.bag=G.bag.filter(x=>x!==s);s.act=act?1:0;G.on.push(s);return''};
+C.equip=(G,s)=>{if(G.on.length>=C.slots(G))return'빈 자리가 없습니다';G.bag=G.bag.filter(x=>x!==s);s.act=1;G.on.push(s);return''};
 /* 떼어 내면 파편은 부서지고, 침식의 절반은 몸에 남는다 */
 C.remove=(G,s)=>{const e=C.shardEro(s);G.on=G.on.filter(x=>x!==s);G.resid=clamp(G.resid+Math.floor(e/2),-60,100)};
 
@@ -319,5 +319,7 @@ C.lookGo=(G,s,p)=>{const st=C.look(G,s),d=st.d[p.k]||0,c=C.lookCost(G,s),r=c?C.a
 /* 카드를 물건에 쓴다. 맞으면 그 물건은 끝까지 본 것이 된다 */
 C.lookUse=(G,s,p,c)=>{const id=(p.use||{})[c];if(!id||C.look(G,s).d[p.k])return'';C.look(G,s).d[p.k]=p.a.length;G.cnt.cdhit=(G.cnt.cdhit||0)+1;return id};
 /* 예전 판의 저장: 사건 도중이면 새로 생긴 칸만큼 자리를 옮기고, 그 사건의 기억을 쥐여 준다. d02 는 한 판 먼저 옮겼으므로 카드가 없던 저장만 옮긴다 */
-C.fix=g=>{const o=g.cv||0,r=C.fix2(g);return o>=3?r:{...r,cv:3,col:r.arc=='sisyphe'&&!r.run&&r.col>=ARC.sisyphe.add7?r.col+1:r.col}};
+/* 예전에는 효과만 받은 파편이 있었다. 기술까지 받게 하고, 그 때문에 침식이 갑자기 오르지 않게 차이만큼 덜어 준다 */
+C.whole=g=>{const h=(g.on||[]).filter(s=>SHARD[s.id]&&!s.act);if(!h.length)return g;const d=h.reduce((n,s)=>n+C.shardEro(s)-Math.round(SHARD[s.id].ero*(1+(s.g-1)*.3)*.6),0);return{...g,resid:clamp((g.resid||0)-d,-60,100),on:g.on.map(s=>s.act?s:{...s,act:1})}};
+C.fix=g0=>{const g=C.whole(g0),o=g.cv||0,r=C.fix2(g);return o>=3?r:{...r,cv:3,col:r.arc=='sisyphe'&&!r.run&&r.col>=ARC.sisyphe.add7?r.col+1:r.col}};
 C.fix2=g=>{if(g.cv>=2)return g;const a=g.arc&&ARC[g.arc],r={...g,cv:2,cd:{...g.cd},cdr:g.cdr||{},done:g.done||{}};if(!a)return r;const old=g.arc=='d02'&&g.cd;if(a.moved&&!old&&g.col>=0)r.col=g.col+a.moved.filter(i=>g.col>=i).length;if(g.arc=='d02'){if(!g.cd&&g.col>=0)Object.assign(r.cd,{m_root:1,m_mask:1,m_apple:1,m_hand:1})}else C.grant(r);return r};

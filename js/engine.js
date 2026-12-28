@@ -24,7 +24,8 @@ E.proj=G=>G.pon?(G.proj||[]).find(p=>p.k==G.pon):null;
 E.view=G=>{const p=E.proj(G);return p?{...G,fac:p.fac,wp:p.wp,def:p.def,weak:p.weak,sk:p.sk,pv:1,look:{...G.look,...p.look}}:G};
 E.playerDef=(G,base)=>{if(!base)G=E.view(G);const f=FACTION[G.fac],type=WEAPON[G.wp][1];
  const sk=G.sk.map(k=>E.buildSkill(k,f.kw,type)),pas=[f.p],seat=f.seat?SEAT[G.fac]:null;if(f.p2)pas.push(f.p2);if(seat)sk[2]=E.seatSk(G.fac,G.sk[2].sin,type,G.lv);
- for(const s of G.on){pas.push(E.scaleP(SHARD[s.id].p,s.g,G.pv?.5:1));if(s.act&&!G.pv)sk[SHARD[s.id].t]=E.shardSkill(s,G.lv)}
+ /* 파편은 언제나 효과와 기술을 함께 준다. 같은 번호를 바꾸는 파편이 둘 이상이면 그 번호에서 번갈아 나온다 */
+ const at={};for(const s of G.on){pas.push(E.scaleP(SHARD[s.id].p,s.g,G.pv?.5:1));if(G.pv)continue;const t=SHARD[s.id].t,k=E.shardSkill(s,G.lv);if(at[t]){k.slot=t;sk.push(k)}else{at[t]=1;sk[t]=k}}
  const res=[1,1,1];res[{slash:0,pierce:1,blunt:2}[type]]=.75;res[{slash:1,pierce:2,blunt:0}[type]]=1.25;
  const col=G.sk[2].sin;
  return{id:'me',n:G.name,hp:92+f.hp+G.stat.hp*5,spd:[2+Math.floor(G.stat.spd/2),5+Math.ceil(G.stat.spd/2)],res,strong:G.sk[1].sin,weak:G.weak,sk,def:D(...{guard:['버티기','guard',9,8],evade:['비켜서기','evade',4,9],counter:['되받아치기','counter',5,7]}[G.def]),sp0:G.stat.sp*2,
@@ -44,7 +45,9 @@ const alive=u=>!u.dead,canAct=u=>!u.dead&&!u.stag&&!u.dan;
 E.battle=(allies,foes,o={})=>{const B={al:allies,en:foes,turn:0,res:{},ev:[],over:0,ord:0,o};E.B=B;B.dt=allies.find(u=>u.dan)||null;B.tk={dh:0,ego:0,def:0,stg:0,sins:{}};B.ache=0;B.pains=[];B.pow0=o.pain||0;B.trust=o.trust||{};B.cred=o.cred||0;B.known=o.known||0;if(o.gim)B.g={k:o.gim,s:{},o:{},r:{},u:foes.find(f=>f.id==o.gim)||foes[0]};for(const k in SIN)B.res[k]=0;
  for(const u of allies){u.deck=[];u.hand=u.dan?[]:[E.draw(u),E.draw(u)]}
  for(const u of [...allies,...foes])E.on(B,u,'battle');E.start(B);return B};
-E.draw=u=>{if(!u.deck.length){u.deck=[0,0,0,1,1,2];for(let i=5;i;i--){const j=Math.floor(E.rng()*(i+1));[u.deck[i],u.deck[j]]=[u.deck[j],u.deck[i]]}}return u.deck.pop()};
+E.draw=u=>{if(!u.deck.length){u.deck=[0,0,0,1,1,2];for(let i=5;i;i--){const j=Math.floor(E.rng()*(i+1));[u.deck[i],u.deck[j]]=[u.deck[j],u.deck[i]]}if(u.sk.some(k=>k.slot!==undefined)){const r=u.rt=u.rt||{};u.deck=u.deck.map(i=>{const v=[i,...u.sk.map((k,j)=>k.slot===i?j:-1).filter(j=>j>=0)];r[i]=(r[i]||0)+1;return v[(r[i]-1)%v.length]})}}return u.deck.pop()};
+/* 한 번호에서 나오는 기술들 */
+E.slotSk=(d,i)=>[d.sk[i],...d.sk.slice(3).filter(k=>k.slot===i)];
 E.ok=(c,u,t,B)=>{if(!c)return true;if(c=='boss')return!!(t&&t.boss);if(c=='faster')return!!(t&&(u.cs||0)>(t.cs||0));if(c.startsWith('t:'))return!!(t&&t.st[c.slice(2)]);
  const m=c.match(/(\w+)([<>])(-?\d+)/),v=m[1]=='hp'?u.hp/u.max*100:u.sp;return m[2]=='<'?v<+m[3]:v>+m[3]};
 E.mod=(u,k,t)=>u.ps.reduce((s,p)=>s+(p.m[k]&&E.ok(p.cond,u,t)?p.m[k]:0),0);
