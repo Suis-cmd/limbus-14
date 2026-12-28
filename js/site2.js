@@ -2,8 +2,8 @@
 SITE(`
 /arc casino
 /card m_kbar 붙인 척하는 손 | 로쟈는 소망 스티커를 붙이지 않는다. 붙인 척만 한다. 그래서 이긴다. | i=hand till=k_game
-/card m_kpre 천장의 프레셔 | 꼭대기 층의 천장에서 기계가 내려온다. 지는 사람의 자리로. | i=box till=k_game
-/card m_ktax 금이 가는 얼음 | 성 안쪽의 얼음 하나가 깨진다. 로쟈가 도끼로 벤 사람이다. | i=snow till=k_boss
+/card m_kpre 천장의 프레셔 | 꼭대기 층에서는 지는 사람의 머리 위로 천장의 기계가 내려온다. | i=box till=k_game
+/card m_ktax 금이 가는 얼음 | 성 안쪽의 얼음 하나가 깨지고 사람이 나온다. 로쟈가 예전에 도끼로 죽인 사람이다. | i=snow till=k_boss
 /card m_kcas 일어서는 성 | 가지를 뽑으면 성은 무너지지 않는다. 다리를 펴고 쫓아온다. | i=snow till=k_end
 /card e_ktick 전당표 묶음 | 맡긴 물건의 목록. 결혼반지, 의족, 목소리 삼 년 치. 찾아간 사람은 없다. | i=paper till=k_game
 /card e_kcon 알렉세이의 계약서 | 불운 매입 계약. 수령인은 동생. 비고란에 도장이 있다. ‘수령인 사망, 계약은 유지.’ | i=letter till=k_game
@@ -116,9 +116,9 @@ SITE(`
 
 /arc calw
 /card m_apole 빈 장대 | 저택 정원에 장대가 하나 비어 있다. 원작에서는 에피의 자리다. | i=nail till=a_effie
-/card m_agui 두 번 일어나는 갑주 | 귀도는 쓰러뜨려도 다시 일어난다. 단테의 머리를 쥐러. | i=hand till=a_guend
+/card m_agui 두 번 일어나는 갑주 | 귀도는 쓰러뜨려도 다시 일어나서 단테의 머리를 노린다. | i=hand till=a_guend
 /card m_asou 소드의 총구 | 소드는 에피를 살려 준다는 말에 단테의 머리를 겨눈다. | i=gun till=a_kro
-/card m_akro 두 번째 동전 | 크로머가 싱클레어의 안주머니에서 동전을 하나 더 꺼낸다. 그다음은 살덩이다. | i=coin till=a_kro
+/card m_akro 두 번째 동전 | 크로머가 싱클레어의 안주머니에서 동전을 하나 더 꺼낸다. 그 직후 크로머의 몸이 살덩이로 부풀어 오른다. | i=coin till=a_kro
 /card e_anail 이름이 새겨진 못 | 못마다 이름이 있다. 이건 아직 박히지 않은 못이다. ‘에피’라고 새겨져 있다. | i=nail till=a_kro to=heights
 /card e_acar 성탄 카드 | 우편함에서 주웠다. “싱클레어에게. 네 방은 그대로다.” 부모의 글씨. 부치지 못했다. | i=letter
 /card e_apart 베크의 부품 | 관절 하나. 안쪽에 ‘아프지 않게’라고 깎아 놓았다. 보이지 않는 자리에. | i=gear till=a_end

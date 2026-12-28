@@ -1,7 +1,7 @@
 /* 갈림 이야기 둘째 묶음. 1편 「세 번 감은 매듭」. tool/if01.py 가 대본에서 만든다. 고칠 때는 tool/ 쪽을 고친다.
    뇌횡이 엄지를 떠난 데까지가 이 게임의 앞일이고, 코시모와 처분의 절차는 전부 이 게임이 지어냈다 */
 {const say=Hp_.say,att=Hp_.att,def=Hp_.def,can=Hp_.can;
-SHARD.knot={n:'세 번 감은 구두끈의 파편',life:'예의 바르게 남을 보내다 제 차례를 받아 적은 나',sin:'gloom',ero:13,p:P('한 박자',{clash:1},['hurt:@pow:1']),t:1,sk:S('늦은 인사','gloom','pierce',5,2,6,'win:frag:1'),voice:'가시는 길에는 새 끈으로 갈아 드리겠습니다.'};
+SHARD.knot={n:'세 번 감은 구두끈의 파편',life:'예의 바르게 남을 죽이다가 자기 차례를 받아 적은 나',sin:'gloom',ero:13,p:P('한 박자',{clash:1},['hurt:@pow:1']),t:1,sk:S('늦은 인사','gloom','pierce',5,2,6,'win:frag:1'),voice:'가시는 길에는 새 끈으로 갈아 드리겠습니다.'};
 FOE.cosimo={n:'코시모',hp:320,spd:[2,4],res:[.75,1,1.25],sr:{wrath:1.5,pride:.5},slots:2,boss:1,look:'cosimo',shard:'knot',death:'d_field',drop:1,
  sk:[S('깊은 인사','pride','slash',5,2,5,'use:@poise:2:1'),S('발끝부터 저미기','gloom','pierce',5,3,4,'hit:bind:1'),S('한 번에 끝내는 칼질','gloom','slash',7,2,7,'if:@poise:4:2')],pat:[[0,1],[1,0],[2,0]],
  phase:{at:.5,msg:'코시모가 모자를 고쳐 쓰고 허리를 더 깊이 숙였다. “실례가 길어졌습니다. 서두르겠습니다.”',pow:1,pat:[[2,0],[1,2]]}};

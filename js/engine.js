@@ -158,7 +158,7 @@ E.attack=(B,a,sk,t,c,o={})=>{if(a.dead||t.dead||a.stag)return;B.tk.eg=sk.ego?1:0
  for(let i=0;i<c;i++){if(a.dead||a.stag)break;
   if(a.st.bleed){const b=a.st.bleed;const d=E.hurt(B,a,b.p,{pure:1});E.log(B,{k:'dot',u:a.uid,d,st:'bleed'});if(a.st.bleed&&--b.c<=0)delete a.st.bleed;if(a.dead){E.death(B,a);break}if(a.stag)break}
   const h=E.rng()<s.h;if(h)pw+=s.p;
-  if(ev&&alive(t)&&!t.stag){const r=ev.b+(E.rng()<E.head(t)?ev.p:0);if(r>=pw){E.sp(t,3);E.log(B,{k:'evade',a:a.uid,t:t.uid,h,pw,r});continue}ev=null;t.def1=null}
+  if(ev&&alive(t)&&!t.stag){const r=ev.b+(E.rng()<E.head(t)?ev.p:0);if(r>=pw){E.sp(t,3);E.log(B,{k:'evade',a:a.uid,t:t.uid,i,h,pw,r});continue}ev=null;t.def1=null}
   const hits=[];
   for(const v of ts){if(v.dead)continue;const po=a.st.poise,cr=po&&E.rng()<Math.min(1,po.p*.05);if(cr&&--po.c<=0)delete a.st.poise;
    const d=E.hurt(B,v,pw*E.mult(sk,a,v)*(1+(o.dmg||0))*(cr?1.35+E.mod(a,'crit',v):1));const x={u:v.uid,d,cr,m:E.mult(sk,a,v)};hits.push(x);if(B.g)E.gm(B,'hit',a,v,sk,d);

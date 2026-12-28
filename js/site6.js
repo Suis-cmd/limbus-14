@@ -133,9 +133,9 @@ SITE(`
 단테| 〈부르기만 하면 되는 거네. 료슈가 기억 못 하면, 우리가 옆에서 알려 주자. 크게.〉 {trust.dante+1,w9_araya}
 
 /arc sisyphe
-/card m_zname 못다 한 이름 | 아이의 이름은 두 글자가 아니다. 뒤에 한 글자가 더 있다. 뷔페. | i=food till=z_boss
+/card m_zname 못다 한 이름 | ‘뿌이’는 아이가 제 이름을 다 말하지 못한 것이다. 진짜 이름은 뷔페다. | i=food till=z_boss
 /card m_zloop 어느 쪽이든 처음으로 | 르누아르가 이겨도, 르루주가 이겨도 백화점은 재고를 정리하고 되돌아간다. | i=clock till=z_sew
-/card m_zwrig 꼬무리 | 뿌이는 옷을 다 짓고 나서 배가 고파진다. 눈을 떴을 때 손이 비어 있다. | i=shell till=z_wrig
+/card m_zwrig 꼬무리 | 뿌이는 옷을 다 짓고 나면 배가 고파진다. 정신을 차렸을 때는 손에 있던 꼬무리가 없다. | i=shell till=z_wrig
 /card m_zguard 눈부신 간수 | 정해진 길에서 벗어나면 간수가 온다. 두건 밑은 늙은 신부다. 퇴근하고 싶어 한다. | i=key till=z_end
 /card e_zprice 뫼르소의 가격표 | “교환·환불 불가. 표정 없음.” 세 번 깎인 값이 적혀 있다. | i=tag till=z_end
 /card e_zeye 구멍 난 동전 주머니 | 이 건물에서는 눈알이 돈이다. 주머니 안에 유리구슬이 섞여 있다. 누가 가짜를 냈다. | i=coin till=z_pwie
@@ -275,7 +275,7 @@ SITE(`
 /card e_fclock 멈추지 않는 시계 | 버스의 시계가 전부 세 시 오십칠 분에서 떤다. 카론의 장난감 시계만 간다. | i=clock till=c2_end
 /card e_fdraw 카론의 그림 | 의자가 열네 개 그려진 버스. 하나는 색칠을 하다 말았다. | i=paper till=c2_end
 /card e_froll 인원 점검표 | 오티스가 쓴 명단. 14번 칸에 번호 대신 내 이름이 적혀 있다. 지운 자국이 없다. | i=paper till=c2_end
-/card e_fnote 빈 수첩 | 출시일 새벽에 산 공략 수첩. 여기까지의 장은 새까맣고, 오늘부터는 희다. | i=book till=c2_end
+/card e_fnote 빈 수첩 | 출시일 새벽에 산 공략 수첩. 어제까지의 쪽은 글씨로 새까맣고, 오늘부터는 비어 있다. | i=book till=c2_end
 /site a 멈춰 선 버스 | before=f_herm bg=bus free=5
 네 시까지 삼 분이 남아 있었다. 그런데 버스 안에서는 그 삼 분이 좀처럼 줄지 않았다. 할 말을 다 하기에 충분했다.
 /man charon | 카론이 크레파스를 부러뜨리고 반쪽으로 계속 칠한다.

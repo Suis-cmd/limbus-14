@@ -222,7 +222,7 @@ IFR({"t": "열아홉 장의 이불", "s": "보냐텔리의 부엌", "pitch": "�
 맨 아래에 작은 글씨가 있었다. ‘어머니 것은 뺐습니다. 그건 제가 낼 돈입니다.’
 이스마엘은 연필을 깎아 와서 서명했다. 깎아 달라는 말은 누구도 하지 않았다. {trust.ishmael+1}
 `},({say,can,live,def,open,pct,good,aim,josa,boss})=>({top:1,k:'maids',f:'i02_foe',re:'orsina',ally:'orsina',camp:'thumb',awk:'chain',
- sh:['nohorn','불지 않은 뿔나팔의 파편','서른 해 동안 남의 등 뒤에 서 있던 나','gloom',14,P('몰이',{hit:1},['hit:bleed:1:1']),1,S('불 꺼진 숲','gloom','pierce',5,3,5,'hit:bleed:2:1'),'말로 된 일은 하나도 없었습니다.'],
+ sh:['nohorn','불지 않은 뿔나팔의 파편','서른 해 동안 남의 등 뒤에 서 있던 나','gloom',14,P('몰이',{hit:1},['hit:bleed:1:1']),1,S('불 꺼진 숲','gloom','pierce',5,3,5,'hit:bleed:2:1'),'말로 풀린 일은 하나도 없었습니다.'],
  foe:{i02_foe:boss('브루노',320,'i02_foe','nohorn',[1.25,.75,1],{wrath:1.5,gloom:.5},[S('사냥개 풀기','wrath','slash',5,2,4,'hit:bleed:2:1'),S('몰이 사격','gloom','pierce',5,3,3,'hit:bind:1'),S('장궁 조준 사격','gloom','pierce',7,2,7,'if:bleed:4:2')],{spd:[4,6]})},
  g:{n:'몰이',r:'브루노는 매 턴 <b>가장 많이 다친 사람</b>에게 개를 보낸다. 그 사람 말고 <b>다른 사람이</b> 수비하면 개를 가로막아 브루노가 개부터 뒤로 물리느라 취약해진다. 개에게 쫓기는 사람이 직접 수비하면 물리지는 않지만 한곳으로 몰린다. 몰린 자리가 세 칸 차면 전원이 체력 20%를 잃는다.',
   st(B,s){const u=s.t;if(!u||!alive(u))return null;const o=def(B).filter(x=>x!==u);return o.length?2:Hp_.isDef(B,u)?1:0},
@@ -450,7 +450,7 @@ IFR({"t": "자정의 배달", "s": "읽지 않는 전령", "pitch": "검지의 �
 뤼엔| 글쎄. 아빠는 책장을 붙여 놨거든. 떼어 볼까?
 파우스트는 한참 만에 고개를 저었다. 정답을 미루는 것을 나는 처음 보았다. {trust.faust+1}
 `},({say,can,live,def,att,open,pct,good,aim,josa,boss})=>({top:1,k:'courier',f:'theofil',re:'theofil',ally:'theofil',camp:'index',awk:'count',
- sh:['noname','받는 사람 없는 쪽지의 파편','사십 년 동안 읽지 않은 나','sloth',13,P('배달',{spd:1},['hit:@haste:1']),1,S('틀림없는 배달','sloth','blunt',5,3,5,'hit:bind:1'),'읽지 않았습니다. 한 번도요.'],
+ sh:['noname','받는 사람 없는 쪽지의 파편','사십 년 동안 쪽지를 나르며 한 번도 읽지 않은 나','sloth',13,P('배달',{spd:1},['hit:@haste:1']),1,S('틀림없는 배달','sloth','blunt',5,3,5,'hit:bind:1'),'읽지 않았습니다. 한 번도요.'],
  foe:{theofil:boss('테오필',320,'theofil','noname',[1.25,1,.75],{lust:1.5,sloth:.5},[S('지나가겠습니다','sloth','blunt',5,2,4,'hit:bind:1'),S('가방끈으로 조르기','gloom','blunt',5,3,3,'win:para:1'),S('자정까지 배달','sloth','blunt',7,2,7,'win:bind:2')],{phase:{at:.4,msg:'테오필이 시계를 보았다. 자정이 코앞이었다. 테오필의 걸음이 빨라졌다.',pow:1,pat:[[2,0],[2,1]]}})},
  g:{n:'이름이 지워진 지령',r:'매 턴 지령이 한 장 온다. 받는 사람의 이름은 긁혀서 읽을 수 없고, 어떤 사람인지만 적혀 있다(가장 빠른 사람, 가장 느린 사람, 가장 많이 다친 사람, 가장 멀쩡한 사람). 그 사람이 지령에 적힌 대로 공격하거나 수비하면 테오필이 크게 취약해진다. 다르게 하면 그 사람이 체력 12%를 잃고 테오필의 다음 턴 위력이 2 오른다.',
   Q:{fast:['가장 빠른 사람',l=>l.sort((a,b)=>b.cs-a.cs)],slow:['가장 느린 사람',l=>l.sort((a,b)=>a.cs-b.cs)],hurt:['가장 많이 다친 사람',l=>l.sort((a,b)=>a.hp/a.max-b.hp/b.max)],well:['가장 멀쩡한 사람',l=>l.sort((a,b)=>b.hp/b.max-a.hp/a.max)]},
@@ -669,7 +669,7 @@ IFR({"t": "미완성 세 점", "s": "칼리스토 유작전", "pitch": "칼리�
 [irene] 료슈가 그것을 창문에 걸었다. 액자 안으로 골목이 보였고, 사람들이 지나갔다. 가만히 있는 사람은 아무도 없었다.
 [irene] 료슈| …이제야 볼만하군. 별은 안 준다. {trust.ryoshu+1}
 `},({say,can,live,def,att,open,good,boss})=>({k:'unfinished',f:'irene',re:'irene',ally:'irene',camp:'ring',awk:'hunger',
- sh:['reddot','붉은 점의 파편','다 만들어진 줄 모르고 기다린 나','sloth',14,P('관람선',{def:1},['win:bind:1']),1,S('선을 넘지 마세요','sloth','pierce',5,3,5,'hit:bind:2'),'저는 저를 못 보니까요.'],
+ sh:['reddot','붉은 점의 파편','이미 완성된 줄 모르고 완성을 기다린 나','sloth',14,P('관람선',{def:1},['win:bind:1']),1,S('선을 넘지 마세요','sloth','pierce',5,3,5,'hit:bind:2'),'저는 저를 못 보니까요.'],
  foe:{irene:boss('이레네',330,'irene','reddot',[1,.75,1.25],{wrath:1.5,sloth:.5},[S('관람선 긋기','sloth','pierce',5,2,4,'hit:bind:1'),S('제목표 박기','gloom','slash',5,3,3,'hit:sink:2:1'),S('다음 단계로 굳히기','sloth','pierce',7,2,7,'win:frag:1')],{spd:[1,3],phase:{at:.45,msg:'이레네의 왼팔마저 천 속에서 돌처럼 굳었다. 이제 막대를 쥔 오른손만 움직인다.',pow:1,pat:[[2,0],[1,2]]}})},
  g:{n:'관람 순서',r:'이레네는 매 턴 자기를 맨 먼저 공격하는 사람을 본다. 그 공격의 유형이 지난 턴의 첫 공격과 다르면</b> 이레네의 자세가 흐트러져 취약해지고 굳음이 한 겹 풀린다. 같으면 굳음이 한 겹 쌓이고, 굳음 한 겹마다 이레네가 받는 피해가 12% 줄어든다(다섯 겹까지).',
   f:B=>{const l=att(B).slice().sort((x,y)=>y.u.cs-x.u.cs);return l.length?l[0]:null},
@@ -1136,7 +1136,7 @@ IFR({"t": "백 걸음의 가르침", "s": "쫓아오는 제자", "pitch": "누�
 [seolwol] 어느 날 아침 새 종이가 문에 붙어 있었다. 설월의 글씨였다. ‘배고프면 먹을 것.’ 넷째 가르침이었다.
 [seolwol] 그 밑에 작은 글씨로 한 줄이 더 있었다. ‘스승님은 콩을 골라내지 말 것.’ {sp+3}
 `},({say,can,live,def,att,open,pct,good,aim,josa,boss})=>({top:1,k:'hundred',f:'seolwol',re:'seolwol',ally:'seolwol',camp:'blade',awk:'duel',
- sh:['emptysheath','빈 칼집의 파편','부러뜨린 칼이 무엇을 베었는지 아는 나','gloom',14,P('앞에서 내려오는 칼',{clash:1},['win:@poise:1:1']),2,S('눈을 뜬 칼','gloom','slash',6,2,6,'if:@poise:3:1'),'스승님보다 하나가 더 많습니다.'],
+ sh:['emptysheath','빈 칼집의 파편','부러뜨린 칼이 무엇을 베었는지 아는 나','gloom',14,P('앞에서 내려오는 칼',{clash:1},['win:@poise:1:1']),2,S('눈을 뜬 칼','gloom','slash',6,2,6,'if:@poise:3:1'),'제가 외우는 이름은 스승님보다 하나가 더 많습니다.'],
  foe:{seolwol:boss('설월',320,'seolwol','emptysheath',[.75,1,1.25],{envy:1.5,gloom:.5},[S('문안 여쭙니다','gloom','slash',5,2,5,'use:@poise:2:1'),S('도롱이 밑에서 뽑기','sloth','pierce',5,3,3,'hit:bleed:2:1'),S('언니의 칼','gloom','slash',7,2,7,'if:@poise:4:2')],{spd:[4,6],phase:{at:.4,msg:'설월이 빈 칼집을 풀어 던졌다. 이제 언니의 칼만 남았다.',pow:1,pat:[[2,0],[2,1]]}})},
  g:{n:'나무에 걸린 가르침',r:'설월은 매 턴 옛 가르침을 하나 걸고 한 걸음씩 다가온다. 가르침대로 움직이면 설월이 멈춰 서서 취약해지고 <b>한 걸음 물러난다</b>. 어기면 한 걸음 가까워진다. 가까울수록 위력이 오르고, 네 걸음을 다 좁히면 가장 앞에 선 사람을 베어 체력 38%를 앗는다.<br>등 뒤를 베지 말라: 가장 빠른 사람이 앞장서 공격한다.<br>쓰러진 이의 눈을 감겨 주라: 가장 많이 다친 사람이 수비하며 쉰다.<br>벤 것은 잊지 말라: 지난 턴에 공격한 사람이 한 명 이상 다시 공격한다.<br>배고프면 먹어라: 두 사람 이상이 수비하며 쉰다.',
  H:{back:'가장 빠른 사람이 공격해야 한다',eye:'가장 많이 다친 사람이 수비해야 한다',cut:'지난 턴에 공격한 사람이 또 공격해야 한다',eat:'두 사람 이상이 수비해야 한다'},T:{back:'등 뒤를 베지 말라',eye:'쓰러진 이의 눈을 감겨 주라',cut:'벤 것은 잊지 말라',eat:'배고프면 먹어라'},
@@ -1347,7 +1347,7 @@ IFR({"t": "거울 앞의 의자", "s": "삼 년째 웃는 동생", "pitch": "이
 [eunsu] 어느 날 버스 앞유리를 닦아 주고 갔다. 다 닦아 놓고는 한쪽 귀퉁이에 손가락으로 콩을 하나 그렸다.
 [eunsu] 이상은 그것이 지워지지 않게 비 오는 날마다 카론에게 와이퍼를 천천히 돌려 달라고 부탁한다. 카론은 들어준다. 가끔. {trust.charon+1,sp+4}
 `},({say,can,live,def,att,open,pct,good,aim,josa,boss,hits})=>({k:'chair',f:'i07_foe',re:'eunsu',ally:'eunsu',camp:'mirror',awk:'mirror',
- sh:['fogglass','김 서린 거울의 파편','매일 닦아 주던 나','sloth',14,P('흐린 유리',{def:1},['hit:sink:1:1']),2,S('더 나은 쪽','sloth','blunt',5,3,5,'win:sink:2:1'),'여기서는 아무도 안 지쳐요.'],
+ sh:['fogglass','김 서린 거울의 파편','지친 사람들의 거울을 매일 닦아 주던 나','sloth',14,P('흐린 유리',{def:1},['hit:sink:1:1']),2,S('더 나은 쪽','sloth','blunt',5,3,5,'win:sink:2:1'),'여기서는 아무도 안 지쳐요.'],
  foe:{i07_foe:boss('거울 속의 은수',330,'i07_foe','fogglass',[1,1.25,.75],{envy:1.5,sloth:.5},[S('감싸 안기','sloth','blunt',5,2,4,'hit:bind:1'),S('더 나은 나','pride','pierce',5,3,3,'hit:sink:2:1'),S('지치지 않는 손','sloth','blunt',7,2,7,'hit:para:1')],{nosp:1})},
  g:{n:'맑은 거울',r:'거울은 매 턴 한 사람의 더 나은 모습을 비춘다. 비친 사람이 손에 쥔 두 기술 가운데 <b>위력이 낮은 쪽</b>으로 공격하면 거울에 김이 서려 취약해지고, 김 한 겹마다 받는 피해가 12% 늘어난다(네 겹까지). <b>높은 쪽</b>이나 E.G.O를 쓰면 거울이 도로 맑아져 김이 전부 걷히고 체력을 4% 회복한다. 수비하면 김이 한 겹 걷힌다.',
   low(B,u){const a=B.act[u.uid];if(!a)return null;if(a.kind=='def'||E.idle(a))return 0;if(a.kind=='ego')return-1;const l=u.hand.map(i=>Hp_.pow(u.sk[i])),k=E.skOf(u,a.kind);return Hp_.pow(k)<=Math.min(...l)+.01?1:-1},
@@ -1995,7 +1995,7 @@ IFR({"t": "백십사 분의 문답", "s": "증인과 아들", "pitch": "역에�
  cap:4,must:['meur'],why:'벤치와 벤치 사이다. 하벤이 부른 사람은 뫼르소 하나였고, 뒤에 셋이 섰다.',
  r:'d22',bg:'station',open:55,days:1,who:'meur',c:'done_sisyphe',intro:'i10_in',missfx:'trust.meur-2',
  cols:[[nE('외운 증언','i10_first')],[nE('식은 커피','i10_break')],[nE('좁은 질문','i10_narrow')],[nR,nS],[nE('매점 앞','i10_kiosk')],[nE('네 시 십 분','i10_turn')],[nX('하벤',['haben'],1,'i10_boss','i10_end',{aid:['hopkins','lucio','rien']})]],
- al:{'매점 주인':'villager'},
+ al:{'매점 주인':'kiosk'},
  look:{haben:{h:'messy',hc:'#6a4a30',e:'sleepy',ec:'#6a8a9a',sg:'#c8904a',fit:'coat',c:'#7a4a2c',w:'hammer',m:'flat',mir:0,z:.99}},
  at:['i16_first','질문에 번호를 매겨 놓았다']}));
 
@@ -2206,7 +2206,7 @@ IFR({"t": "벽 속의 열아홉", "s": "세지 않은 아이들", "pitch": "홍�
 [simgong] 저녁마다 새 방에서 심공이 밥을 푼다. 그릇을 다 채우고 나면 아이들이 그의 그릇을 뺏어 가서 채워 준다. 넘치게.
 [simgong] 심공이 솥 바닥을 긁어 홍루에게 내밀었다. 누룽지였다. 홍루가 받아 반으로 쪼갰다. 큰 쪽을 도로 내밀었다. {sp+4}
 `},({say,can,live,def,att,open,pct,good,boss})=>({k:'rats',f:'simgong',re:'simgong',ally:'simgong',camp:'hong',awk:'guard',
- sh:['emptybowl','비워 둔 밥그릇의 파편','셀 때마다 자기를 빼먹던 나','glut',15,P('솥',{def:1},['win:@shield:4']),1,S('반쪽 발톱으로 할퀴기','glut','slash',6,2,6,'hit:bleed:2:1'),'나는 안 세도 돼.'],
+ sh:['emptybowl','비워 둔 밥그릇의 파편','식구를 셀 때마다 자기를 빼먹던 나','glut',15,P('솥',{def:1},['win:@shield:4']),1,S('반쪽 발톱으로 할퀴기','glut','slash',6,2,6,'hit:bleed:2:1'),'나는 안 세도 돼.'],
  foe:{simgong:boss('심공',340,'simgong','emptybowl',[.75,1.25,1],{pride:1.5,glut:.5},[S('솥으로 밀어내기','glut','blunt',5,2,4,'hit:tremor:2:1'),S('“물러서.”','wrath','slash',5,3,3,'hit:bleed:2:1'),S('반쪽 발톱으로 할퀴기','glut','slash',7,2,7,'hit:bleed:3:1')],{spd:[3,6],phase:{at:.45,msg:'심공의 등까지 짐승의 털이 돋았다. 벽 안에서 아이가 심공의 이름을 부르자 털이 조금 가라앉았다.',pow:1,pat:[[2,0],[1,2]]}})},
  g:{n:'우는 벽',r:'벽은 세 턴마다 한 번 기운다. 그때까지 우리가 수비를 세 번 채워 벽을 받쳐 두면 심공이 돌아보고 크게 취약해진다. 모자라면 벽이 기울어 전원이 체력 14%를 잃는다. 남은 횟수는 다음으로 넘어가지 않는다.',
   c:B=>def(B).reduce((n,u)=>n+(u.id=='honglu'?2:1),0),
@@ -3643,7 +3643,7 @@ IFR({"t": "명패 없는 아들", "s": "유리의 저녁 약속", "pitch": "유�
 [paola] 파올라| 겉에 안 보이게 해 놨어요. 회사가 모르게. 그래야 안 지우지.
 [paola] 내 옷에는 $N 하고 적혀 있었다. 하늘색 실이었다. {sp+4}
 `},({say,can,live,att,open,pct,good,josa,boss})=>({k:'thirtyninth',f:'i18_foe',re:'paola',ally:'paola',camp:'limbus',awk:'fury',
- sh:['temporary','임시 출입증의 파편','태우기 전에 꼭 한 번 읽던 나','wrath',13,P('기름통',{hit:1},['hit:burn:1:1']),1,S('불붙은 성냥 던지기','wrath','blunt',5,3,5,'hit:burn:2:2'),'읽은 건 저 하나면 됩니다.'],
+ sh:['temporary','임시 출입증의 파편','태우기 전에 꼭 한 번 읽던 나','wrath',13,P('기름통',{hit:1},['hit:burn:1:1']),1,S('불붙은 성냥 던지기','wrath','blunt',5,3,5,'hit:burn:2:2'),'읽은 사람은 저 하나면 됩니다.'],
  foe:{i18_foe:boss('도스',320,'i18_foe','temporary',[1,1.25,.75],{gloom:1.5,wrath:.5},[S('비켜 주시죠','wrath','blunt',5,2,4,'hit:burn:2:1'),S('기름 붓기','sloth','blunt',5,3,3,'hit:bind:1'),S('불붙은 성냥 던지기','wrath','pierce',7,2,7,'hit:burn:4:2')],{phase:{at:.4,msg:'도스가 목에 걸고 있던 방독면을 썼다. 이제 건물째 태울 생각이었다.',pow:1,pat:[[2,1],[2,0]]}})},
  g:{n:'종이부터',r:'도스의 공격 하나에는 매 턴 <b>성냥</b>이 붙어 있다. 그 공격에 합을 걸면 성냥이 꺼지고 도스가 취약해진다. 아무도 합을 걸지 않으면 남은 기록이 한 묶음 탄다. 세 묶음이 다 타면 연기가 차서 전원이 체력 18%를 잃는다. 성냥을 끈 사람은 옷에 기름이 튄다. <b>기름이 튄 사람이 다음 턴에 또 끄면</b> 불이 옮겨붙어 체력 12%를 잃는다.',
   start(B,b,s){s.n=s.n==null?3:s.n;const l=B.slots.filter(x=>x.u===b),C0=can(B),r=l.filter(x=>C0.some(u=>u!==s.o&&E.reach(u,x)));const x=r.length?pick(r):l[0];s.m=x?x.id:null;s.mt=x&&x.t},
@@ -3855,7 +3855,7 @@ K사의 보안과장이 찾아왔다. 고정원이라고 했다. 류진서를 �
  cap:4,must:['rodya'],no:{yisang:'눈이 있는 방 앞에 남았다'},why:'복도는 줄을 선 사람들로 꽉 찼다. 문 앞에 넷이 설 만큼만 비켜 주었다. 이상은 눈이 있는 방 앞에 남고, 로쟈가 앞으로 나왔다.',
  r:'d11',bg:'lab',open:44,days:2,who:'yisang',c:'dongrang',intro:'i19_in',missfx:'trust.yisang-2,sp-4',
  cols:[[nE('천사십 명의 줄','i19_hall')],[nE('녹색 병 세 개','i19_three')],[nE('책을 읽어 주는 방','i19_ask')],[nR,nS],[nE('이불 석 장','i19_fire')],[nE('창고의 문','i19_turn')],[nX('고정원',['i19_foe'],1,'i19_boss','i19_end',{aid:['dongbaek','yunseul','lucio']})]],
- al:{'할아버지':'villager'},
+ al:{'할아버지':'gramps'},
  look:{jinseo:{h:'short',hc:'#3a302a',e:'droopy',ec:'#6a9a6a',sg:'#8ac07a',fit:'worn',c:'#7a5a3e',w:'none',m:'flat',z:1.01},i19_foe:{h:'slick',hc:'#26221e',e:'cool',ec:'#8a8a5a',sg:'#a8d06a',fit:'coat',c:'#9ab85a',w:'none',m:'flat',glass:1,z:1.03}},
  at:['i22_house','못할 부탁을 했죠']}));
 

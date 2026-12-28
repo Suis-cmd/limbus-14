@@ -19,7 +19,7 @@ Object.assign(FOE.kimsat,{sk:[S('발검','pride','slash',5,2,4,'use:@poise:2:2')
 Object.assign(FOE.hohen,{sk:[S('관찰 기록','sloth','slash',5,2,4),S('움켜쥔 붉은 손','envy','pierce',5,3,3,'hit:rupture:1:1'),S('실험 종료','sloth','blunt',7,2,6,'hit:rupture:3:1')]});
 FOE.chicken.sk[2].n='지옥의 양념';
 Object.assign(SHARD.poem,{n:'부서진 삿갓의 파편',life:'지켜야 할 집 마당에 늦게 도착한 나',voice:'흠 없는 몸은 도망친 몸이다.'});SHARD.poem.sk.n='뼈를 끊는다';
-Object.assign(SHARD.dose,{n:'오 분의 파편',life:'마지막 한 자리에 앉은 나',voice:'다음 탈출 포트는 오 분 뒤에 온다고 했다.'});SHARD.dose.sk.n='움켜쥔 붉은 손';SHARD.dose.p.n='대조군';
+Object.assign(SHARD.dose,{n:'오 분의 파편',life:'탈출 포트의 마지막 한 자리에 앉은 나',voice:'다음 탈출 포트는 오 분 뒤에 온다고 했다.'});SHARD.dose.sk.n='움켜쥔 붉은 손';SHARD.dose.p.n='대조군';
 Object.assign(SHARD.velvet,{life:'퍼레이드가 끝나고도 역할을 벗지 못한 나'});
 Object.assign(GIM,{
 kimsat:{n:'살을 주고 뼈를 벤다',r:'김삿갓은 막지 않는다. 이번 턴에 자기를 가장 아프게 때린 사람을 기억했다가, 다음 턴에 그 사람만 노린다(위력 +4). 노려진 사람이 수비하거나 다른 사람이 김삿갓에게 합을 걸면 막아 내서 김삿갓이 취약해진다. 노려진 사람이 혼자 합을 걸면 통하지 않는다.',

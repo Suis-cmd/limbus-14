@@ -4,7 +4,7 @@ SITE(`
 /card m_npai 그려진 객잔 | 객잔은 물감으로 그린 가짜다. 새벽 세 시 이십일 분에 녹는다. | i=paint till=ni_ric
 /card m_nsai 한 사람의 돈 | 공사도, 결투도, 길 안내도 전부 사이화가 샀다. | i=coin till=ni_boss
 /card m_nmao 창가의 비도 | 묘(卯)는 단테의 방 창문으로 온다. 단테부터 노린다. | i=knife till=ni_mao
-/card e_npnt 까만 손끝 | 벽에서 묻어난 물감. 하루가 지났는데 마르지 않았다. 주거지의 벽이 아니다. | i=paint till=ni_yihua
+/card e_npnt 까만 손끝 | 벽에서 묻어난 물감. 하루가 지났는데 마르지 않았다. 사람이 사는 집의 벽이 아니다. | i=paint till=ni_yihua
 /card e_nrec 삯전 장부 | 삼도끼, 공사 인부, 그림쟁이, 안내인. 칸은 다른데 지불한 도장이 하나다. 사씨 이화. | i=book till=ni_boss
 /card e_nsign 새 표지판 | 공사 중. 못 구멍이 두 번 뚫렸다. 다른 골목에서 떼어다 붙인 것이다. | i=nail till=ni_yihua
 /card e_nbell 말방울 한 짝 | 흑수의 갑옷에서 떨어졌다. 웨이의 갑옷에도 같은 자리가 비어 있다. | i=bell till=ni_yihua
@@ -79,7 +79,7 @@ SITE(`
 /arc photo
 /card m_phour 여섯 시간 | 뫼르소는 N사에서 추방된 사람이다. 여섯 시간을 넘기면 잡혀간다. 묻지 않으면 말하지 않는다. | i=clock till=ph_end
 /card m_psaw 듣는 귀가 없는 기계 | 영사기는 기록부 직원이다. 아무도 그의 진짜 사진을 보아 주지 않았다. | i=photo till=ph_pre
-/card m_pim 굴에 남은 사람 | 임경업은 아직 S사에 있다. 바꾸지 못했지만, 아직 두고 있다. | i=stone till=ph_boss
+/card m_pim 굴에 남은 사람 | 임경업은 아직 S사의 굴에 있다. 나라를 바꾸지는 못했지만, 바둑은 아직 두고 있다. | i=stone till=ph_boss
 /card e_pneg 실험작 #5의 빈 통 | 네 번째 다음 통이 비어 있다. 다섯 번째는 이미 누군가 가져갔다. | i=box till=ph_pre
 /card e_prej 반려된 사진 | 빵 굽는 사람의 뒷모습. 도장 밑에 연필로 “웃기 직전. 오전 6시 12분.” | i=photo till=ph_mid
 /card e_ptin 뜯지 않은 통조림 | 별장의 맛. 같은 걸 다섯 개 먹은 사람의 찬장에 여섯 번째가 있다. 뜯지 않았다. | i=can till=ph_mid
@@ -160,8 +160,8 @@ SITE(`
 
 /arc spring
 /card m_cpal 엉뚱한 데로 가는 가마 | 마지막 시험 날, 가마는 가원춘의 시험장으로 간다. 자객이 거기 서 있다. | i=door till=cc_go
-/card m_cgue 스승의 마지막 수업 | 취수야객은 가시춘을 죽이라는 명을 받았다. 독은 술값으로 낸다. 그리고 제자의 검 앞에 스스로 선다. | i=knife till=cc_night
-/card m_cwei 벌어지는 상처 | 웨이는 마지막 날 무리하다 이성을 잃는다. 누워 있으면 그렇지 않다. | i=drop till=cc_go
+/card m_cgue 스승의 마지막 수업 | 취수야객은 가시춘을 죽이라는 명을 받았다. 받은 독은 술값 대신 술집에 줘 버리고, 제자의 검 앞에 스스로 선다. | i=knife till=cc_night
+/card m_cwei 벌어지는 상처 | 웨이는 마지막 날 무리하다가 이성을 잃는다. 그날까지 누워서 쉬게 하면 막을 수 있다. | i=drop till=cc_go
 /card e_croot 까만 잎 | 버드나무 밑에 떨어진 잎. 뒤집으면 뒷면이 연두색이다. 올해 처음이다. | i=leaf till=cc_end
 /card e_cbill 술집 외상 장부 | 취수야객의 줄. 마지막 줄에 “가루 한 봉, 쥐약으로 받음”. | i=book till=cc_end
 /card e_cshoe 작은 신 한 짝 | 술병 주머니에서 나왔다. 여섯 살쯤의 발. 밑창에 재적 번호가 찍혀 있다. | i=shoe till=cc_end
@@ -248,8 +248,8 @@ SITE(`
 홍루| 올해 거는 아직 안 묻었어요. 같이 묻을래요? 이번에는 이름도 소리 내서 부르고요. {trust.honglu+2,sp+4}
 
 /arc skein
-/card m_wdoor 부엌문 | 루포는 지면 부엌문을 부순다. 그러면 갇히고, 료슈가 칼을 뽑아 또 잊는다. | i=door till=tr_rufo
-/card m_wfist 순서가 거꾸로인 주먹 | 앨런은 키라를 때린다. 맞은 다음에 주먹이 온다. | i=hand till=tr_kira
+/card m_wdoor 부엌문 | 루포는 지면 부엌문을 부순다. 그러면 우리는 갇히고, 료슈는 칼을 뽑았다가 기억을 또 잃는다. | i=door till=tr_rufo
+/card m_wfist 순서가 거꾸로인 주먹 | 앨런은 키라를 때린다. 먼저 아프고, 주먹은 그다음에 보인다. 보고 피하면 늦는다. | i=hand till=tr_kira
 /card m_wsht 고르는 칼집 | 기억을 먹는 것은 칼이고, 무엇을 먹일지 고르는 것은 칼집이다. 그 안에 아이가 있다. | i=scab till=tr_sheath
 /card e_wleash 낡은 목줄 | 거미집의 못에 걸려 있던 것. 이름표에 사루. 산책 시간이 분 단위로 적혀 있다. | i=rope till=tr_end
 /card e_wlunch 도시락 보자기 | 귀퉁이에 이름 대신 문어가 수놓여 있다. 다리가 일곱 개다. | i=cloth till=tr_end

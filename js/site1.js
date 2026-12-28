@@ -1,8 +1,8 @@
 /* 사건마다의 현장과 카드 1: 서장, 25구, 떡갈나무 마을, 검은 상자. 적는 법은 site.js */
 SITE(`
 /arc pro
-/card m_pwolf 물러나는 늑대 | 오늘 밤 저 셋은 죽지 않는다. 다친 채로 돌아가 냄새를 외운다. | i=eye till=p_end
-/card m_pred 붉은 눈 | 싸움이 끝나면 숲이 붉어진다. 그 사람은 명단을 세어 보고 나를 의심한다. | i=eye till=p_end
+/card m_pwolf 물러나는 늑대 | 오늘 밤 저 셋은 죽지 않는다. 다친 채로 달아나면서 우리 냄새를 외워 둔다. | i=eye till=p_end
+/card m_pred 붉은 눈 | 싸움이 끝나면 눈이 붉은 사람이 온다. 그 사람은 명단과 사람 수를 맞춰 보고 나를 의심한다. | i=eye till=p_end
 /card e_pthread 끊긴 붉은 실 | 나뭇가지에 걸려 있던 실 한 올. 우리 제복의 것도, 저 셋의 것도 아니다. 누가 먼저 와서 보고 있었다. | i=thread till=p_end
 /card e_pseat 열세 개의 자국 | 땅에 난 무릎 자국. 열둘은 쓰러진 자국이고, 하나는 앉아서 기다린 자국이다. | i=shoe to=station
 /site a 숲의 빈터 | before=p_clock bg=forest free=3
@@ -138,7 +138,7 @@ SITE(`
 /card e_ocry 접힌 손수건 | 축제 탁자 밑에서 주웠다. 귀퉁이가 젖어 있다. 아무도 울지 않는 마을에서. | i=cloth till=o_boss
 /card e_olist 주인공 명단 | 달마다 한 사람. 이름 옆에 “자랑스럽습니다”라는 도장이 찍혀 있다. 마흔네 번. | i=paper till=o_boss
 /card e_ocrest 상자의 각인 | 검은 상자 밑면을 종이에 대고 문질렀다. 태영물산. | i=box to=blackbox,library
-/card e_owre 시든 꽃 한 송이 | 화관에서 떨어진 꽃. 쥐고 있으면 남의 기쁨이 손끝에 조금 묻는다. | i=flower to=blackbox,miracle
+/card e_owre 시든 꽃 한 송이 | 화관에서 떨어진 꽃. 쥐고 있으면 남이 느낀 기쁨이 조금 전해진다. | i=flower to=blackbox,miracle
 /site a 축제 마당 | before=o_feast bg=harvest free=4
 등이 켜지기 전이었다. 마을 사람들은 웃는 얼굴 그대로 의자를 날랐다. 의자에 발등을 찧은 남자도 웃었다.
 /man moses | 모제스가 곰방대를 물고 사람이 아니라 그림자를 본다.
@@ -207,9 +207,9 @@ SITE(`
 /arc blackbox
 /card m_bmask 뿔이 되는 얼굴 | 에즈라는 가면 앞에서 뒤틀린다. 괜찮다는 말을 너무 오래 했다. | i=mask till=m_ezra
 /card m_bsmo 다 써 버린 연기 | 모제스의 연기는 바닥이 있다. 오늘 여기서 거의 다 쓴다. | i=smoke till=m_boss
-/card m_bdias 검은 차 | 끝나면 검은 차가 선다. 창문은 한 뼘만 열린다. 상냥한 목소리일수록 믿으면 안 된다. | i=car till=m_end
+/card m_bdias 검은 차 | 일이 끝나면 검은 차가 우리 앞에 선다. 한 뼘 열린 창문 너머에서 상냥한 목소리가 들린다. 믿으면 안 된다. | i=car till=m_end
 /card e_blab 빈 통조림 | 라벨에 “첫아이의 첫걸음마”. 유통 기한 대신 원래 주인의 생년월일이 적혀 있다. | i=can to=kcorp,photo
-/card e_btime 석 달 치 출근부 | 출근 도장만 찍혀 있다. 퇴근 칸은 처음 이틀까지만 썼다. | i=paper till=m_boss
+/card e_btime 석 달 치 출근부 | 출근 도장은 날마다 찍혀 있다. 퇴근 도장은 처음 이틀뿐이다. | i=paper till=m_boss
 /card e_bres 사직서 한 뭉치 | 서랍에 든 사직서 스물세 장. 전부 결재 칸에 도장이 찍혀 있다. ‘반려’. | i=letter till=m_boss
 /card w_bfac 상자를 들여온 날 | 경비에게 들었다. 석 달 전, 상냥한 목소리의 손님이 상자를 선물로 두고 갔다. | i=bubble till=m_end
 /site a 태영물산 일 층 | before=m_ezra bg=street free=4

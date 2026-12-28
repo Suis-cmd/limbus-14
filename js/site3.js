@@ -150,9 +150,9 @@ SITE(`
 
 /arc lake
 /card m_lcoup 미용실 쿠폰 | 금고에서 쿠폰을 훔치면 중지의 작은 형님이 온다. 열세 명의 이름이 장부에 오른다. | i=ticket till=l_ric
-/card m_lceil 천장의 손님들 | 빈 파티 배의 손님들은 배에 없는 게 아니다. 위에 있다. | i=eye till=l_party
+/card m_lceil 천장의 손님들 | 파티 배에 아무도 없는 것처럼 보이지만, 손님들은 모두 천장에 붙어 있다. | i=eye till=l_party
 /card m_lline 팽팽한 작살줄 | 선장은 줄로 묶인 사람을 하나씩 희생시킨다. 퀴케그의 줄도 핍의 줄도 그 손에 있다. | i=rope till=l_ahab
-/card m_lbtn 머리 뒤의 단추 | 급해지면 단테가 머리 뒤의 단추를 누르려고 한다. 누르지 않아도 되는 날이다. | i=clock till=l_ric
+/card m_lbtn 머리 뒤의 단추 | 급해지면 단테가 머리 뒤의 단추를 누르려고 한다. 오늘은 누르지 않아도 이길 수 있다. | i=clock till=l_ric
 /card e_lbook 피쿼드호의 급료표 | 받을 금화가 적혀 있다. 이름이 지워질 때마다 남은 사람의 몫이 는다. | i=book till=l_ahab
 /card e_lwill 스텁의 유서 | 같은 농담이 서른여섯 장. 마지막 장만 끝이 다르다. “퀴케그, 핍 데리고 나가.” | i=letter till=l_end
 /card e_lmap 관광 지도 | 가 볼 만한 곳에 붉은 표시. 뒷면에는 컨테이너 번호와 사람 수가 적혀 있다. | i=paper till=l_pilot

@@ -5,7 +5,7 @@ SITE(`
 /card m_jnight 두 방의 자객 | 오늘 밤 자객은 홍루의 방에 든다. 똑같이 생긴 사람의 방에도. | i=knife till=j_night
 /card m_jgun 구보의 총구 | 지하 실험실에서 구보가 쏜다. 임대옥이 대신 맞는다. | i=gun till=j_daiyu
 /card m_jlei 천퇴성 | 뇌횡은 끕이 안 되는 사람의 말에는 대답하지 않는다. 대신 한 입으로 두말하지 않는다. | i=star till=j_lei
-/card m_jspoon 일 등은 안 된다 | 황금가지는 이 등의 몫이다. 일 등이 되면 가문의 것이 된다. | i=coin till=j_last
+/card m_jspoon 일 등은 안 된다 | 황금가지는 이 등만 해도 고를 수 있다. 일 등을 하면 가주가 되어 버린다. | i=coin till=j_last
 /card e_jins 생명 보험 명단 | 가문 사람의 이름 옆에 되살린 횟수가 적혀 있다. 홍루 옆의 이름 하나만 횟수 대신 빗금이다. 진보옥. | i=paper till=j_end
 /card e_jbowl 약사발의 흰 가루 | 치우지 않은 약사발에서 긁었다. 단맛이 난다. 처방전의 도장은 가문의 것이다. | i=cup till=j_end
 /card e_jkite 연 꼬리 | 담장에 걸려 있던 연. 꼬리에 아이 글씨로 이름이 다섯. 하나를 빼고 전부 무덤에 있다. | i=kite till=j_end
@@ -200,7 +200,7 @@ SITE(`
 
 /arc library
 /card m_lsil 울고 있는 책 | 검은 침묵의 책은 롤랑의 옛날이다. 혼자 읽으면 운다. | i=book till=b_boss
-/card e_ltag 대출 카드 | 마지막 대출자의 이름이 전부 앤젤라다. 반납일은 모두 같은 날. 만 년 전의 하루. | i=paper till=b_end
+/card e_ltag 대출 카드 | 마지막으로 빌린 사람이 전부 앤젤라다. 반납일도 모두 같은 날이다. | i=paper till=b_end
 /card e_lglove 짝 없는 장갑 | 서가 뒤에 떨어져 있었다. 검은 장갑 한 짝. 안쪽에 반지 자국이 있다. | i=hand till=b_boss
 /card e_lcup 식은 커피 | 앤젤라가 탄 커피. 한 모금도 줄지 않았다. 옆에 쪽지. “다음엔 설탕 세 개. R.” | i=cup till=b_end
 /card e_lleaf 책갈피 | 뜯긴 스무 장 가운데 한 장의 귀퉁이. 내 글씨가 아닌 내 이름이 적혀 있다. | i=paper till=b_end to=station

@@ -6,10 +6,10 @@ SITE(`
 /card m_hhin 진 패뿐인 카드 | 힌들리는 지하에서 뒤틀린다. 마지막으로 마신 것이 술이면 돌아오지 못한다. | i=ticket till=w_hind
 /card e_hink 숯이 묻은 벽지 | 뜯어낸 벽지 뒷면. 지워진 이름이 겹겹이 배어 있다. 획이 전부 같다. | i=paper till=w_end
 /card e_hviol 부러진 바이올린 | 다락에서 찾았다. 목이 부러졌고, 몸통 안쪽에 “힌들리에게, 아버지가”라고 적혀 있다. | i=violin till=w_hindend
-/card e_hdoll 우산 살 | 캐서린의 방 옷장에 있던 우산. 한 번도 펴지 않았다. 값표에 ‘남자용’이라고 적혔다. | i=umbrella till=w_end
+/card e_hdoll 새 우산 | 캐서린의 방 옷장에 있던 우산. 한 번도 펴지 않았다. 값표에 ‘남자용’이라고 적혔다. | i=umbrella till=w_end
 /card e_hbill 거울 기술 납품서 | 받는 사람 린튼. 보내는 사람의 이름은 긁혀 있고, 매니큐어 자국이 남았다. | i=letter
 /card e_hcup 찻잔 받침의 쪽지 | 조세핀이 빈 의자 앞에 놓은 잔 밑에 있었다. “설탕은 하나면 돼.” 늙은 집사의 글씨가 아니다. | i=cup to=timetax
-/card w_hrow 손이 아는 획 | 질라에게 들었다. 눈을 감고 손에 맡기면 저절로 다섯 글자를 쓴다. | i=bubble till=w_end
+/card w_hrow 손이 아는 획 | 질라에게 들었다. 머리는 이름을 잊었는데 손은 기억한다. 눈을 감고 쓰면 저절로 다섯 글자가 나온다. | i=bubble till=w_end
 /site a 저택 일 층 | before=w_diary bg=manor free=5
 벼락이 칠 때마다 저택의 그림자가 한 번씩 다른 자리에 생겼다. 손님들은 서로를 보지 않느라 바빴다.
 /man rowen | 질라가 부엌 벽 앞에서 눈을 감고 손을 들었다가 내린다.
@@ -128,9 +128,9 @@ SITE(`
 /card m_qback 등 뒤의 친구 | 로메로가 삼 년 동안 밥을 같이 먹은 사람이 등 뒤에서 문다. | i=tooth till=q_barb
 /card m_qhand 떨어지는 두 손 | 휴고는 돈키호테를 팔아넘기다 두 손을 잃는다. | i=hand till=q_barb
 /card m_qlens 꺼진 렌즈 | 까미유는 방송이 끊긴 자리에서 혼자 장미가 된다. | i=eye till=q_barb
-/card m_qdawn 해가 뜨는 자리 | 가시가 뽑히면 아버지는 햇빛에 재가 된다. 그늘이 있으면 다르다. | i=bell till=q_end
+/card m_qdawn 해가 뜨는 자리 | 가시가 뽑히면 아버지는 햇빛을 받아 재가 된다. 그늘이 있으면 막을 수 있다. | i=bell till=q_end
 /card e_qtick 어린이 표 두 장 | 이백 년 동안 팔린 두 장의 반쪽. 하나에는 ‘산초’, 하나에는 ‘알티시도라’라고 적혀 있다. | i=ticket till=q_end
-/card e_qoil 닦은 자국 | 멈춘 회전목마의 기름통. 뚜껑에 날짜가 새겨져 있다. 어제 것도 있다. | i=gear till=q_end
+/card e_qoil 닦은 자국 | 멈춘 회전목마의 기름통. 뚜껑에 기계를 닦은 날짜가 새겨져 있다. 어제 날짜도 있다. | i=gear till=q_end
 /card e_qrule 규칙판 | “가족은 손님을 물지 않는다.” 뒷면에 손톱으로 긁은 글씨. “배고파.” 필체가 여럿이다. | i=paper till=q_end
 /card e_qwig 가발 상자의 리본 | 이발사의 것. 가족 수만큼 색이 다른 리본. 노란색만 풀린 적이 없다. | i=cloth till=q_end
 /card e_qpage 찢긴 대본 | 산손의 대본 마지막 장. 결말이 빈칸이다. 옆에 작게 “나는 여기까지밖에 못 보았다”. | i=paper till=q_end to=ring

@@ -7,10 +7,14 @@ const L = A.look, PARTS = { idle: '서기', atk: '공격', hurt: '피격' }, OWN
 const ART0 = {}; for (const k in BUS) ART0[k] = BUS[k]; for (const k in IDART) if (IDN[k]) ART0['id_' + k] = IDART[k]; for (const k in PEOP) ART0[k] = PEOP[k]; for (const o of [MINEJ, MINEF]) for (const k in o) if (MIRROR[k.slice(3)]) ART0[k] = o[k];
 const BASE = k => CREW[k] || ART0[k] && ART0[k].u, isBase = k => !!ART0[k] && !!Slot.raw[k] && Slot.raw[k].idle == ART0[k].u;
 /* 이름만 다른 같은 사람은 자기 그림이 없을 때 그 사람의 그림을 쓴다 */
-const SAME = { t_yisang: 'yisang', t_rodya: 'rodya', t_sinc: 'sinclair', t_outis: 'outis', couture: 'jeanne', silence: 'roland', ab_doomcal: 'calendar' }, whose = k => k && (k.startsWith('id_') ? IDN[k.slice(3)].w : SAME[k]);
+const SAME = { t_yisang: 'yisang', t_rodya: 'rodya', t_sinc: 'sinclair', t_outis: 'outis', couture: 'jeanne', bong: 'chicken', dulcinea: 'dul', silence: 'roland', ab_doomcal: 'calendar' }, whose = k => k && (k.startsWith('id_') ? IDN[k.slice(3)].w : SAME[k]);
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 /* 장면에만 서는 사람들. 이름표가 따로 없어 여기서 붙인다 */
-const ONLY = { vergil: '베르길리우스', charon: '카론', carmen: '카르멘', asea: '아세아', bluelady: '푸른 여인', sode: '소드' };
+const ONLY = { vergil: '베르길리우스', charon: '카론', carmen: '카르멘', asea: '아세아', bluelady: '푸른 여인', sode: '소드', mayor: '촌장', mandu: '만두 가게 주인', kiosk: '매점 주인', gramps: '할아버지' };
+/* 아직 그림이 없는 사람들. 화관지기의 모습을 빌려 쓰지 않도록 따로 둔다 */
+for (const [k, sg] of [['mayor', '#d8a040'], ['mandu', '#c89868'], ['kiosk', '#8a9a7a'], ['gramps', '#a8a098']]) L[k] = { sg, z: .98 };
+/* 작은 짐승 자리를 쓰던 적도 사람 그림이 들어오면 사람 크기의 자리에 선다 */
+for (const k in PEOP) if (L[k] && L[k].sm) { const { art, sm, ...r } = L[k]; L[k] = { z: 1, w: 'none', ...r }; }
 /* 공격 유형마다 다른 무기를 든 14번. 그림이 없으면 기본 그림으로 선다 */
 const KIND = { pierce: '_p', blunt: '_b' }, KN = { _p: '관통', _b: '타격' }, KEY2 = ['me_p', 'me_b', 'mf_p', 'mf_b'];
 Slot.name = k => KEY2.includes(k) ? (k[1] == 'f' ? '나(여) ' : '나 ') + KN[k.slice(2)] : k.startsWith('id_') ? SINNER[IDN[k.slice(3)].w].n + ' ' + IDN[k.slice(3)].n : k.startsWith('pj_') ? '나 ' + C.facN(k.slice(3)) : k.startsWith('pf_') ? '나(여) ' + C.facN(k.slice(3)) : k == 'me' ? '나 (14번)' : k == 'mf' ? '나(여) (14번)' : ONLY[k] ? ONLY[k] : k == 'dante' ? '단테' : SINNER[k] ? SINNER[k].n : PPL[k] ? PPL[k].n : FOE[k] ? FOE[k].n : (Object.values(FOE).find(f => f.look == k) || {}).n;

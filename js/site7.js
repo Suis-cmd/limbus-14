@@ -1,7 +1,7 @@
 /* 사건마다의 현장과 카드 7: 헬스 치킨, 우.미.다, 20번구의 기적, 육참골단, 시간살인시간, 워프특급, 정기검진 */
 SITE(`
 /arc chicken
-/card m_cburn 개념 소각기 | 길 건너 점주가 옆집 비법을 태웠다. 태운 것은 종이가 아니라, 떠올릴 수 있는 능력이다. | i=flame till=ch_boss
+/card m_cburn 개념 소각기 | 길 건너 점주가 옆집 비법을 태웠다. 종이만 탄 것이 아니라, 비법에 대한 기억까지 타 버렸다. | i=flame till=ch_boss
 /card m_cpiz 피자 쿠폰 | 사장의 어머니가 모은 쿠폰은 닭이 아니라 피자다. | i=ticket till=ch_end
 /card e_crcpt 소각 영수증 | 보살 치킨 뒷문의 쓰레기통에서. “개념 1건. 사유: 할당량.” 삼조의 부서 도장이 찍혀 있다. | i=paper till=ch_end
 /card e_cwage 알바 명찰 | 은봉이네 사물함. 이름 밑에 근무 두 달. 뒷면에 보살 치킨 할인권이 붙어 있다. | i=tag till=ch_boss
@@ -128,7 +128,7 @@ SITE(`
 
 /arc miracle
 /card m_mvent 붉고 푸른 가스 | 응접실 환기구에서 가스가 내려온다. 옷을 입은 사람부터 쓰러진다. | i=smoke till=mi_crayon
-/card m_mbelly 터지는 배 | 북쪽 거인은 죽으면 배가 부풀고 산성비가 내린다. 살아 있으면 그렇지 않다. | i=drop till=mi_boss
+/card m_mbelly 터지는 배 | 북쪽 거인은 죽으면 배가 부풀어 터지고 산성비가 내린다. 죽이지 않으면 비도 내리지 않는다. | i=drop till=mi_boss
 /card e_mlist 착한 이의 명단 | 이름마다 원하는 선물이 적혀 있다. 받는 칸과 재료 칸의 이름이 같다. | i=paper till=mi_end
 /card e_mapp 거절된 서류 | 도시 거주 신청서. 산타타. 열두 장. 사유 칸이 전부 “양식 다름”. | i=letter till=mi_end
 /card e_mcray 색연필 토막 | 창고 바닥에서 주웠다. 종이띠의 이름이 반쯤 벗겨졌다. 구름마을 사람의 것이다. | i=pen till=mi_end
@@ -207,7 +207,7 @@ SITE(`
 
 /arc tower
 /card m_osat 삿갓의 칼 | 김삿갓은 벗들을 전부 베었다. 앵두가 부르면 앵두도 벤다. | i=knife till=to_boss
-/card m_ofing 엄지의 발소리 | 엄지가 비석을 가지러 온다. 두 시간 뒤다. 우리도 적으로 여긴다. | i=hand till=to_boss
+/card m_ofing 엄지의 발소리 | 두 시간 뒤에 엄지가 비석을 가지러 온다. 우리를 보면 우리도 적으로 여긴다. | i=hand till=to_boss
 /card m_ovoice 친절한 목소리 | 앵두는 스승 옆에서 카르멘의 목소리를 듣고 뒤틀리기 시작한다. | i=bubble till=to_end
 /card e_oinv 구겨진 초대장 | 도서관에서 온 것. 받는 사람 칸에 이름 하나를 지우고 다시 썼다. 스승이 제자 대신 썼다. | i=letter till=to_end
 /card e_ocut 등의 칼자국 | 쓰러진 검계 사람들의 등. 도망치다 베인 자국이 아니다. 등을 맡기고 있다가 베였다. | i=knife till=to_boss
@@ -280,7 +280,7 @@ SITE(`
 /card m_iboss 5급 직원의 얼굴 | 조수 마이는 T사의 대표 허버트다. 들키면 재미있어한다. | i=gear till=ti_end
 /card m_itwo 빌린 시간 | 살인마는 형제의 시간을 빌려 시험에 붙은 사람이다. 동생은 돌려받지 못했다. | i=clock till=ti_boss
 /card m_ibore 지루하다는 말 | 살인마는 지루한 사람의 시간만 뜯을 수 있다. | i=eye till=ti_boss
-/card e_itow 시계탑의 이 분 | 담배 한 대에 사 분. 저 탑으로는 이 분. 처음부터 느리게 만들어진 시계다. | i=clock till=ti_boss
+/card e_itow 시계탑의 이 분 | 담배 한 대를 피우면 사 분이 지난다. 그동안 시계탑은 이 분만 갔다. 처음부터 느리게 만든 시계다. | i=clock till=ti_boss
 /card e_ihair 까만 곱슬 털 | 교수대 밧줄에 붙어 있었다. 신청서의 진짜 마이는 머리가 곧다. | i=thread till=ti_end
 /card e_ipass 합격증 봉투 | 은신처 뒤 하수구에서. 이름 칸이 둘. 하나는 번졌다. | i=letter till=ti_end
 /card e_iwhis 직공의 도시락 | 뚜껑에 글이 적혀 있다. “천천히 드세요. 다 못 드셔도 돼요.” 한 번도 끝까지 먹지 못했다. | i=food till=ti_end
@@ -357,7 +357,7 @@ SITE(`
 열둘의 목소리 중에 하나가 물었다. 진짜? 하고. {heal+8,exp+40}
 
 /arc warpx
-/card m_xcon 끊어진 접속 | 파우스트는 열차 안에서 게젤샤프트에 닿지 못한다. 처음으로 모르는 사람이 된다. | i=ear till=wx_agent
+/card m_xcon 끊어진 접속 | 파우스트는 열차 안에서 게젤샤프트에 접속하지 못한다. 처음으로 모르는 것이 생긴다. | i=ear till=wx_agent
 /card m_xvas 여섯 번째 권속 | 사샤는 이미 카세티의 권속이다. 승객 칸을 지키는 게 아니라 고르고 있다. | i=tooth till=wx_boss
 /card m_xshoe 벗겨지는 신발 | 돈키호테의 신발이 벗겨지면, 그 안에서 다른 사람이 눈을 뜬다. | i=shoe till=wx_end
 /card e_xtick 꼬마의 승차권 | 뒷면에 해결사 면허증을 그려 놓았다. 이름 칸이 비어 있다. “멋진 이름으로 바꿀 거라서.” | i=ticket till=wx_end
@@ -434,7 +434,7 @@ SITE(`
 단테| 〈…우리 버스도 그랬잖아. 의자가 하나 많았지. 그래서 네가 앉았고.〉 {trust.dante+2,wx_pod}
 
 /arc checkup
-/card m_kjoh 요한 | 호엔하임이 지워 둔 이름. 뒤틀리면 그 얼굴이 나온다. 떠밀려 나온 사람은 호엔하임이다. | i=paper till=cu_boss
+/card m_kjoh 요한 | 호엔하임이 기록에서 지운 이름. 호엔하임은 동료를 버리고 온 것이 아니라, 요한에게 떠밀려 혼자 살아남았다. | i=paper till=cu_boss
 /card m_kknot 일곱 겹의 매듭 | 돈키호테가 신발을 벗으면 떠나온 가족들의 갈증이 한꺼번에 밀려든다. | i=shoe till=cu_shoes
 /card m_khq 다음에 오는 날 | 이 연구소에 습격이 온다. 저 셋 중 하나는 그날 죽는다. | i=fire till=cu_end
 /card e_kold 옛 사원증 | 서랍 밑에 붙여 둔 것. 로보토미 코퍼레이션. 뒷면에 “네가 나가. 나는 문 닫을게. —J” | i=tag till=cu_end
