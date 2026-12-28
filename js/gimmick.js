@@ -183,8 +183,10 @@ conductor:{n:'정원 초과',r:'매 턴 이번 칸의 정원이 방송된다. �
  now(B,b,s){const n=Hp_.att(B).filter(x=>x.u.id!='outis').length;return{x:`정확히 ${s.n}명만 공격해야 한다 · 지금 공격하는 사람`,ok:n==s.n,v:n==s.n?1:n<s.n?.4:0,g:[n,s.n]}}},
 origin:{n:'같은 몸',r:'원본은 내가 이번 턴에 쓴 기술을 다음 턴 그대로 되풀이한다. 내가 수비하면 원본도 다음 턴 멈춰 서서 무방비가 된다. 두 턴 연달아 수비하면 통하지 않는다. 이번 턴에 센 기술을 쓰면 다음 턴에 그대로 돌아온다는 뜻이다.',
  start(B,b,s){s.cd=Math.max(0,(s.cd||0)-1);s.x='';s.still=0;const l=B.slots.filter(x=>x.u===b);if(s.k=='def'&&!s.cd){B.slots=B.slots.filter(x=>x.u!==b);Hp_.frag(B,b,3,1);s.cd=3;s.still=1;s.x='원본이 멈춰 섰다. 지금이다'}else if(s.k>=0)for(const x of l){x.si=s.k;x.sk=b.sk[s.k]}},
- plan(B,b,s){const x=Hp_.acts(B).find(x=>x.u.id=='me');s.k=!x||x.a.kind=='say'?undefined:x.a.kind=='def'?'def':x.a.kind=='ego'?2:x.u.hand[+x.a.kind[1]]},
- now(B,b,s){const x=Hp_.acts(B).find(x=>x.u.id=='me');return{x:s.x||(x?x.a.kind=='def'?s.cd>1?`지금은 수비해도 원본이 멈추지 않는다 (${s.cd-1}턴 뒤에 다시 통한다)`:'내가 수비하면 다음 턴에 원본도 수비만 하느라 빈틈이 생긴다':`다음 턴에 원본이 따라 쓸 기술: ${x.k.ego?b.sk[2].n:x.k.n}`:'내가 이번 턴에 하는 행동을 다음 턴에 원본이 따라 한다'),ok:x&&x.a.kind=='def'?s.cd<=1:null,v:x&&x.a.kind=='def'&&s.cd<=1&&!s.x?.8:.2}}},
+ plan(B,b,s){const x=Hp_.acts(B).find(x=>x.u.id=='me');s.k=!x||x.a.kind=='say'?undefined:x.a.kind=='def'?'def':x.a.kind=='ego'?2:this.same(b,x)},
+ /* 원본은 본래의 내 기술만 안다. 같은 이름이 없으면 같은 번호의 기술로 따라 한다 */
+ same(b,x){const i=x.u.hand[+x.a.kind[1]],k=x.u.sk[i],j=b.sk.findIndex(z=>z.n==k.n);return j>=0?j:k.slot??i},
+ now(B,b,s){const x=Hp_.acts(B).find(x=>x.u.id=='me');return{x:s.x||(x?x.a.kind=='def'?s.cd>1?`지금은 수비해도 원본이 멈추지 않는다 (${s.cd-1}턴 뒤에 다시 통한다)`:'내가 수비하면 다음 턴에 원본도 수비만 하느라 빈틈이 생긴다':`다음 턴에 원본이 따라 쓸 기술: ${b.sk[x.k.ego?2:this.same(b,x)].n}`:'내가 이번 턴에 하는 행동을 다음 턴에 원본이 따라 한다'),ok:x&&x.a.kind=='def'?s.cd<=1:null,v:x&&x.a.kind=='def'&&s.cd<=1&&!s.x?.8:.2}}},
 clock:{n:'되감기',r:'콘라트의 시계는 네 턴마다 모두의 체력을 두 턴 전으로 되감는다. 적도 수감자도, 쓰러진 사람도 돌아온다. 단테만은 되감기지 않는다. 되감는 턴에 시계의 체력을 8% 이상 깎으면 톱니가 걸려 되감기가 취소되고 시계가 흐트러진다.',
  start(B,b,s){s.h=s.h||[];s.h.push(Object.fromEntries([...B.al,...B.en].map(u=>[u.uid,u.hp])));s.d=0},hit(B,b,s,a,v,k,d){if(v===b)s.d+=d},
  end(B,b,s){if(B.turn%4||!alive(b))return;if(s.d>=b.max*(Hp_.has(B,'faust')?.05:.08)){b.stag=2;Hp_.say(B,'톱니에 걸려 되감기가 멈췄다');return}const o=s.h[Math.max(0,s.h.length-3)];for(const u of [...B.al,...B.en]){if(!o[u.uid]||u.dan)continue;u.hp=o[u.uid];if(u.dead){u.dead=0;u.gone=0;u.stag=0;u.wait=0}}Hp_.say(B,'모두의 체력이 두 턴 전으로 돌아갔다',1)},

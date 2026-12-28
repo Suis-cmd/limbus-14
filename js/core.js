@@ -180,11 +180,11 @@ C.settle=(G,B,node)=>{const r={exp:0,shards:[],deeds:[],dead:0,up:0,pain:0},pn=B
  r.dead=pn.length;r.pain=pn.reduce((n,g)=>n+g*2,0);G.pain=clamp(G.pain+r.pain,0,100);
  if(B.peace){r.peace=B.peace;G.pcd=B.peace;G.flags['pc_'+B.peace]=1}
  /* 한 번 죽었다 돌아온 14번에게만 그 죽음의 기억이 남는다 */
- const me=B.al.find(u=>u.id=='me');if(me&&me.cnt){const b=node.foes.map(x=>FOE[x]).find(f=>f.death);if(b&&!G.deaths[b.death]){G.deaths[b.death]=1;r.shards.push({id:b.death,mine:1,...C.gain(G,b.death)})}}
+ const me=B.al.find(u=>u.id=='me');if(me&&me.cnt){const b=node.foes.map(x=>FOE[x]).find(f=>f.death);if(b&&!G.deaths[b.death]){G.deaths[b.death]=1;r.shards.push({id:b.death,mine:1,...C.gain(G,b.death,1,b.id||node.foes.find(x=>FOE[x]===b))})}}
  /* 공적: 처음 이긴 적에게서만 크게 배운다. 같은 싸움을 되풀이해서는 거의 자라지 않는다 */
  const key=C.key(node),hid=HID[key],found=!!(B.tk&&hid&&!(G.hid||{})[key]&&hid.c(B,B.tk,B.g&&B.g.u,G)),deed=(k,n,e)=>{if((G.deeds=G.deeds||{})[k])return;G.deeds[k]=1;r.exp+=e;r.deeds.push([n,e])};
- for(const id of node.foes){const f=FOE[id],x=f.boss?75+node.lv*6:12+node.lv*2;r.exp+=Math.round(x*(f.xp||1)*(nw[id]?C.NEW:C.OLD));if(f.shard&&E.rng()<(node.vr&&f.boss?1:f.drop)&&!(found&&id==key)){const g=node.vr&&f.boss?2:1;r.shards.push({id:f.shard,...C.gain(G,f.shard,g)})}}
- if(found){(G.hid=G.hid||{})[key]=1;r.hid=key;if(FOE[key].shard)r.shards.push({id:FOE[key].shard,...C.gain(G,FOE[key].shard,2)})}
+ for(const id of node.foes){const f=FOE[id],x=f.boss?75+node.lv*6:12+node.lv*2;r.exp+=Math.round(x*(f.xp||1)*(nw[id]?C.NEW:C.OLD));if(f.shard&&E.rng()<(node.vr&&f.boss?1:f.drop)&&!(found&&id==key)){const g=node.vr&&f.boss?2:1;r.shards.push({id:f.shard,...C.gain(G,f.shard,g,id)})}}
+ if(found){(G.hid=G.hid||{})[key]=1;r.hid=key;if(FOE[key].shard)r.shards.push({id:FOE[key].shard,...C.gain(G,FOE[key].shard,2,key)})}
  if(B.tk&&FOE[key].boss){if(B.peace)deed('say_'+key,'설득으로 끝냄',15+node.lv*2);else if(!pn.length)deed('all_'+key,'아무도 쓰러지지 않음',10+node.lv*2);if(B.o.cap==1)deed('solo_'+key,'혼자 이김',20+node.lv*2)}
  C.stainAdd(G,node.t=='bt'?2:6);C.merit(G,node,{peace:B.peace});if(B.w&&B.w.on&&B.over>0)deed('awk_'+key,'본모습과 맞섬',25+B.w.t*15);if(B.hard)r.exp=Math.round(r.exp*1.3);
  if(node.t=='boss'){if(!node.foes.some(x=>FOE[x].boss))r.exp+=30+node.lv*3;for(const u of B.al)if(SINNER[u.id])G.trust[u.id]=Math.min(10,(G.trust[u.id]||0)+1)}

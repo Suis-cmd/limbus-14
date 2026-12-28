@@ -11,7 +11,7 @@ E.scaleP=(p,g,h=1)=>{const f=(1+(g-1)*.5)*h,m={};for(const k in p.m)m[k]=k=='hp'
  return{n:p.n,m,cond:p.cond,on:p.on.map(s=>{const a=s.split(':');if(a[2]!==undefined&&+a[2])a[2]=Math.round(+a[2]*f);return a.join(':')})}};
 /* 파편 기술은 몸의 레벨을 따라 자란다. 조립 점수가 느는 속도와 같다 */
 E.shardSkill=(s,lv=1)=>{const d=SHARD[s.id],k=E.clone(d.sk);k.b+=s.g-1+Math.min(4,Math.floor((lv-1)/2));k.p+=s.g-1;k.shard=1;return k};
-/* 투영: 소속, 무기, 수비, 약점, 기술을 통째로 바꿔 입는다. 더해지는 것은 없고, 기술 점수는 본체보다 1 낮으며, 파편은 패시브의 절반만 듣는다(기술은 잠든다). 가장 강한 것은 언제나 직접 키운 몸이다 */
+/* 투영: 소속, 무기, 수비, 약점, 기술을 통째로 바꿔 입는다. 더해지는 것은 없고, 기술 점수는 본체보다 1 낮으며, 파편은 패시브의 절반만 듣는다(기술은 나오지 않는다). 가장 강한 것은 언제나 직접 키운 몸이다 */
 E.PCUT=1;
 /* 급이 있는 자리는 높을수록 점수를 더 얹어 준다. i=기술 번호 */
 E.bud=(i,lv,fac)=>{const f=FACTION[fac],t=f&&f.seat;return E.budget(i,lv)-E.PCUT+(t?SRANK[t][0]+E.PCUT+(SFIX[fac]||0):0)};
@@ -24,7 +24,8 @@ E.proj=G=>G.pon?(G.proj||[]).find(p=>p.k==G.pon):null;
 E.view=G=>{const p=E.proj(G);return p?{...G,fac:p.fac,wp:p.wp,def:p.def,weak:p.weak,sk:p.sk,pv:1,look:{...G.look,...p.look}}:G};
 E.playerDef=(G,base)=>{if(!base)G=E.view(G);const f=FACTION[G.fac],type=WEAPON[G.wp][1];
  const sk=G.sk.map(k=>E.buildSkill(k,f.kw,type)),pas=[f.p],seat=f.seat?SEAT[G.fac]:null;if(f.p2)pas.push(f.p2);if(seat)sk[2]=E.seatSk(G.fac,G.sk[2].sin,type,G.lv);
- /* 파편은 언제나 효과와 기술을 함께 준다. 같은 번호를 바꾸는 파편이 둘 이상이면 그 번호에서 번갈아 나온다 */
+ /* 파편은 언제나 효과와 기술을 함께 준다. 같은 번호를 바꾸는 파편이 둘 이상이면 그 번호에서 번갈아 나온다.
+    다른 인격일 때는 효과가 절반이고, 기술은 그 인격의 기술만 나온다 */
  const at={};for(const s of G.on){pas.push(E.scaleP(SHARD[s.id].p,s.g,G.pv?.5:1));if(G.pv)continue;const t=SHARD[s.id].t,k=E.shardSkill(s,G.lv);if(at[t]){k.slot=t;sk.push(k)}else{at[t]=1;sk[t]=k}}
  const res=[1,1,1];res[{slash:0,pierce:1,blunt:2}[type]]=.75;res[{slash:1,pierce:2,blunt:0}[type]]=1.25;
  const col=G.sk[2].sin;

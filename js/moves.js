@@ -185,7 +185,7 @@ const Mv={
  of(u,sk,n,l){const h=Math.floor(hash(sk.n.length*13.7+[...sk.n].reduce((a,c)=>a+c.charCodeAt(0),0)*.37)*97),cls=l.art?'z':MVW(l.w),L=MVG[cls],far=!!L.far;let o;
   const mv=!l.art&&(MV[u.id+'.'+sk.n]||MV[sk.n]);if(mv)o={...this.parse(mv),far:0};
   else{let segs;const fac=u.id=='me'&&!sk.ego&&typeof G=='object'&&G?(f=>SEAT[f]?SEAT[f].b:f)(E.view(G).fac):null;
-   if(fac&&MVF[fac]&&!(u.sk||[]).some((k,i)=>0)){const t=Math.max(0,(u.sk||[]).findIndex(k=>k.n==sk.n)),f=MVF[fac];segs=Array.from({length:n},(_,i)=>i==n-1?f[t]:f[(t+i+1)%2])}
+   if(fac&&MVF[fac]&&!(u.sk||[]).some((k,i)=>0)){const t=Math.min(2,sk.slot??Math.max(0,(u.sk||[]).findIndex(k=>k.n==sk.n))),f=MVF[fac];segs=Array.from({length:n},(_,i)=>i==n-1?f[t]:f[(t+i+1)%2])}
    else{const a=L[sk.t]||L.slash,big=n<2||sk.b+sk.c*sk.p>=15||n>=3;segs=Array.from({length:n},(_,i)=>i==n-1&&big?L.fin[h%L.fin.length]:a[(h+i)%a.length])}
    const st=(sk.fx||[]).map(f=>f.replace(/[@*?!]/g,'').split(':')[1]).find(k=>MVS[k]),em=st&&MVS[st];segs=segs.map(s=>em&&!s.includes(em.split('=')[0])?s.replace(/(!:\d+)(?!.*!:)/,'$1 '+em):s);
    o={pre:[],c:segs.map(s=>this.parse(s).c[0]),far}}
