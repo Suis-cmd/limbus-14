@@ -49,7 +49,7 @@ E.battle=(allies,foes,o={})=>{const B={al:allies,en:foes,turn:0,res:{},ev:[],ove
 E.draw=u=>{if(!u.deck.length){u.deck=[0,0,0,1,1,2];for(let i=5;i;i--){const j=Math.floor(E.rng()*(i+1));[u.deck[i],u.deck[j]]=[u.deck[j],u.deck[i]]}if(u.sk.some(k=>k.slot!==undefined)){const r=u.rt=u.rt||{};u.deck=u.deck.map(i=>{const v=[i,...u.sk.map((k,j)=>k.slot===i?j:-1).filter(j=>j>=0)];r[i]=(r[i]||0)+1;return v[(r[i]-1)%v.length]})}}return u.deck.pop()};
 /* 한 번호에서 나오는 기술들 */
 E.slotSk=(d,i)=>[d.sk[i],...d.sk.slice(3).filter(k=>k.slot===i)];
-E.ok=(c,u,t,B)=>{if(!c)return true;if(c=='boss')return!!(t&&t.boss);if(c=='faster')return!!(t&&(u.cs||0)>(t.cs||0));if(c.startsWith('t:'))return!!(t&&t.st[c.slice(2)]);
+E.ok=(c,u,t,B)=>{if(!c)return true;if(c=='boss')return!!(t&&t.boss);if(c=='faster')return!!(t&&(u.cs||0)>(t.cs||0));if(c=='debuff')return!!(t&&(['burn','bleed','tremor','rupture','sink'].some(k=>t.st[k])||['bind','frag','para'].some(k=>t.b[k]>0)));if(c=='bigger')return!!(t&&t.max>u.max);if(c=='tsp')return!!(t&&(t.nosp||t.sp<0));if(c=='fallen')return!!(E.B&&(u.side?E.B.en:E.B.al).some(x=>x.dead));if(c.startsWith('t:'))return!!(t&&t.st[c.slice(2)]);
  const m=c.match(/(\w+)([<>])(-?\d+)/),v=m[1]=='hp'?u.hp/u.max*100:u.sp;return m[2]=='<'?v<+m[3]:v>+m[3]};
 E.mod=(u,k,t)=>u.ps.reduce((s,p)=>s+(p.m[k]&&E.ok(p.cond,u,t)?p.m[k]:0),0);
 E.on=(B,u,w,t)=>{if(u.dead)return;for(const p of u.ps)if(E.ok(p.cond,u,t,B)||p.cond&&p.cond.startsWith('t:'))for(const f of p.on)if(f.startsWith(w+':'))E.fx(B,f,u,t)};
@@ -100,7 +100,7 @@ E.dante=(G,lv,o={})=>{const u=E.unit({id:'dante',n:'단테',hp:86,spd:[1,1],res:
 
 /* 기술 위력 */
 E.cond=(sk,u,t,o)=>{let b=0;for(const f of sk.fx){const a=f.split(':');if(a[0]!='if')continue;let k=a[1],need=+a[2],v=+a[3];
-  if(k=='clash'){if(o.clash)b+=v}else if(k=='@low'){if(u.hp/u.max*100<need)b+=v}
+  if(k=='clash'){if(o.clash)b+=v}else if(k=='@fast'){if(t&&(u.cs||0)>(t.cs||0))b+=v}else if(k=='@low'){if(u.hp/u.max*100<need)b+=v}
   else if(k=='@shield'){if(u.sh>=need)b+=v}
   else if(k=='@charge'){if(o.used||u.st.charge&&u.st.charge.c>=need)b+=v}
   else if(k[0]=='@'){const s=u.st[k.slice(1)];if(s&&s.p>=need)b+=v}else{const s=t&&t.st[k];if(s&&s.p>=need)b+=v}}
@@ -207,13 +207,13 @@ E.resolve=B=>{E.B=B;B.ev=[];B.msg='';E.heed(B);if(B.g){const n=E.gm(B,'now');B.r
 
 /* 설명문 */
 const W={use:'사용 시',win:'합 승리 시',hit:'적중 시',c1:'첫 코인 적중 시',last:'마지막 코인 적중 시',head:'앞면 적중 시',kill:'처치 시',turn:'턴 시작 시',battle:'전투 시작 시',hurt:'공격받으면',first:'턴의 첫 적중 시',lose:'합 패배 시'};
-E.fxText=f=>{const a=f.split(':');if(a[0]=='if'){const k=a[1],v=`위력 +${a[3]}`;if(k=='clash')return`합을 진행할 때 ${v}`;if(k=='@low')return`내 체력이 ${a[2]}% 미만이면 ${v}`;if(k=='@shield')return`내게 보호막이 있으면 ${v}`;if(k=='@charge')return`충전 횟수 ${a[2]} 소모하고 ${v}`;return k[0]=='@'?`내 ${STN_[k.slice(1)][0]} 위력 ${a[2]} 이상이면 ${v}`:`대상의 ${STN_[k][0]} 위력 ${a[2]} 이상이면 ${v}`}
+E.fxText=f=>{const a=f.split(':');if(a[0]=='if'){const k=a[1],v=`위력 +${a[3]}`;if(k=='clash')return`합을 진행할 때 ${v}`;if(k=='@fast')return`대상보다 빠르면 ${v}`;if(k=='@low')return`내 체력이 ${a[2]}% 미만이면 ${v}`;if(k=='@shield')return`내게 보호막이 있으면 ${v}`;if(k=='@charge')return`충전 횟수 ${a[2]} 소모하고 ${v}`;return k[0]=='@'?`내 ${STN_[k.slice(1)][0]} 위력 ${a[2]} 이상이면 ${v}`:`대상의 ${STN_[k][0]} 위력 ${a[2]} 이상이면 ${v}`}
  let k=a[1],who='대상에게 ',nx='다음 턴 ';if(k=='lead')return`${W[a[0]]} 선두 아군이 위력 증가 ${a[2]} 획득`;const self=k[0]=='@';if(self)who='',k=k.slice(1);else if(k[0]=='*')who='아군 전체 ',k=k.slice(1);else if(k[0]=='?')who='무작위 적에게 ',k=k.slice(1);if(k[0]=='!')nx='',k=k.slice(1);
  const g=self||who=='아군 전체 '?'획득':'부여';let t;
  if(k=='charge')t=`충전 횟수 ${a[3]} ${g}`;else if(STN_[k])t=`${STN_[k][0]} 위력 ${a[2]}${+a[3]?', 횟수 '+a[3]:''} ${g}`;else if(BF[k])t=`${nx}${BF[k][0]} ${a[2]} ${g}`;else if(k=='sp')t=+a[2]<0?`정신력 ${-a[2]} 감소`:`정신력 ${a[2]} 회복`;else if(k=='heal')t=`체력 ${a[2]}% 회복`;else if(k=='shield')t=`보호막 ${a[2]} 획득`;else t='진동 폭발';
  return`${W[a[0]]} ${who}${t}`};
 E.pText=p=>{const c=p.cond,M={dmg:v=>`가하는 피해 ${v>0?'+':''}${Math.round(v*100)}%`,taken:v=>`받는 피해 ${v>0?'+':''}${Math.round(v*100)}%`,crit:v=>`치명타 피해 +${Math.round(v*100)}%`,pow:v=>`기술 위력 +${v}`,clash:v=>`합 위력 +${v}`,spd:v=>`속도 ${v>0?'+':''}${v}`,hp:v=>`최대 체력 ${v>0?'+':''}${v}`};
- let ct='';if(c){if(c=='boss')ct='보스 상대로 ';else if(c=='faster')ct='대상보다 빠르면 ';else if(c.startsWith('t:'))ct=`대상에게 ${STN_[c.slice(2)][0]}이 있으면 `;else{const m=c.match(/(\w+)([<>])(\d+)/);ct=`${m[1]=='hp'?'체력':'정신력'}이 ${m[3]}${m[1]=='hp'?'%':''}${m[2]=='<'?'보다 낮으면 ':'보다 높으면 '}`}}
+ let ct='';if(c){if(c=='boss')ct='보스 상대로 ';else if(c=='faster')ct='대상보다 빠르면 ';else if(c=='debuff')ct='대상에게 해로운 효과가 걸려 있으면 ';else if(c=='bigger')ct='대상의 최대 체력이 나보다 높으면 ';else if(c=='tsp')ct='대상의 정신력이 0보다 낮으면 ';else if(c=='fallen')ct='쓰러진 아군이 있으면 ';else if(c.startsWith('t:'))ct=`대상에게 ${STN_[c.slice(2)][0]}이 있으면 `;else{const m=c.match(/(\w+)([<>])(\d+)/);ct=`${m[1]=='hp'?'체력':'정신력'}이 ${m[3]}${m[1]=='hp'?'%':''}${m[2]=='<'?'보다 낮으면 ':'보다 높으면 '}`}}
  const hp=p.m.hp?[M.hp(p.m.hp)]:[],o=Object.keys(p.m).filter(k=>k!='hp'&&p.m[k]).map(k=>M[k](p.m[k])),on=p.on.map(E.fxText);const state=c&&!c.startsWith('t:');
  return[...hp,...(o.length?[ct+o.join(', ')]:[]),...(state&&on.length&&!o.length?[ct+on.join(', ')]:state?on.map(x=>ct+x):on)].join('. ')};
 if(typeof module!='undefined')module.exports=E;

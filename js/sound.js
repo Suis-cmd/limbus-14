@@ -3,56 +3,8 @@
    Snd.heat(0~1)  강적이 다칠수록 음악의 겹을 늘린다.   Snd.vol('m'|'f'|'a', 0~1)  음악·효과음·주변 소리의 크기 */
 const Snd=(()=>{
 const R=()=>Math.random(),mid=m=>440*2**((m-69)/12),clip=(v,a,b)=>Math.max(a,Math.min(b,v));
-const SCALE={min:[0,2,3,5,7,8,10],dor:[0,2,3,5,7,9,10],phr:[0,1,3,5,7,8,10],maj:[0,2,4,5,7,9,11],lyd:[0,2,4,6,7,9,11],har:[0,2,3,5,7,8,11]};
-const deg=(m,d)=>{const s=SCALE[m];return s[((d%7)+7)%7]+12*Math.floor(d/7)};
-/* 이 게임의 가락. 네 번 오르고 한 번 물러서는 꼴이 표지, 버스, 마지막 날, 결말에 모습을 바꿔 나온다. [음, 박] */
-const TH=[[0,1.5],[3,.5],[2,1],[4,1],[3,1.5],[1,.5],[2,2],[0,1.5],[3,.5],[4,1],[6,1],[5,1],[4,1],[1,2]];
-const BACK=[...TH].reverse(),UP=TH.map(([d,b])=>[d+2,b]);
-const rests=(n,m)=>[[null,n],...m];
-/* 배경음 악보. b 빠르기, k 으뜸음(미디), m 음계, n 마디 수, c 마디마다의 화음, L 겹 [악기, 하는 일, 크기, 덧붙임], a 주변 소리
-   하는 일: pad 화음을 길게 / b:x..x 낮은음 / r:0.2.1. 화음 속 음을 차례로 / d:k..s 북 / 가락 배열. 덧붙임 o 옥타브, p 울릴 확률, h 이만큼 달아올라야 들리는 겹, e 몇 마디마다 */
-const SONG={
- title:{b:63,k:57,m:'min',n:16,c:[0,5,3,4,0,2,3,0],L:[['glass',TH,.1,{o:1}],['pad','pad',.05],['bass','b:x.......x...x...',.075],['pluck','r:0...2...1...3...',.035,{p:.7}]],a:['clock','air']},
- bus:{b:54,k:55,m:'dor',n:20,c:[0,3,0,4,5,3,1,0,3,0],L:[['pad','pad',.03],['key',rests(16,TH),.036,{o:1}],['key','r:0.....2.....1...',.018,{p:.55}],['bass','b:x...............',.045]],a:['engine']},
- street:{b:76,k:50,m:'min',n:14,c:[0,0,5,4,0,3,4],L:[['pad','pad',.032],['pluck','r:0..2..1.0..3..1.',.045,{o:1,p:.8}],['bass','b:x.....x...x.....',.075],['drum','d:k.......t.......',.05,{p:.8}],['reed',[[4,3],[3,1],[2,4],[null,16],[1,3],[2,1],[0,4],[null,24]],.022,{o:1}]],a:['town','wind']},
- casino:{b:104,k:53,m:'dor',n:20,c:[0,3,4,0,5],L:[['pluck','r:0.21.3.20.12.3.1',.05,{o:1,p:.85}],['bass','b:x...x.x.x...x...',.085],['drum','d:t.h.t.hht.h.t.h.',.035],['pad','pad',.022],['reed',[[4,1],[5,.5],[4,.5],[2,2],[null,4],[3,1],[2,.5],[1,.5],[0,2],[null,8]],.028,{o:1}]],a:['crowd']},
- snow:{b:58,k:52,m:'phr',n:12,c:[0,1,0,5],L:[['pad','pad',.04],['glass','r:3.......2.......',.045,{o:1,p:.7}],['bass','b:x...............',.06],['reed',[[0,4],[1,4],[null,8],[2,3],[1,1],[0,4],[null,8]],.022]],a:['blizzard']},
- ruin:{b:60,k:50,m:'phr',n:12,c:[0,0,1,0,5,1],L:[['pad','pad',.045],['bass','b:x.......x.......',.07],['metal','r:0...........1...',.03,{p:.55}],['key',[[4,2],[3,2],[1,4],[null,16],[2,2],[1,2],[0,4],[null,16]],.034,{o:1}]],a:['wind']},
- forest:{b:66,k:55,m:'min',n:14,c:[0,3,5,4,0,2,1],L:[['pad','pad',.035],['pluck','r:0..1..2...3..2..',.045,{o:1,p:.75}],['reed',[[0,2],[2,1],[3,1],[4,4],[null,8],[3,2],[2,1],[1,1],[2,4],[null,16]],.027,{o:1}],['bass','b:x.........x.....',.06]],a:['leaves','bugs']},
- manor:{b:69,k:49,m:'har',n:16,c:[0,3,4,0,5,3,4,4],L:[['string','pad',.038],['key','r:0.2.3.2.1.2.3.2.',.036,{o:1,p:.9}],['bass','b:x.......x.......',.075],['string',[[4,3],[5,1],[4,2],[3,2],[2,4],[null,4],[3,3],[4,1],[6,2],[4,2],[0,4],[null,4]],.03,{o:1}]],a:['wind','clock']},
- garden:{b:63,k:54,m:'min',n:12,c:[0,2,5,3,0,4],L:[['pluck','r:0...2.3.....1.2.',.06,{o:1,p:.85}],['pad','pad',.028],['bass','b:x...............',.055],['reed',[[4,3],[3,.5],[4,.5],[2,4],[null,8],[1,2],[2,2],[0,4],[null,8]],.028,{o:1}]],a:['leaves','drip']},
- sea:{b:56,k:47,m:'dor',n:12,c:[0,0,3,3,5,4],L:[['pad','pad',.045],['reed',[[0,3],[2,1],[4,4],[3,3],[2,1],[1,4],[null,16]],.032,{o:1}],['bass','b:x.......x.......',.08],['glass','r:....2.......3...',.026,{o:1,p:.6}]],a:['waves','ropes']},
- park:{b:96,k:55,m:'har',n:24,c:[0,4,0,3,0,4],t:3,L:[['glass','r:0...2...2...',.055,{o:1}],['bass','b:x...........',.085],['key',[[4,2],[5,1],[4,3],[2,2],[3,1],[1,3],[2,2],[4,1],[6,3],[4,3],[null,3]],.045,{o:1}],['pad','pad',.026]],a:['crowd','wind']},
- mall:{b:88,k:56,m:'lyd',n:16,c:[0,4,1,0,3,4,1,1],L:[['key','r:0..2..3..2..1.2.',.048,{o:1,p:.9}],['bass','b:x.....x.x.......',.075],['pad','pad',.03],['drum','d:t...h...t...h...',.022],['glass',[[4,1.5],[2,.5],[1,2],[null,4],[5,1.5],[4,.5],[6,2],[null,12]],.032,{o:1}]],a:['crowd']},
- spider:{b:72,k:48,m:'phr',n:14,c:[0,0,1,0,4,1,0],L:[['pluck','r:0.0.1.0.0.2.0.1.',.045,{o:1,p:.85}],['pad','pad',.04],['bass','b:x...x.......x...',.085],['drum','d:k...........k...',.06],['string',[[1,3],[0,1],[null,4],[4,3],[3,1],[1,4],[null,16]],.03,{o:1}]],a:['threads']},
- lab:{b:80,k:51,m:'dor',n:15,c:[0,0,3,0,4],L:[['glass','r:0.....1.....2...',.04,{o:1,p:.7}],['pad','pad',.034],['bass','b:x...x...x...x...',.05],['tickk','r:0.0.0.0.0.0.0.0.',.012]],a:['machine']},
- library:{b:58,k:50,m:'min',n:12,c:[0,5,3,4,2,3],L:[['key','r:0...1...2...3...',.05,{o:1,p:.85}],['string','pad',.034],['bass','b:x...............',.06],['glass',[[2,4],[4,4],[null,8],[3,4],[1,4],[null,24]],.03,{o:1}]],a:['air','clock']},
- home:{b:60,k:52,m:'dor',n:12,c:[0,3,4,0,1,3],L:[['pad','pad',.04],['key','r:0.......2...1...',.035,{o:1,p:.7}],['bass','b:x...............',.05]],a:['air']},
- fight:{b:126,k:50,m:'min',n:24,c:[0,0,5,4,0,3,5,4],L:[['bass','b:x.xx..x.x.xx..x.',.095],['drum','d:k..hs..hk.khs..h',.1],['pluck','r:0.2.1.3.0.2.1.2.',.045,{o:1,p:.9}],['string','pad',.03],['reed',[[0,1.5],[2,.5],[3,2],[4,1.5],[3,.5],[2,2],[null,8],[4,1],[5,1],[4,1],[2,1],[1,4],[null,8]],.032,{o:1,h:.35}]],a:[]},
- fight2:{b:138,k:47,m:'phr',n:26,c:[0,1,0,4,0,1,3,1],L:[['bass','b:xx.xx.x.xx.xx.x.',.09],['drum','d:k.hsk.h.k.hskhs.',.095],['metal','r:0.....1.....0...',.04,{p:.8}],['string','r:0...1...2...1...',.036,{o:1}],['reed',[[4,1],[3,1],[1,2],[null,4],[0,1],[1,1],[4,2],[null,12]],.03,{o:1,h:.35}]],a:[]},
- boss:{b:116,k:45,m:'har',n:22,c:[0,0,3,4,0,5,3,4],L:[['bass','b:x..x..x.x..x..x.',.1],['drum','d:k...s..kk...s.h.',.11],['string','pad',.045],['pluck','r:0.1.2.3.2.1.0.1.',.04,{o:1,h:.25}],['reed',[[0,2],[4,2],[3,1.5],[2,.5],[1,4],[null,4],[0,2],[5,2],[4,3],[2,1],[null,8]],.036,{o:1,h:.1}],['drum','d:..h...hh..h...ht',.06,{h:.55}],['string',[[4,1],[6,1],[7,2],[null,4]],.04,{o:1,h:.75}]],a:[]},
- last:{b:72,k:57,m:'min',n:16,c:[0,5,3,4,0,2,3,4],L:[['string',TH,.06,{o:1}],['pad','pad',.05],['bass','b:x...x...x...x...',.08],['drum','d:k...............',.09],['glass','r:3...2...1...0...',.03,{o:1,p:.8}],['key',rests(8,UP),.03,{o:1}]],a:['air','clock']},
- grief:{b:50,k:52,m:'min',n:12,c:[0,0,3,0],L:[['key',[[4,4],[2,4],[null,8],[3,4],[1,4],[null,24]],.026,{o:1}]],a:['air']},
- end_good:{b:66,k:60,m:'maj',n:16,c:[0,3,4,0,5,3,4,0],L:[['key',TH,.07,{o:1}],['string','pad',.045],['bass','b:x.......x.......',.08],['glass','r:0..2..3..2..1...',.035,{o:1}],['string',rests(16,UP),.035,{o:1}]],a:['birds']},
- end_mid:{b:58,k:57,m:'dor',n:12,c:[0,3,0,4,1,0],L:[['key',TH,.055,{o:1}],['pad','pad',.045],['bass','b:x...............',.06]],a:['engine']},
- end_bad:{b:48,k:50,m:'phr',n:12,c:[0,1,0,0],L:[['reed',TH.slice(0,7),.045],['pad','pad',.06],['metal','r:0...............',.035,{p:.8}],['bass','b:x...............',.08]],a:['wind']}
-};
-/* 큰 강적은 저마다 다른 박자와 음색으로 싸운다 */
-const boss=(o,L)=>({...SONG.boss,...o,L:L||SONG.boss.L});
-Object.assign(SONG,{
- b_kromer:boss({b:84,k:43,m:'phr',n:16},[['metal','r:0.......0.......',.09],['drum','d:k...k...k...k.k.',.12],['organ','pad',.05],['bass','b:x...x...x...x...',.1],['reed',[[0,2],[1,2],[0,4],[4,2],[3,2],[1,4]],.04,{o:1}],['metal','r:..1...2...1...2.',.05,{o:1,h:.45}],['string',[[4,1],[5,1],[4,2],[1,4]],.045,{o:1,h:.7}]]),
- b_ahab:boss({b:92,k:42,m:'dor',n:24,t:3},[['bass','b:x.....x.x...',.1],['rope','r:0.....0.....',.06],['drum','d:k.....t...t.',.11],['pad','pad',.05],['reed',[[0,2],[2,1],[4,3],[3,2],[2,1],[1,3]],.045,{o:1}],['drum','d:k.k.t.k.k.t.',.06,{h:.5}],['string',[[4,3],[6,3],[7,3],[4,3]],.04,{o:1,h:.7}]]),
- b_erlking:boss({b:144,k:45,m:'har',n:26},[['drum','d:k.hk.hk.k.hk.hkh',.095],['bass','b:x..x..x.x..x..x.',.095],['string','r:0.1.2.3.2.1.3.2.',.045,{o:1}],['reed',[[0,3],[4,1],[4,4],[5,3],[4,1],[2,4],[null,8]],.05],['string','pad',.035,{h:.3}],['reed',[[7,2],[6,1],[4,1],[5,4]],.035,{o:1,h:.7}]]),
- b_blood:boss({b:120,k:49,m:'har',n:28,t:3},[['string','r:0...2...2...',.05,{o:1}],['bass','b:x...........',.1],['key','r:0.2.3.2.1.2.',.04,{o:1}],['drum','d:k...t...t...',.075],['string',[[4,2],[5,1],[4,2],[2,1],[3,2],[1,1],[2,3]],.045,{o:1}],['drum','d:k.h.s.h.s.h.',.06,{h:.5}],['reed',[[7,3],[6,3],[4,3],[5,3]],.035,{o:1,h:.7}]]),
- b_jiamu:boss({b:100,k:44,m:'min',n:18},[['pluck','r:0..1..2.3..2..1.',.06,{o:1}],['drum','d:k.....t.k...t.t.',.1],['bass','b:x.......x...x...',.09],['reed',[[4,3],[3,.5],[4,.5],[2,2],[1,2],[0,4],[null,4]],.042,{o:1}],['string','pad',.035,{h:.3}],['pluck','r:3.3.2.2.1.1.0.0.',.045,{o:1,h:.6}]]),
- b_rien:boss({b:112,k:48,m:'phr',n:20},[['string','r:0...0..1....0...',.05],['bass','b:x...x..x....x...',.1],['drum','d:k......kk.......',.1],['glass','r:3.......2.......',.05,{o:1}],['string',[[4,1],[1,1],[4,1],[0,5]],.045,{o:1}],['drum','d:h.h.h.h.h.h.h.h.',.05,{h:.45}],['reed',[[7,2],[5,2],[4,4]],.035,{o:1,h:.7}]]),
- b_couture:boss({b:132,k:51,m:'lyd',n:22},[['tickk','r:0.0.0.0.0.0.0.0.',.05],['key','r:0.3.2.1.3.2.0.1.',.045,{o:1}],['bass','b:x.....x.x.......',.09],['drum','d:k.h.s.h.k.h.s.hh',.075],['string',[[4,2],[6,2],[5,1],[4,1],[1,2]],.045,{o:1}],['glass','r:3.3.3.3.2.2.2.2.',.03,{o:1,h:.5}]]),
- b_hermann:boss({b:96,k:46,m:'har',n:16},[['organ','pad',.05],['machine_','r:0...0...0...0...',.07],['drum','d:k...s...k.k.s...',.1],['bass','b:x.x.x.x.x.x.x.x.',.075],['reed',[[0,1],[1,1],[2,1],[3,1],[4,2],[1,2],[null,8]],.045,{o:1}],['string',UP,.045,{o:1,h:.5}]]),
- b_origin:boss({b:110,k:57,m:'min',n:22,c:[0,3,2,0,4,3,5,0]},[['glass',BACK,.075,{o:1}],['bass','b:x..x..x.x..x..x.',.095],['drum','d:h..s..k.h..s..k.',.09],['string','pad',.04],['string',TH,.05,{o:1,h:.45}],['drum','d:k.k.k.k.k.k.k.k.',.06,{h:.7}]])
-});
-/* 이름이 다른 배경을 악보로 잇는다 */
-const ALIAS={cover:'title',room:'home',station:'home',apple:'forest',harvest:'forest',outskirts:'forest',calw:'ruin',whale:'sea',food:'mall',ring:'spider',hq:'lab',oven:'end_bad',spool:'spider',booth:'home'};
-const BOSS={kromer:'b_kromer',ahab:'b_ahab',erlking:'b_erlking',quixote:'b_blood',jiamu:'b_jiamu',rien:'b_rien',couture:'b_couture',hermann:'b_hermann',origin:'b_origin'};
+/* 배경음 악보는 js/score.js, 악기는 js/band.js 에 있다 */
+const SONG=Score.SONG,ALIAS=Score.ALIAS,BOSS=Score.BOSS;
 
 /* ---------- 소리를 만드는 몸통. 화면 없는 검사(OfflineAudioContext)도 같은 것을 쓴다 ---------- */
 const WAVE={key:[1,.5,.22,.14,.05,.03],reed:[1,.6,.7,.35,.3,.15,.1],string:[1,.7,.5,.4,.3,.22,.16,.12,.08],organ:[1,.9,.1,.6,0,.25,0,.3],glass:[1,0,.12,0,.35,0,0,.1],pad:[1,.45,.25,.12,.06]};
@@ -60,7 +12,7 @@ function build(c){const g=(v,to)=>{const n=c.createGain();n.gain.value=v;if(to)n
  const comp=c.createDynamicsCompressor();comp.threshold.value=-15;comp.knee.value=12;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;
  const cap=c.createWaveShaper(),cv=new Float32Array(1025);for(let i=0;i<1025;i++){const x=i/512-1;cv[i]=Math.abs(x)<.7?x:Math.sign(x)*(.7+.27*Math.tanh((Math.abs(x)-.7)/.27))}cap.curve=cv;
  const out=g(.9,comp);comp.connect(cap);cap.connect(c.destination);
- const S={c,out,duck:g(1,out),n:0,w:{}};S.mus=g(1.4,S.duck);S.fx=g(2.2,out);S.amb=g(1.1,S.duck);
+ const S={c,out,duck:g(1,out),n:0,w:{}};/* 폰 스피커에서 답답하지 않게 음악의 아주 낮은 소리를 조금 던다 */const ls=c.createBiquadFilter();ls.type='lowshelf';ls.frequency.value=130;ls.gain.value=-4.5;ls.connect(S.duck);S.mus=g(1.4,ls);S.fx=g(2.2,out);S.amb=g(1.1,S.duck);
  const len=Math.floor(c.sampleRate*2),b=c.createBuffer(1,len,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<len;i++)a[i]=R()*2-1;S.noise=b;
  const rl=Math.floor(c.sampleRate*1.7),rb=c.createBuffer(2,rl,c.sampleRate);for(let ch=0;ch<2;ch++){const d=rb.getChannelData(ch);let lp=0;for(let i=0;i<rl;i++){const x=(R()*2-1)*(1-i/rl)**3;lp+=(x-lp)*(.55-.4*i/rl);d[i]=lp}}
  S.rev=c.createConvolver();S.rev.buffer=rb;S.rev.connect(g(.55,S.duck));S.wet=g(1,S.rev);S.fxw=g(.25,S.rev);S.fx.connect(S.fxw);
@@ -79,46 +31,27 @@ function hiss(S,o){const c=S.c,t=Math.max(o.t||0,c.currentTime),d=o.d||.1,s=c.cr
 const ding=(S,f,v,d,ps,o={})=>ps.forEach(([m,a,l],i)=>tone(S,{f:f*m,d:d*(l||1/(1+i*.5)),v:v*a,...o}));
 const METAL=[[1,1],[2.76,.6],[5.4,.35],[8.9,.18]],BELL=[[.5,.4,1.3],[1,1],[2,.5],[2.4,.3],[3,.25],[4.5,.12]];
 
-/* ---------- 악기 ---------- */
-const INST={
- pad:(S,f,t,d,v,B)=>tone(S,{f,t,d:d*1.15,v:v*.8,w:'pad',a:d*.3,hold:.6,det:6,lp:Math.min(2600,f*7),bus:B,wet:.5}),
- string:(S,f,t,d,v,B)=>tone(S,{f,t,d:d*1.08,v:v*.8,w:'string',a:Math.min(.18,d*.35),hold:.7,det:8,lp:clip(f*7,900,4200),bus:B,wet:.45}),
- organ:(S,f,t,d,v,B)=>tone(S,{f,t,d:d*1.05,v:v*.8,w:'organ',a:.05,hold:.85,det:4,lp:2600,bus:B,wet:.5}),
- reed:(S,f,t,d,v,B)=>tone(S,{f:f*.985,to:f,glide:.06,t,d,v,w:'reed',a:.05,hold:.7,lp:clip(f*6,1200,3800),bus:B,wet:.4}),
- key:(S,f,t,d,v,B)=>{tone(S,{f,t,d:Math.max(1.1,d*1.5),v,w:'key',a:.005,lp:clip(f*9,1500,6000),lpTo:f*2.2,bus:B,wet:.4});hiss(S,{t,d:.02,v:v*.2,fq:3000,bus:B})},
- glass:(S,f,t,d,v,B)=>tone(S,{f,t,d:Math.max(1.6,d*2),v,w:'glass',a:.006,bus:B,wet:.7}),
- pluck:(S,f,t,d,v,B)=>tone(S,{f,t,d:.55,v:v*1.1,w:'string',a:.003,lp:clip(f*10,1800,7000),lpTo:f*1.5,bus:B,wet:.3}),
- bass:(S,f,t,d,v,B)=>{tone(S,{f,t,d:clip(d,.35,1.5),v,w:'key',a:.008,lp:900,lpTo:260,bus:B});tone(S,{f:f*2,t,d:.3,v:v*.45,w:'reed',a:.004,lp:1400,lpTo:400,bus:B})},
- metal:(S,f,t,d,v,B)=>{ding(S,f*2,v*.7,.9,METAL,{t,bus:B,wet:.5});hiss(S,{t,d:.05,v:v*.6,fq:3600,bus:B})},
- rope:(S,f,t,d,v,B)=>{for(let i=0;i<4;i++)tone(S,{f:310+i*46+R()*20,to:260+i*50,t:t+i*.05+R()*.02,d:.07,v:v*.5,w:'sawtooth',lp:1500,q:6,ft:'bandpass',bus:B,wet:.3})},
- tickk:(S,f,t,d,v,B)=>hiss(S,{t,d:.025,v:v*(R()*.4+.8),fq:5200,q:3,bus:B}),
- machine_:(S,f,t,d,v,B)=>{hiss(S,{t,d:.12,v,fq:900,to:300,q:1.5,bus:B,wet:.2});tone(S,{f:240,to:180,t,d:.1,v:v*.5,w:'square',lp:1200,bus:B})},
- drum:(S,k,t,d,v,B)=>({k(){tone(S,{f:150,to:46,glide:.09,t,d:.24,v:v*1.3,bus:B});hiss(S,{t,d:.03,v:v*.7,fq:1700,bus:B})},
-  s(){hiss(S,{t,d:.16,v:v*.95,fq:2100,q:.6,bus:B,wet:.2});tone(S,{f:210,to:150,t,d:.09,v:v*.6,w:'triangle',bus:B})},
-  h(){hiss(S,{t,d:.045,v:v*.42,fq:8200,ty:'highpass',bus:B})},
-  t(){tone(S,{f:290,to:200,t,d:.16,v:v*.8,w:'triangle',bus:B,wet:.25});hiss(S,{t,d:.03,v:v*.35,fq:2600,bus:B})}}[k]||(()=>{}))()};
-
 /* ---------- 악보 읽기 ---------- */
-class Play{constructor(S,name,t){const s=this.s=SONG[name];this.S=S;this.name=name;this.g=S.c.createGain();this.g.gain.value=1;this.g.connect(S.mus);this.ag=S.c.createGain();this.ag.connect(S.amb);
-  this.st=60/s.b/4;this.bt=(s.t||4)*4;this.t0=t;this.i=0;this.heat=0;this.lh=s.L.map(()=>0);this.live=[];this.nx={};
-  /* 가락은 언제 무엇이 울릴지 미리 펴 둔다. 한 바퀴의 끝은 마디 수에 맞춘다 */
-  this.tot=s.n*this.bt;this.ev=s.L.map(l=>{if(!Array.isArray(l[1]))return null;const m={},sum=l[1].reduce((n,x)=>n+x[1],0);let p=0;const full=this.tot/4;let k=0;while(p<full-.01){const[d,b]=l[1][k%l[1].length];if(d!==null)m[Math.round(p*4)]=[d,Math.min(b,full-p)];p+=b;k++}return m});
+class Play{constructor(S,name,t){const s=this.s=Score.make(name);this.S=S;this.name=name;this.g=S.c.createGain();this.g.gain.value=1;this.g.connect(S.mus);this.ag=S.c.createGain();this.ag.connect(S.amb);
+  this.st=60/s.b/4;this.t0=t;this.i=0;this.heat=0;this.live=[];this.nx={};this.sg=S.c.createGain();this.sg.gain.value=s.g;this.sg.connect(this.g);this.lh=s.L.map(l=>l.h?0:1);
+  /* 겹마다 크기·좌우·울림을 정해 둔 통로 하나를 쓴다 */
+  this.ch=s.L.map(l=>{const g=S.c.createGain(),p=S.c.createStereoPanner?S.c.createStereoPanner():null,w=S.c.createGain();g.gain.value=10**(l.v/20);if(p){p.pan.value=l.p;g.connect(p)}(p||g).connect(this.sg);w.gain.value=l.w;(p||g).connect(w);w.connect(S.wet);return g});
   for(const a of s.a||[])this.bed(a,t)}
  /* 화면이 멈췄다 돌아오면 밀린 음을 쏟지 않고 지금부터 이어 간다 */
- run(to){const S=this.S,s=this.s;let t=this.t0+this.i*this.st;if(t<S.c.currentTime-.3){this.t0=S.c.currentTime+.05-this.i*this.st;t=S.c.currentTime+.05}
-  while(t<to){this.step(this.i,t);this.i++;t=this.t0+this.i*this.st}for(const k in this.nx)while(this.nx[k]<to)this.nx[k]=SHOT[k](S,Math.max(this.nx[k],S.c.currentTime),this.ag)}
- step(i,t){const s=this.s,k=i%this.tot,bar=Math.floor(k/this.bt),p=k%this.bt,loop=Math.floor(i/this.tot),ch=s.c[bar%s.c.length],rise=k<this.bt/2&&!loop?.4+.6*k/(this.bt/2):1,hum=()=>(1+(R()-.5)*.12)*rise,late=()=>t+R()*.012;
-  s.L.forEach((l,n)=>{const[ins,job,v,o={}]=l;const want=o.h?this.heat>=o.h?1:0:1;if(p==0)this.lh[n]=want;if(!this.lh[n])return;const oc=12*(o.o||0),f=INST[ins];
-   if(Array.isArray(job)){const e=this.ev[n][k];if(e&&!(loop%2&&e[1]<1&&R()<.35))f(this.S,mid(s.k+oc+deg(s.m,e[0])),late(),e[1]*4*this.st*.96,v*hum(),this.g);return}
-   if(job=='pad'){if(p==0){const inv=loop%2?[0,4,9]:[0,2,4];for(const d of inv)f(this.S,mid(s.k+oc+deg(s.m,ch+d)),t,this.bt*this.st,v*.62*rise,this.g)}return}
-   const x=job.slice(2)[p%(job.length-2)];if(!x||x=='.')return;if(o.p&&R()>o.p)return;
-   if(ins=='drum'){f(this.S,x,t,0,v*hum()*(p==0?1.12:1),this.g);return}
-   if(job[0]=='b')f(this.S,mid(s.k-12+deg(s.m,ch)+(s.k-12<38?12:0)),t,this.st*4,v*hum(),this.g);
-   else f(this.S,mid(s.k+oc+deg(s.m,ch+[0,2,4,7][+x])+(loop%3==2&&R()<.12?12:0)),late(),this.st*3,v*hum(),this.g)})}
+ run(to){const S=this.S,s=this.s,now=S.c.currentTime;let t=this.t0+this.i*this.st;if(t<now-.3){this.t0=now+.05-this.i*this.st;t=now+.05}
+  while(t<to){this.step(this.i,t);this.i++;t=this.t0+this.i*this.st}for(const k in this.nx)while(this.nx[k]<to)this.nx[k]=SHOT[k](S,Math.max(this.nx[k],now),this.ag)}
+ step(i,t){const s=this.s,k=i<s.tot?i:s.lp+(i-s.lp)%(s.tot-s.lp),E=s.ev[k];if(s.bar[k])s.L.forEach((l,n)=>{if(l.h)this.lh[n]=this.heat>=l.h?1:0});if(!E)return;const q=k%4,sw=s.sw?[0,.5*s.sw,s.sw,.5*s.sw][q]*this.st:0;
+  for(const e of E)if(this.lh[e.l])this.note(e,t+sw+(e.dr?0:R()*.007))}
+ note(e,t){const c=this.S.c,x=Band.get(c,e.ins,e.m);t=Math.max(t,c.currentTime);const s=c.createBufferSource(),g=c.createGain(),v=e.v*(1+(R()-.5)*.1),r=e.dr?1:2**((e.m-x.r)/12);s.buffer=x.b;
+  if(e.gl){s.playbackRate.setValueAtTime(r*2**(e.gl/12),t);s.playbackRate.exponentialRampToValueAtTime(r,t+.09)}else s.playbackRate.value=r*(e.dr?1+(R()-.5)*.02:1);
+  s.connect(g);g.connect(this.ch[e.l]);const d=e.d*this.st,rel=x.rel||.15;let end;g.gain.setValueAtTime(v,t);
+  if(x.ls){s.loop=true;s.loopStart=x.ls;s.loopEnd=x.le;end=t+Math.max(.05,d)+rel}else{const L=x.b.duration/r;end=e.dr||e.rg?t+L:Math.min(t+L,t+d+rel)}
+  if(!e.dr&&end-rel>t){g.gain.setValueAtTime(v,end-rel);g.gain.linearRampToValueAtTime(.0001,end)}
+  this.S.n++;s.onended=()=>{this.S.n--;try{s.disconnect();g.disconnect()}catch(z){}};s.start(t);s.stop(end+.01)}
  bed(a,t){const B=BED[a];if(B)for(const o of B){const c=this.S.c,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();s.buffer=this.S.noise;s.loop=true;f.type=o[0];f.frequency.value=o[1];f.Q.value=o[2];g.gain.value=o[3];l.frequency.value=o[4];lg.gain.value=o[3]*o[5];l.connect(lg);lg.connect(g.gain);s.connect(f);f.connect(g);g.connect(this.ag);s.start(t,R());l.start(t);this.live.push(s,l);this.S.n++;s.onended=()=>{this.S.n--;for(const n of[s,f,g,l,lg])try{n.disconnect()}catch(e){}}}
   if(SHOT[a])this.nx[a]=t+.4+R()}
  fade(to,d){const t=this.S.c.currentTime;for(const g of[this.g,this.ag]){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(Math.max(.0001,g.gain.value),t);g.gain.linearRampToValueAtTime(to,t+d)}}
- stop(d){this.fade(0,d);const t=this.S.c.currentTime+d+.05;for(const s of this.live)try{s.stop(t)}catch(e){}this.live=[];setTimeout(()=>{try{this.g.disconnect();this.ag.disconnect()}catch(e){}},(d+3)*1000)}}
+ stop(d){this.fade(0,d);const t=this.S.c.currentTime+d+.05;for(const s of this.live)try{s.stop(t)}catch(e){}this.live=[];setTimeout(()=>{try{this.g.disconnect();this.ag.disconnect();for(const g of this.ch)g.disconnect()}catch(e){}},(d+3)*1000)}}
 /* 주변 소리의 바닥: [거르기, 가운데, 좁기, 크기, 흔들리는 빠르기, 흔들리는 폭] */
 const BED={engine:[['lowpass',260,.7,.11,.13,.18],['bandpass',420,2,.02,.31,.4]],wind:[['bandpass',420,1.1,.05,.07,.7],['bandpass',1300,1.6,.012,.11,.8]],blizzard:[['bandpass',700,.9,.075,.09,.65],['highpass',3800,.5,.012,.17,.7]],air:[['lowpass',420,.6,.03,.05,.3]],leaves:[['bandpass',3400,.6,.016,.13,.85]],waves:[['lowpass',700,.5,.085,.09,.8],['bandpass',2300,.5,.018,.09,.9]],town:[['bandpass',330,.6,.035,.06,.4]],crowd:[['bandpass',620,.8,.035,.23,.35],['bandpass',1150,1.2,.014,.41,.5]],machine:[['bandpass',240,5,.09,.5,.15],['bandpass',980,8,.012,.2,.4]],threads:[['bandpass',2800,9,.012,.08,.8]]};
 /* 이따금 한 번 나는 소리. 다음에 날 때를 돌려준다 */
@@ -193,14 +126,17 @@ const WORDS=[[/전화(벨|가|기가)[^.]{0,8}울[렸리]|벨이 울[렸리]/,'p
 
 const X={on:1,ctx:null,S:null,want:null,now:null,h:0,lv:{m:.8,f:.9,a:.8},last:{},spd:1,tm:0,off:0,SONG,ALIAS,BOSS,FX,Play,build,
  init(){if(!this.on)return;try{if(!this.ctx){this.ctx=new(window.AudioContext||window.webkitAudioContext)();this.S=build(this.ctx);this.gains();if(!this.tm)this.tm=setInterval(()=>this.pump(),180)}
-   if(this.ctx.state!='running'&&!document.hidden)this.ctx.resume().then(()=>this.pump()).catch(()=>{});if(this.want&&!this.now)this.start(this.want)}catch(e){this.ctx=null;this.S=null}},
+   if(this.ctx.state!='running'&&!document.hidden)this.ctx.resume().then(()=>this.pump()).catch(()=>{});if(this.want&&!this.now&&this.ldw!=this.want){this.ldw=this.want;this.start(this.want)}}catch(e){this.ctx=null;this.S=null}},
  gains(){const S=this.S;if(!S)return;const t=S.c.currentTime;for(const[k,n]of[['m',S.mus],['f',S.fx],['a',S.amb]])n.gain.setTargetAtTime((this.lv[k]**1.5)*(k=='m'?1.9:k=='f'?2.6:1.5),t,.03)},
  vol(k,v){this.lv[k]=clip(+v||0,0,1);this.gains()},
- set(on){this.on=on;if(on){this.init();return}if(this.now){this.now.stop(.2);this.now=null}if(this.ctx)setTimeout(()=>{if(!this.on&&this.ctx)this.ctx.suspend().catch(()=>{})},350)},
+ set(on){this.on=on;this.ldw=null;if(on){this.init();return}if(this.now){this.now.stop(.2);this.now=null}if(this.ctx)setTimeout(()=>{if(!this.on&&this.ctx)this.ctx.suspend().catch(()=>{})},350)},
  pick(n){return SONG[n]?n:SONG[ALIAS[n]]?ALIAS[n]:'home'},
+ /* 악기 견본을 조금씩 나눠 만들어 화면이 멈칫하지 않게 하고, 앞부분에 쓸 것이 다 되면 부른다 */
+ load(n,then){const c=this.S.c,l=Score.make(n).need.filter(([i,m])=>!Band.has(i,m)),my=++this.ld;const go=()=>{if(my!=this.ld)return;const t=performance.now();while(l.length&&performance.now()-t<9)Band.get(c,...l.shift());if(l.length)setTimeout(go,6);else{Band.trim();then()}};go()},ld:0,
  /* 장면 이름을 받아 음악을 바꾼다. 소리가 아직 켜지지 않았으면(첫 손짓 전) 기억해 두었다가 켜질 때 시작한다 */
  scene(n){n=this.pick(n);if(this.want==n)return;this.want=n;this.h=0;if(this.S&&this.on)this.start(n)},
- start(n){const t=this.S.c.currentTime,old=this.now;if(old)old.stop(n=='grief'?.5:1.4);this.now=new Play(this.S,n,t+(n=='grief'?1.6:.12));this.now.heat=this.h;for(const g of[this.now.g,this.now.ag]){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(1,t+1.4)}this.pump()},
+ start(n){this.load(n,()=>{if(this.want==n&&this.S&&this.on&&!(this.now&&this.now.name==n))this.play(n)})},
+ play(n){const t=this.S.c.currentTime,old=this.now;if(old)old.stop(n=='grief'?.5:1.4);this.now=new Play(this.S,n,t+(n=='grief'?1.6:.12));this.now.heat=this.h;for(const g of[this.now.g,this.now.ag]){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(1,t+1.4)}this.pump()},
  heat(v){this.h=clip(v,0,1);if(this.now)this.now.heat=this.h},
  pump(){if(!this.on||!this.now||!this.ctx||this.ctx.state!='running')return;this.now.run(this.ctx.currentTime+.7)},
  duck(v,d=.7){const g=this.S.duck.gain,t=this.S.c.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(v,t,.02);g.setTargetAtTime(1,t+d,.25)},

@@ -113,18 +113,18 @@ const MV={
  'gregor.후비기':'^iai:90;pull:120 arc=0,180,40,.5,6,#7a4a24/thrust!:130 line=66 splat=12,#3a1c14/pull:70;thrust!:210 line=80 x=6 splat=18,#3a1c14',
  'gregor.썰어내기':'^run:100 x=-10/thrust!:130 arc=200,-150,56,.42,10,#7a4a24/bu!:110 arc=-20,190,54,.7,9,#7a4a24/pull:150;thrust!:300 line=96 x=12 splat=24,#3a1c14 sh=9',
  /* E.G.O */
- '까마귀의 눈':'^cast:260 j=12 fly=26,#15141c,#2c3a48;cast:240 j=16 eye=30/cast!:460 j=8 beam=26 fly=30,#15141c,#4aa3c9 sh=12',
- '표상 방출':'^stand:200;over:320 ring=34 fly=14,#bcd0ff,#fff/down!:460 j=0 arc=110,-85,66,1.1,16 beam=30 sh=14',
- '라 상그레':'^hold:260 splat=20,#c01c28 x=-22/thrust!:200 line=120 x=pass ghost splat=26,#c01c28/pull:110 x=pass flip;thrust!:380 line=130 x=-14 ghost flip splat=34,#c01c28 boom=22,#c01c28 sh=13',
- '숲의 화염':'^iai:300 fly=22,#ff7a2e,#ffd86a/bu!:180 arc=-80,190,66,.9,15,#ff6a2a boom=20/over:120 j=18;down!:420 j=0 arc=140,-80,70,1.1,17,#ff6a2a boom=34 spike=26,#ff7a2e sh=14',
- '사슬 채운 분노':'^wind:220 chain=70;wind:240 chain=90/leap:180 j=34;slam!:460 j=0 chain=80 crack=56 boom=26,#4a6fe0 sh=16',
- '환상의 땅':'^cast:300 ring=40 fly=22,#8fe0c8,#f0a8d8;leap:240 j=42/slam!:460 j=0 ring=70 fly=34,#8fe0c8,#f0a8d8 crack=40 sh=12',
- '천둥 치는 주먹':'^wind:280 bolt/jab!:200 bolt boom=20,#a375e6 sh=8/wind:120 bolt;upper!:420 bolt boom=30,#a375e6 arc=-95,80,54,1.1,14,#a375e6 sh=16',
- '갑판 쓸기':'^shup:240;bl:200/flat!:220 wave=70,#3f7f92 sh=8/over:120;down!:400 wave=90,#4aa3c9 sh=13',
- '던져진 것':'^bl:160 flip;bu:260 flip ring=30/throw:200 x=-14 wpn=axe,1;throw!:420 x=-14 arc=0,360,40,.8,12 boom=24,#4aa3c9 sh=13',
- '가지 뻗은 상처':'^knee:320 splat=16,#d8a92c/cast!:260 spike=40,#a457cf/hold:90;thrust!:400 line=90 spike=60,#a457cf sh=12',
- '가야만 하는 길':'^guard:240 ring=30;pull:200/thrust!:220 beam=16 x=-8/pull:140;thrust!:400 beam=30 line=110 x=6 ghost sh=12',
- '갈라진 등껍질':'^knee:320 crack=26/slam!:240 spike=44,#7a4a24/bu:120;thrust!:400 spike=64,#86b53f splat=24,#3a1c14 sh=12',
+ '오감도':'^cast:260 j=12 fly=26,#15141c,#2c3a48;cast:240 j=16 eye=30/cast!:460 j=8 beam=26 fly=30,#15141c,#4aa3c9 sh=12',
+ '표상 방출기':'^stand:200;over:320 ring=34 fly=14,#bcd0ff,#fff/down!:460 j=0 arc=110,-85,66,1.1,16 beam=30 sh=14',
+ '라 샹그레 데 산쵸':'^hold:260 splat=20,#c01c28 x=-22/thrust!:200 line=120 x=pass ghost splat=26,#c01c28/pull:110 x=pass flip;thrust!:380 line=130 x=-14 ghost flip splat=34,#c01c28 boom=22,#c01c28 sh=13',
+ '삼라염상':'^iai:300 fly=22,#ff7a2e,#ffd86a/bu!:180 arc=-80,190,66,.9,15,#ff6a2a boom=20/over:120 j=18;down!:420 j=0 arc=140,-80,70,1.1,17,#ff6a2a boom=34 spike=26,#ff7a2e sh=14',
+ '타인의 사슬':'^wind:220 chain=70;wind:240 chain=90/leap:180 j=34;slam!:460 j=0 chain=80 crack=56 boom=26,#4a6fe0 sh=16',
+ '허환경':'^cast:300 ring=40 fly=22,#8fe0c8,#f0a8d8;leap:240 j=42/slam!:460 j=0 ring=70 fly=34,#8fe0c8,#f0a8d8 crack=40 sh=12',
+ '시체자루':'^wind:280 bolt/jab!:200 bolt boom=20,#a375e6 sh=8/wind:120 bolt;upper!:420 bolt boom=30,#a375e6 arc=-95,80,54,1.1,14,#a375e6 sh=16',
+ '작살박이':'^shup:240;bl:200/flat!:220 wave=70,#3f7f92 sh=8/over:120;down!:400 wave=90,#4aa3c9 sh=13',
+ '던져지는 것':'^bl:160 flip;bu:260 flip ring=30/throw:200 x=-14 wpn=axe,1;throw!:420 x=-14 arc=0,360,40,.8,12 boom=24,#4aa3c9 sh=13',
+ '지식나무의 가지':'^knee:320 splat=16,#d8a92c/cast!:260 spike=40,#a457cf/hold:90;thrust!:400 line=90 spike=60,#a457cf sh=12',
+ '토 파토스 마토스':'^guard:240 ring=30;pull:200/thrust!:220 beam=16 x=-8/pull:140;thrust!:400 beam=30 line=110 x=6 ghost sh=12',
+ '어느날 갑자기':'^knee:320 crack=26/slam!:240 spike=44,#7a4a24/bu:120;thrust!:400 spike=64,#86b53f splat=24,#3a1c14 sh=12',
  '열네 번째 침':'^stand:220 ring=26;cast:300 ring=46 fly=18,#e23b2f,#ffe0b0/thrust!:220 cut=30,60 line=80 x=pass ghost/stand:200 flip;cast!:440 flip ring=64 cut=-35,70 cut=35,70 boom=26,1 sh=14',
  /* 뇌횡: 호표탄을 터뜨리며 여섯 번. 매번 폭발이 박도를 밀어 준다 */
  '이연참':'^bu:130/down!:150 arc=130,-80,58,1,11,#ff8a3a/bl:60;rise!:210 arc=-80,90,58,1,11,#ff8a3a boom=18',
@@ -189,15 +189,17 @@ const Mv={
    else{const a=L[sk.t]||L.slash,big=n<2||sk.b+sk.c*sk.p>=15||n>=3;segs=Array.from({length:n},(_,i)=>i==n-1&&big?L.fin[h%L.fin.length]:a[(h+i)%a.length])}
    const st=(sk.fx||[]).map(f=>f.replace(/[@*?!]/g,'').split(':')[1]).find(k=>MVS[k]),em=st&&MVS[st];segs=segs.map(s=>em&&!s.includes(em.split('=')[0])?s.replace(/(!:\d+)(?!.*!:)/,'$1 '+em):s);
    o={pre:[],c:segs.map(s=>this.parse(s).c[0]),far}}
+  /* 안무가 코인보다 길면 남는 동작을 마지막 코인에 이어 붙인다 */
+  if(mv&&n>0&&o.c.length>n)o={...o,c:[...o.c.slice(0,n-1),o.c.slice(n-1).flat()]};
   const c=Array.from({length:n},(_,i)=>i==n-1?o.c[o.c.length-1]:o.c.length>1?o.c[i%(o.c.length-1)]:o.c[0]);return{pre:o.pre,c,far:o.far}},
  poses(u,l){const s=new Set();if(l.art)return['wind','hit'];for(const k of[...(u.sk||[]),...(u.ego?[u.ego]:[])]){const m=this.of(u,k,k.c,l);for(const f of[...m.pre,...m.c.flat()])s.add(f.p)}return[...s].map(p=>p=='flat'?'hit':p)},
  /* 미리 그려 두어 첫 동작이 끊기지 않게 한다 */
  warm(list){clearTimeout(this.wt);const q=list.flatMap(([u,l])=>this.poses(u,l).map(p=>[l,p]));const go=()=>{const e=performance.now()+9;while(q.length&&performance.now()<e){const[l,p]=q.shift();Px.get(l,p)}if(q.length)this.wt=setTimeout(go,16)};this.wt=setTimeout(go,60)},
  start(st,q,z,u,sk,n){const l=q.l,dir=z.tx>=q.tx?1:-1,m=this.of(u,sk,n,l),d=(l.art?56:(REACH[l.w]||40)*(l.z||1))+(z.l.art?26:0)-(l.art&&z.l.art?10:0);return{st,q,z,u,sk,n,dir,f:l.art?q.f:dir,ax:z.tx-dir*d,ay:z.ty+1,d,far:m.far,m,col:SIN[sk.sin][1]}},
- async run(o,frames,hit,nap){const{q,z,st,dir}=o;let done=0;for(const f of frames){if(!f.ms&&!f.hit)continue;q.pose=f.p=='flat'?'hit':f.p;let flip=0,flag={};
+ async run(o,frames,hit,nap){const{q,z,st,dir}=o;let done=0;const lh=frames.map(f=>f.hit).lastIndexOf(true);for(const f of frames){if(!f.ms&&!f.hit)continue;q.pose=f.p=='flat'?'hit':f.p;let flip=0,flag={};
    for(const[k,v]of f.op){if(k=='x'){const base=o.far?q.hx+dir*8:o.ax,p=v[0]=='pass'?o.ax+dir*(o.d+30):v[0]=='near'?o.ax:base+dir*+v[0];q.tx=clamp(p,12,st.W-12);if(v[0]=='near')o.far=0}else if(k=='j')q.tj=calm?0:+v[0];else if(k=='flip')flip=1;else if(k=='sh'){if(f.hit)flag.sh=+v[0]}}
    q.f=o.f*(flip?-1:1);const face=q.l.art?dir:q.f;
-   const go=()=>this.ops(o,f,face);if(f.hit){go();if(!done){done=1;hit()}else st.spark(z.x,z.y-34,o.col);if(flag.sh&&!calm)st.sh=Math.max(st.sh,flag.sh)}else go();
+   const go=()=>this.ops(o,f,face);if(f.hit){go();if(!done&&f===frames[lh]){done=1;hit()}else st.spark(z.x,z.y-34,o.col);if(flag.sh&&!calm)st.sh=Math.max(st.sh,flag.sh)}else go();
    await nap(f.ms)}if(!done)hit()},
  ops(o,f,face){const{q,z,st}=o,sz=q.l.art?1.25:(q.l.z||1)*(q.z||1),y=q.y-(q.tj||0),cx=q.x+(q.tx-q.x)*.7+face*6,cy=y-(q.l.art?58:36)*sz,tx=z.x,ty=z.y-(z.l.art?56:36),C_=(v,i)=>{const c=v.slice(i).map(s=>s=='1'?o.col:s).filter(s=>s[0]=='#');return c.length>1?c:c[0]};
   for(const[k,v]of f.op){const N=(i,d)=>v[i]!==undefined&&v[i][0]!='#'&&!isNaN(v[i])?+v[i]:d;
