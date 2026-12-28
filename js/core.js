@@ -25,7 +25,8 @@ C.crew=G=>Object.keys(SINNER).reduce((s,k)=>s+(G.trust[k]||0),0);
 C.domi=G=>[...G.on].sort((a,b)=>C.shardEro(b)-C.shardEro(a))[0];
 C.need=lv=>Math.round(34+lv*16+lv*lv*2.2);
 C.addExp=(G,n)=>{let up=0;G.exp+=n;while(G.exp>=C.need(G.lv)&&G.lv<20){G.exp-=C.need(G.lv);G.lv++;up++}return up};
-C.josa=(n,a,b)=>{const c=n.charCodeAt(n.length-1)-44032;const has=c>=0&&c<11172?c%28>0:/[lmnr0136-8]$/i.test(n);return n+(has?a:b)};
+/* 이름 뒤에 괄호가 붙으면 괄호 앞 글자로 조사를 고른다. ‘으로/로’는 ㄹ 받침을 모음처럼 다룬다 */
+C.josa=(n,a,b)=>{const m=n.replace(/\s*\([^)]*\)$/,'')||n,c=m.charCodeAt(m.length-1)-44032;const has=c>=0&&c<11172?c%28>0&&!(/으로$/.test(a)&&c%28==8):/[lmnr0136-8]$/i.test(m);return n+(has?a:b)};
 C.text=(G,x)=>{const d=C.domi(G),n=G.name||'나';return x.replace(/\$은/g,C.josa(n,'은','는')).replace(/\$이/g,C.josa(n,'이','가')).replace(/\$을/g,C.josa(n,'을','를')).replace(/\$과/g,C.josa(n,'과','와')).replace(/\$아/g,C.josa(n,'아','야')).replace(/\$N/g,n).replace(/\$D/g,(G.last||{}).day||1).replace(/\$K/g,((G.last||{}).fell&&FOE[G.last.fell]||{n:'이름 모를 것'}).n).replace(/\$V/g,d?SHARD[d.id].voice.replace(/\.$/,''):'비켜').replace(/\$L/g,d?SHARD[d.id].life:'살아 본 적 없는 나')};
 C.val=(G,k)=>k.startsWith('p.')?G.past&&G.past[k.slice(2)]?1:0:k=='loop'?G.loop:k.startsWith('done_')?G.done[k.slice(5)]=='done'?1:0:k.startsWith('arc_')?G.arc==k.slice(4)?1:0:k.startsWith('with_')?G.party.includes(k.slice(5))?1:0:k=='ero'?C.ero(G):k=='crew'?C.crew(G):k=='sus'?G.sus:k=='pain'?G.pain:k=='lv'?G.lv:k=='day'||k=='cred'||k=='dev'?G[k]:k=='ours'?C.ours(G):k=='herm'?C.owned(G,'hermann'):k=='allies'?C.allies(G).length:k.startsWith('cnt.')?G.cnt[k.slice(4)]||0:PPL[k]?(C.up(G,k)?1:0):k.startsWith('hurt_')?(C.hurtNow(G,k.slice(5))?1:0):k.startsWith('trust.')?G.trust[k.slice(6)]||0:k.startsWith('cd.')?(G.cd||{})[k.slice(3)]?1:0:k.startsWith('camp_')?C.camp(G)==k.slice(5)?1:0:k.startsWith('voice_')?C.voice(G)==k.slice(6)?1:0:k.startsWith('as_')?C.seatOn(G)=='s_'+k.slice(3)?1:0:G.flags[k]?1:0;
 C.test=(G,c)=>!c||c.split('&').every(p=>{const m=p.match(/^([\w.]+)(>=|<)(\d+)$/);if(m){const v=C.val(G,m[1]);return m[2]=='<'?v<+m[3]:v>=+m[3]}return p[0]=='!'?!C.val(G,p.slice(1)):!!C.val(G,p)});
@@ -127,7 +128,7 @@ C.wearSp=f=>Math.round((SEAT[f]?SRANK[SEAT[f].t][3]:C.PAIN)*1.5);
 /* 한 번 열린 조건은 다시 닫히지 않는다. 새로 열린 소속을 돌려준다 */
 C.home=G=>{if(G.fac!='lcb'){if(MIRROR[G.fac]){G.open=G.open||[];if(!G.open.includes(G.fac))G.open.push(G.fac)}G.fac='lcb'}return G};
 C.unlock=G=>{G.open=G.open||[];const l=Object.keys(MIRROR).filter(f=>!G.open.includes(f)&&C.req(G,f).ok);G.open.push(...l);const w=l.filter(f=>SEAT[f]);if(w.length)G.nseat=[...(G.nseat||[]),...w];return l};
-C.seatLines=(G,f)=>{const s=SEAT[f],w=s.re[0],n={dante:'단테',vergil:'베르길리우스',charon:'카론'}[w]||SINNER[w].n;return['!bus',`단테의 시계는 멎어 있었다. 창문 속의 내가 먼저 자세를 바꾸었고, 몸이 조금 늦게 따라갔다. ${FACTION[f].n}. 거기서는 내가 그 자리에 앉아 있었다.`,`거울 속의 나| ${s.say}`,`${n}| ${s.re[1]}`].map(C_line)};
+C.seatLines=(G,f)=>{const s=SEAT[f],w=s.re[0],n={dante:'단테',vergil:'베르길리우스',charon:'카론'}[w]||SINNER[w].n;return['!bus',`단테의 시계는 멎어 있었다. 창문 속의 내가 먼저 자세를 바꾸었고, 몸이 조금 늦게 따라갔다. 저쪽 세계의 나는 ${C.josa(FACTION[f].n,'이었','였')}다.`,`거울 속의 나| ${s.say}`,`${n}| ${s.re[1]}`].map(C_line)};
 for(const f in SEAT)C.scenes.o['sx_'+f]=C.seatLines(null,f);
 /* 처음으로 혼자 인격을 바꾼 날 */
 C.scenes.o.selfwear=['!bus','버스의 창문에 다른 옷을 입은 내가 비쳤다. 손을 뻗자 저쪽도 손을 뻗었다. 눈을 한 번 감았다 뜨니 그 옷을 내가 입고 있었다.','단테의 시계는 움직이지 않았다.','단테| 〈잠깐. 나는 아무것도 안 했는데?〉','파우스트| 관리자의 시계를 거치지 않은 인격 교체입니다. 파우스트가 아는 기록에는 없는 일이에요.','베르길리우스| 수감자가 무엇을 입을지는 관리자가 정한다. 적어도 너를 뺀 열두 명은 그렇지.','관자놀이가 지끈거렸다. 단테가 아파해야 할 몫을 내가 치르는 모양이었다.','나는 까닭을 알 것 같았지만 말하지 않았다. 나는 처음부터 남의 몸에 들어와 앉은 사람이다. 한 번 해 본 일은 두 번째가 쉽다.','베르길리우스| 네가 골라 입었으니, 벗는 것도 네 몫이다.','=이제 단테에게 묻지 않고 내 인격을 바꿀 수 있다. 값은 내 정신력으로 치른다.'].map(C_line);
@@ -184,7 +185,7 @@ C.settle=(G,B,node)=>{const r={exp:0,shards:[],deeds:[],dead:0,up:0,pain:0},pn=B
  const key=C.key(node),hid=HID[key],found=!!(B.tk&&hid&&!(G.hid||{})[key]&&hid.c(B,B.tk,B.g&&B.g.u,G)),deed=(k,n,e)=>{if((G.deeds=G.deeds||{})[k])return;G.deeds[k]=1;r.exp+=e;r.deeds.push([n,e])};
  for(const id of node.foes){const f=FOE[id],x=f.boss?75+node.lv*6:12+node.lv*2;r.exp+=Math.round(x*(f.xp||1)*(nw[id]?C.NEW:C.OLD));if(f.shard&&E.rng()<(node.vr&&f.boss?1:f.drop)&&!(found&&id==key)){const g=node.vr&&f.boss?2:1;r.shards.push({id:f.shard,...C.gain(G,f.shard,g)})}}
  if(found){(G.hid=G.hid||{})[key]=1;r.hid=key;if(FOE[key].shard)r.shards.push({id:FOE[key].shard,...C.gain(G,FOE[key].shard,2)})}
- if(B.tk&&FOE[key].boss){if(B.peace)deed('say_'+key,'말로 끝냄',15+node.lv*2);else if(!pn.length)deed('all_'+key,'아무도 쓰러지지 않음',10+node.lv*2);if(B.o.cap==1)deed('solo_'+key,'혼자 이김',20+node.lv*2)}
+ if(B.tk&&FOE[key].boss){if(B.peace)deed('say_'+key,'설득으로 끝냄',15+node.lv*2);else if(!pn.length)deed('all_'+key,'아무도 쓰러지지 않음',10+node.lv*2);if(B.o.cap==1)deed('solo_'+key,'혼자 이김',20+node.lv*2)}
  C.stainAdd(G,node.t=='bt'?2:6);C.merit(G,node,{peace:B.peace});if(B.w&&B.w.on&&B.over>0)deed('awk_'+key,'본모습과 맞섬',25+B.w.t*15);if(B.hard)r.exp=Math.round(r.exp*1.3);
  if(node.t=='boss'){if(!node.foes.some(x=>FOE[x].boss))r.exp+=30+node.lv*3;for(const u of B.al)if(SINNER[u.id])G.trust[u.id]=Math.min(10,(G.trust[u.id]||0)+1)}
  r.up=C.addExp(G,r.exp);return r};

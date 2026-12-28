@@ -2,20 +2,20 @@
 Object.assign(SHARD,{soda:{n:'꿰맨 헝겊의 파편',life:'재료라고 불리다가 칼을 쥐게 된 나',sin:'glut',ero:10,p:P('시식',{},['kill:@heal:6']),t:0,sk:S('재료 다듬기','glut','slash',4,3,3,'hit:bleed:1:1'),voice:'버릴 데가 없다는 거예요. 전부 재료라는 거예요.'}});
 Object.assign(FOE,{souschef:{n:'수셰프',hp:300,spd:[3,6],res:[.75,1.25,1],sr:{gloom:1.5,glut:.5},slots:2,boss:1,nosp:1,look:'souschef',shard:'soda',death:'d_field',drop:1,
  sk:[S('재료를 얻는 거예요','glut','slash',5,2,4,'hit:bleed:2:1'),S('큼직하게 써는 거예요','glut','slash',5,3,3,'last:bleed:2:2'),S('제 시그니쳐인 거예요','glut','slash',7,2,7,'hit:bleed:3:1')],pat:[[0,1],[1,0],[2,0]],
- phase:{at:.6,msg:'“톡 쏘는 맛이 빠지고 있다는 거예요…!” 수셰프가 땋은 머리로 천장의 고기 걸이를 휘감았다',pat:[[1,0],[2,1],[0,1]]}}});
+ phase:{at:.6,msg:'“톡 쏘는 맛이 빠지고 있다는 거예요…!” 수셰프가 땋은 머리로 천장의 고기 걸이를 휘감았다.',pat:[[1,0],[2,1],[0,1]]}}});
 {const say=Hp_.say,def=Hp_.def,live=Hp_.live,can=Hp_.can;
 /* 배고픔을 두 번까지는 참게 두고, 세 번째에는 한 조각 내준다 */
-GIM.souschef={n:'오늘의 재료',r:'수셰프는 매 턴 한 사람을 재료로 점찍는다. 점찍힌 사람이 수비하면 칼이 빗나가 그 턴 수셰프가 취약해지지만, 배고픔이 한 칸 찬다. 배고픔이 세 칸이 되면 아무나 닥치는 대로 썬다(전원 체력 13%). 점찍힌 사람이 공격하면 한 조각 베이고(체력 9%) 배고픔이 사라진다. 두 번 막고 한 번은 내어 줘라.',
+GIM.souschef={n:'오늘의 재료',r:'수셰프는 매 턴 한 사람을 재료로 점찍는다. 점찍힌 사람이 수비하면 칼이 빗나가 그 턴 수셰프가 취약해지지만, 배고픔이 한 칸 찬다. 배고픔이 세 칸이 되면 아무나 닥치는 대로 썬다(전원 체력 13%). 점찍힌 사람이 공격하면 한 조각 베이고(체력 9%) 배고픔이 사라진다. 두 번은 막고, 세 번째에는 일부러 공격해 배고픔을 풀어 주는 것이 좋다.',
  start(B,b,s){s.h=s.h||0;const l=can(B).filter(u=>!u.dan),g=l.find(u=>u.id=='gregor');s.t=l.length?(g&&Math.random()<.4?g:pick(l)):null},
  miss:(B,s)=>!s.t||!alive(s.t)||Hp_.isDef(B,s.t)||def(B).some(u=>u.id=='gregor'),
  plan(B,b,s){if(!s.t)return;s.m=this.miss(B,s);if(s.m){s.pk=B.turn;Hp_.open(B,b,4);say(B,`${C.josa(s.t.n,'을','를')} 썰지 못했다. 수셰프 취약 4`)}},
  end(B,b,s){if(!alive(b))return;if(b.hp<=b.max*.3&&!B.dt.dead){B.over=1;B.ran=1;say(B,'“그만하는 거예요! 아프다는 거예요!” 수셰프가 칼을 떨어뜨리고 정육점 쪽으로 달아났다');return}
-  if(!s.t)return;if(s.m){s.h++;if(s.h>=3){s.h=0;s.r3=1;say(B,'“배고프다는 거예요…!” 수셰프가 닥치는 대로 썰었다',1);for(const u of live(B))Hp_.pct(B,u,13)}}else{s.h=0;say(B,`${s.t.n}에게서 한 조각을 얻었다. 배고픔이 가셨다`,1);Hp_.pct(B,s.t,9)}},
- now(B,b,s){if(!s.t)return{x:'재료를 고르는 중이다',ok:null,v:.5};const m=this.miss(B,s),ok=s.h>=2?!m:m;return{x:`오늘의 재료: ${s.t.n} · 배고픔 ${s.h}/3`,ok,v:+ok,g:[s.h,3]}},
+  if(!s.t)return;if(s.m){s.h++;if(s.h>=3){s.h=0;s.r3=1;say(B,'“배고프다는 거예요…!” 수셰프가 닥치는 대로 썰었다',1);for(const u of live(B))Hp_.pct(B,u,13)}}else{s.h=0;say(B,`수셰프가 ${C.josa(s.t.n,'을','를')} 한 조각 베었다. 체력 -9%, 배고픔이 가셨다`,1);Hp_.pct(B,s.t,9)}},
+ now(B,b,s){if(!s.t)return{x:'이번 턴은 재료를 고르는 중이다',ok:null,v:.5};const m=this.miss(B,s),ok=s.h>=2?!m:m;return{x:`${s.h>=2?`이번에는 ${C.josa(s.t.n,'이','가')} 공격해서 배고픔을 풀어 주어야 한다`:`수셰프가 ${C.josa(s.t.n,'을','를')} 노린다. ${C.josa(s.t.n,'이','가')} 수비해야 한다`} · 배고픔 ${s.h}/3`,ok,v:+ok,g:[s.h,3]}},
  mark:(B,s,u)=>s.t===u?'재료':''};
 RX.souschef={who:'gregor',n:'벌레벌레한 냄새',r:'그레고르가 수비하면 수셰프는 누구를 점찍었든 그 팔만 쫓아간다. 점찍힌 사람이 수비한 것으로 친다.'};
 PC.souschef={who:'gregor',n:'버릴 수 없는 것',need:3,t:'수셰프가 헛칼질을 한 다음 턴',c:(B,b,s)=>s.pk==B.turn-1,L:['“이 팔? 나도 싫어해. 매일 떼어 내고 싶었어.” 그레고르의 말에 수셰프가 고개를 갸웃했다.','“그럼 주면 되는 거예요! 왜 안 주는 거예요?” 그레고르가 담배를 물려다 말았다. “싫어도 못 버리는 게 있거든.”','수셰프가 제 소매의 노란 헝겊을 만졌다. 꿰맨 자리였다. “…이건 나도 못 버린다는 거예요.”']};
-HID.souschef={h:'배고픈 요리사는 간을 보지 않는다.',t:'한 번도 배고픔을 세 칸까지 채우지 않고, 그레고르가 쓰러지지 않은 채 이긴다',c:(B,k)=>!B.g.s.r3&&(!B.al.some(u=>u.id=='gregor')||HK.up('gregor')(B,k))};
+HID.souschef={h:'수셰프는 배가 고프면 그레고르부터 썬다. 배고프게 두지 마라.',t:'한 번도 배고픔을 세 칸까지 채우지 않고, 그레고르가 쓰러지지 않은 채 이긴다',c:(B,k)=>!B.g.s.r3&&(!B.al.some(u=>u.id=='gregor')||HK.up('gregor')(B,k))};
 E.W.souschef=55}
 FIELD['sisyphe.souschef']={cap:4,must:['gregor'],why:'한 층에 죄인은 넷까지다. 수셰프가 그레고르의 팔을 놓지 않아서, 한 자리는 이미 정해졌다.'};
 STORY.push(`
@@ -86,14 +86,16 @@ STORY.push(`
 !food
 수셰프| 이건 서비스인 거예요. 시즌 막바지라 톡 쏘는 게 덜하지만 맛있다는 거예요.
 소다는 마시는 사람이 제일 잊지 못하는 음식의 맛이 난다고 했다.
-그레고르| 허. …이 맛을 여기서 어떻게 알았대. 그레고르는 무슨 맛인지는 말하지 않았다.
+그레고르| 허. …이 맛을 여기서 어떻게 알았대.
+그레고르는 무슨 맛인지는 말하지 않았다.
 뫼르소는 컵을 받지 않았다.
 뫼르소| 비슷한 맛은 날 것이다. 그러나 그 맛은 아니다.
 ?? 그레고르에게 한 모금 얻어 마신다. 아무 맛도 나지 않는다 {z7_sip,ero-4,trust.gregor+1}
 ?? 뫼르소의 몫을 버리지 않고 뚜껑을 덮어 둔다 {z7_lid,trust.meur+2}
 ?? 셔터가 닫히기 전에 부셰에게 잘 마셨다고 인사한다 {z7_bye,cred+3}
-[z7_sip] 내가 잊지 못하는 음식은 이 도시에 없는 모양이었다. 그레고르가 컵을 다시 가져가며 아무것도 묻지 않았다.
-[z7_lid] 뫼르소| …나중에 버려도 되겠나. 그렇게 묻고 나서, 컵을 끝까지 들고 갔다.
+[z7_sip] 내가 잊지 못하는 음식은 다른 세상에 있어서 이 소다도 모르는 모양이었다. 그레고르가 컵을 다시 가져가며 아무것도 묻지 않았다.
+[z7_lid] 뫼르소| …나중에 버려도 되겠나.
+[z7_lid] 뫼르소는 그렇게 묻고 나서, 컵을 끝까지 들고 갔다.
 [z7_bye] 부셰| 인사하는 손님은 오랜만이군. 내려가는 계단은 달팽이 껍질을 따라가면 나온다.
 {sp+4}
 `);

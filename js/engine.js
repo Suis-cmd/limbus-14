@@ -80,13 +80,13 @@ E.start=B=>{B.turn++;B.read=0;B.slip=0;B.slots=[];B.act={};
 
 /* ===== 단테와 되감기 =====
    단테가 살아 있는 한 쓰러진 수감자는 돌아온다. 괴롭게 죽을수록 되감는 데 오래 걸리고, 그 고통은 단테의 체력을 깎는다 */
-E.AG=['','짧은 죽음','괴로운 죽음','끔찍한 죽음'];
+E.AG=['','고통이 짧은 죽음','괴로운 죽음','끔찍한 죽음'];
 E.DW=.3; /* 적이 단테를 노릴 확률의 무게. 수감자는 1 */
 E.aim=l=>{const w=l.map(u=>u.dan?E.DW:1),t=w.reduce((a,b)=>a+b,0);let x=E.rng()*t;for(let i=0;i<l.length;i++)if((x-=w[i])<0)return l[i];return l[l.length-1]};
 /* 단테를 노리는 기술은 누구든 속도와 상관없이 대신 받아칠 수 있다 */
 E.reach=(u,s)=>s.t===u||!!s.t.dan||u.cs>s.spd;
 /* 수비한 사람은 단테 앞을 막아선다 */
-E.cover=B=>{if(!B.dt||B.dt.dead)return;const g=B.al.filter(u=>canAct(u)&&B.act[u.uid]&&B.act[u.uid].kind=='def'&&!u.eat);if(!g.length)return;let n=0;for(const s of B.slots)if(s.t===B.dt){s.t=g[n++%g.length];s.cv=1}if(n)E.log(B,{k:'txt',u:g[0].uid,x:'단테를 막아선다'})};
+E.cover=B=>{if(!B.dt||B.dt.dead)return;const g=B.al.filter(u=>canAct(u)&&B.act[u.uid]&&B.act[u.uid].kind=='def'&&!u.eat);if(!g.length)return;let n=0;for(const s of B.slots)if(s.t===B.dt){s.t=g[n++%g.length];s.cv=1}if(n)E.log(B,{k:'txt',u:g[0].uid,x:'단테 앞을 막는다'})};
 E.agony=(B,u,o)=>{if(u.side||u.dan||!B)return;const pct=u.hd/u.max;let g=1;if(o.pure||u.st.bleed||u.st.burn)g++;if(u.stag||pct>=.6)g++;u.ag=Math.min(3,g);u.hd=0;u.wait=u.ag+Math.min(2,Math.floor(B.ache/4))+(B.pow0>=60?1:0);u.wait0=u.wait;B.ache+=u.ag;B.pains.push(u.ag);u.cnt=(u.cnt||0)+1};
 /* 단테는 한 번에 한 사람씩 되감는다. 부탁받은 사람(B.first)이 먼저고, 전부 쓰러지면 두 배로 서두른다 */
 E.queue=B=>B.al.filter(u=>u.dead&&!u.dan&&u.wait>0).sort((a,b)=>(b.uid==B.first)-(a.uid==B.first)||a.wait-b.wait||a.uid-b.uid);
@@ -124,7 +124,7 @@ E.resoBonus=(r,s)=>({dmg:Math.max(0,(r.n[s]||0)-1)*.1,pow:Math.max(0,(r.run[s]||
 E.tgtUnit=(B,a)=>a.tgt===undefined?null:typeof a.tgt=='string'?B.en.find(e=>'u'+e.uid==a.tgt):(B.slots.find(s=>s.id===a.tgt)||{}).u;
 E.preview=(B,u)=>{const a=B.act[u.uid];if(!a||E.idle(a))return null;const s=E.pairs(B)[u.uid],sk=E.skOf(u,a.kind),t=E.tgtUnit(B,a);if(!s)return{t,dmg:E.expDmg(B,sk,u,t)};
  const r=E.resoBonus(E.reso(B),sk.sin);return{t,s,win:E.winP(E.stat(B,sk,u,s.u,{clash:1,res:r.pow}),E.stat(B,s.sk,s.u,u,{clash:1})),dmg:E.expDmg(B,sk,u,t)}};
-const SAY={n:'말을 건다',sin:'pride',t:'blunt',b:0,c:1,p:0,fx:[],say:1};
+const SAY={n:'설득',sin:'pride',t:'blunt',b:0,c:1,p:0,fx:[],say:1};
 /* 공격하지 않는 행동: 수비와 말하기 */
 E.idle=a=>a.kind=='def'||a.kind=='say';
 E.set=(B,u,kind,tgt)=>{B.act[u.uid]={kind,tgt,ord:++B.ord}};

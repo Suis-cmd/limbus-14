@@ -3,7 +3,7 @@
 {const S2=(n,hp,look,shard,res,sr,sk,pat,o)=>({n,hp,spd:[3,6],res,sr,slots:2,boss:1,look,shard,sk,pat,death:'d_field',drop:1,...o}),mob=(n,hp,look,shard,res,sr,sk,o)=>({n,hp,spd:[3,6],res,sr,slots:1,look,shard,drop:.25,sk,pat:[[0,1]],...o});
 Object.assign(FOE,{
  hen:mob('닭도리',46,'hen','oil',[1.25,1,1],{gloom:1.5},[S('쪼기','wrath','pierce',3,2,3),S('푸드덕','glut','blunt',3,2,4)]),
- krab:mob('크랲게',62,'krab','shell',[.75,1,1.25],{envy:1.5},[S('고철 집게','glut','slash',4,2,4,'hit:bleed:1:1'),S('옆걸음','sloth','blunt',4,1,7)]),
+ krab:mob('크랲게',62,'krab','shell',[.75,1,1.25],{envy:1.5},[S('고철 집게','glut','slash',4,2,4,'hit:bleed:1:1'),S('옆걸음 들이받기','sloth','blunt',4,1,7)]),
  gnome:mob('초록 노움',58,'gnome','gift',[1,1.25,1],{pride:1.5},[S('포장 가위','lust','slash',4,2,4),S('리본 묶기','sloth','blunt',4,2,3,'last:para:1')]),
  kuro:mob('흑운회 조직원',84,'kuro','ledger',[1,1.25,.75],{wrath:1.5},[S('쓰러뜨리기','pride','slash',4,2,5),S('구름 베기','lust','slash',4,3,3,'hit:bleed:1:1')]),
  blade:mob('검계 살수',80,'blade','poem',[.75,1.25,1],{lust:1.5},[S('발검','pride','slash',4,2,5,'use:@poise:2:1'),S('도약','pride','slash',5,1,9)]),
@@ -16,27 +16,27 @@ Object.assign(FOE,{
 const say=Hp_.say,frag=Hp_.frag,att=Hp_.att,def=Hp_.def,can=Hp_.can,live=Hp_.live,pairs=Hp_.pairs;
 Object.assign(FOE.crab,{n:'킹크랲게',sk:[S('큰 집게','glut','slash',5,2,5,'hit:bleed:2:1'),S('고철 산탄','envy','blunt',4,3,3,'hit:rupture:1:1'),S('컨테이너 내려찍기','sloth','blunt',7,2,6,'hit:bind:1')]});
 Object.assign(FOE.kimsat,{sk:[S('발검','pride','slash',5,2,4,'use:@poise:2:2'),S('살을 내주고','gloom','slash',5,3,3,'use:@poise:2:1'),S('뼈를 끊는다','gloom','slash',7,2,7,'if:@poise:4:3')]});
-Object.assign(FOE.hohen,{sk:[S('관찰 기록','sloth','slash',5,2,4),S('움켜쥔 붉은 손','envy','pierce',5,3,3,'hit:rupture:1:1'),S('마지막 한 자리','sloth','blunt',7,2,6,'hit:rupture:3:1')]});
+Object.assign(FOE.hohen,{sk:[S('관찰 기록','sloth','slash',5,2,4),S('움켜쥔 붉은 손','envy','pierce',5,3,3,'hit:rupture:1:1'),S('실험 종료','sloth','blunt',7,2,6,'hit:rupture:3:1')]});
 FOE.chicken.sk[2].n='지옥의 양념';
 Object.assign(SHARD.poem,{n:'부서진 삿갓의 파편',life:'지켜야 할 집 마당에 늦게 도착한 나',voice:'흠 없는 몸은 도망친 몸이다.'});SHARD.poem.sk.n='뼈를 끊는다';
 Object.assign(SHARD.dose,{n:'오 분의 파편',life:'마지막 한 자리에 앉은 나',voice:'다음 탈출 포트는 오 분 뒤에 온다고 했다.'});SHARD.dose.sk.n='움켜쥔 붉은 손';SHARD.dose.p.n='대조군';
 Object.assign(SHARD.velvet,{life:'퍼레이드가 끝나고도 역할을 벗지 못한 나'});
 Object.assign(GIM,{
-kimsat:{n:'살을 주고 뼈를 벤다',r:'김삿갓은 막지 않는다. 턴마다 그를 가장 아프게 벤 사람을 기억했다가, 다음 턴 그 사람의 뼈를 노린다(위력 +4). 그 턴에 표적이 수비하거나 <b>다른 사람이</b> 김삿갓의 칼에 합을 걸어 주면 칼이 뼈에 닿지 못해 취약해진다. 혼자 받아치면 뼈를 내준다.',
- start(B,b,s){const m=Object.entries(s.h||{}).sort((a,c)=>c[1]-a[1])[0];s.t=m?B.al.find(u=>u.uid==m[0]&&alive(u))||null:null;s.h={};if(s.t){for(const x of B.slots)if(x.u===b)x.t=s.t;E.buff(b,'pow',4,1);B.msg=`김삿갓의 푸른 눈이 ${s.t.n}에게 머물렀다. 살은 이미 내주었다.`}},
+kimsat:{n:'살을 주고 뼈를 벤다',r:'김삿갓은 막지 않는다. 이번 턴에 자기를 가장 아프게 때린 사람을 기억했다가, 다음 턴에 그 사람만 노린다(위력 +4). 노려진 사람이 수비하거나 다른 사람이 김삿갓에게 합을 걸면 막아 내서 김삿갓이 취약해진다. 노려진 사람이 혼자 합을 걸면 통하지 않는다.',
+ start(B,b,s){const m=Object.entries(s.h||{}).sort((a,c)=>c[1]-a[1])[0];s.t=m?B.al.find(u=>u.uid==m[0]&&alive(u))||null:null;s.h={};if(s.t){for(const x of B.slots)if(x.u===b)x.t=s.t;E.buff(b,'pow',4,1);B.msg=`김삿갓이 자기를 가장 아프게 벤 ${C.josa(s.t.n,'을','를')} 노려보았다.`}},
  hit(B,b,s,a,v,k,d){if(v===b&&!a.side)s.h[a.uid]=(s.h[a.uid]||0)+d},
  ok(B,b,s){if(!s.t)return null;if(!canAct(s.t)||Hp_.isDef(B,s.t))return true;const p=E.pairs(B);return pairs(B,b).some(x=>x.u&&x.u!==s.t)||def(B).some(u=>u.id=='sinclair')},
- plan(B,b,s){if(s.t&&this.ok(B,b,s)){s.pk=B.turn;Hp_.open(B,b,4);say(B,'칼이 뼈에 닿지 못했다. 김삿갓 취약 4')}},
- now(B,b,s){const ok=this.ok(B,b,s);return{x:s.t?`노리는 뼈: ${s.t.n}`:'아직 누구에게도 살을 내주지 않았다',ok,v:ok===null?.5:+ok}}},
-sancho:{n:'온 가족의 갈증',r:'신발이 벗겨지자 라만차랜드에서 죽은 권속 전부의 갈증이 한 사람에게 몰렸다. 갈증은 턴마다 2씩 차고, 수비하는 사람이 연구실의 혈액 팩을 던져 1씩 덜어 준다. 6이 되면 전원 출혈 5를 얻는다. 갈증을 3 아래로 눌러 두면 산초가 잠깐 자기 이름을 떠올려 취약해진다. 체력을 <b>60%</b>까지 깎으면 베르길리우스가 온다.',
- start(B,b,s){s.n=Math.min(6,(s.n??1)+2)},plan(B,b,s){s.n=Math.max(0,s.n-def(B).length);if(s.n<3){s.pk=B.turn;frag(B,b,3,1);say(B,'“……그대들은.” 붉은 눈이 잠깐 흐려졌다. 이번 턴 취약 3')}},
- end(B,b,s){if(!alive(b))return;if(b.hp<=b.max*.6&&!B.dt.dead){B.over=1;B.pass='“아니오, 부인. 여기 있는 누구의 어머니도 되실 필요 없습니다.” 베르길리우스가 E.G.O를 두르고 창 앞에 섰다. 그 뒤는 우리가 끼어들 싸움이 아니었다.';return}if(s.n>=6){s.n=3;for(const u of live(B))E.st(u,'bleed',5,2);say(B,'머릿속에서 수백 명이 목마르다고 했다. 전원 출혈 5',1)}},
- now(B,b,s){const e=Math.max(0,s.n-def(B).length);return{x:'가족의 갈증',ok:e<3,v:1-e/6,g:[e,6]}}}
+ plan(B,b,s){if(s.t&&this.ok(B,b,s)){s.pk=B.turn;Hp_.open(B,b,4);say(B,'김삿갓의 칼을 막아 냈다. 김삿갓 취약 4')}},
+ now(B,b,s){const ok=this.ok(B,b,s);return{x:s.t?`${C.josa(s.t.n,'이','가')} 수비하거나, 다른 사람이 김삿갓에게 합을 걸어야 한다`:'이번 턴에는 아무도 노리지 않는다. 자유롭게 공격해도 된다',ok,v:ok===null?.5:+ok}}},
+sancho:{n:'온 가족의 갈증',r:'신발이 벗겨지자 라만차랜드에서 죽은 권속 전부의 갈증이 한 사람에게 몰렸다. 갈증은 턴마다 2씩 차고, 수비하는 사람이 연구실의 혈액 팩을 던져 1씩 덜어 준다. 6이 되면 전원 출혈 5를 얻는다. 갈증을 3 아래로 누르면 산초가 잠깐 제정신으로 돌아와 취약해진다. 체력을 <b>60%</b>까지 깎으면 베르길리우스가 온다.',
+ start(B,b,s){s.n=Math.min(6,(s.n??1)+2)},plan(B,b,s){s.n=Math.max(0,s.n-def(B).length);if(s.n<3){s.pk=B.turn;frag(B,b,3,1);say(B,'“그대들은…….” 산초가 잠깐 제정신으로 돌아왔다. 이번 턴 취약 3')}},
+ end(B,b,s){if(!alive(b))return;if(b.hp<=b.max*.6&&!B.dt.dead){B.over=1;B.pass='“아니오, 부인. 여기 있는 누구의 어머니도 되실 필요 없습니다.” 베르길리우스가 E.G.O를 두르고 창 앞에 섰다. 그 뒤는 우리가 끼어들 싸움이 아니었다.';return}if(s.n>=6){s.n=3;for(const u of live(B))E.st(u,'bleed',5,2);say(B,'갈증이 가득 찼다. 산초가 미친 듯이 달려들었다. 전원 출혈 5',1)}},
+ now(B,b,s){const e=Math.max(0,s.n-def(B).length);return{x:'수비하면 갈증이 줄어든다. 3 아래로 낮춰야 한다 · 턴이 끝날 때 갈증',ok:e<3,v:1-e/6,g:[e,6]}}}
 });
-Object.assign(GIM.crab,{r:GIM.crab.r.replace(/여왕/g,'킹크랲게').replace('껍데기 속으로','등에 진 컨테이너 속으로').replace('파도째','컨테이너째')});
-Object.assign(GIM.hohen,{n:'실험군과 대조군',r:'호엔하임이 매 턴 두 사람에게 실험 조건을 배정한다. 실험군은 공격하면 위력이 4 오르지만 턴 끝에 체력 9%를 잃는다. 대조군은 아무것도 하지 않아야 한다. 수비하면 체력 12%를 되찾고, 공격하면 코인 위력이 떨어진다. 대조군이 전부 가만히 있으면 결과가 그의 가설과 어긋나 취약해진다.',
- now(B,b,s){const l=this.blue(B,s),r=this.red(B,s),ok=l.length?l.every(u=>Hp_.isDef(B,u)):null;return{x:`실험군: ${Hp_.names(r)||'없음'} · 대조군: ${Hp_.names(l)||'없음'}`,ok,v:ok?1:0}},
- plan(B,b,s){const l=this.blue(B,s);s.k=l.length>0&&l.every(u=>Hp_.isDef(B,u));for(const u of l)if(Hp_.isDef(B,u))Hp_.heal(u,12);s.x=this.red(B,s).filter(u=>!Hp_.isDef(B,u)&&u.id!='gregor').map(u=>u.uid);if(s.k){s.pk=B.turn;Hp_.open(B,b,4);say(B,'가설과 다른 결과가 나왔다. 호엔하임 취약 4')}}});
+Object.assign(GIM.crab,{r:GIM.crab.r.replace(/여왕이/g,'킹크랲게가').replace(/여왕을/g,'킹크랲게를').replace(/여왕/g,'킹크랲게').replace('껍데기 속으로','등에 진 컨테이너 속으로').replace('파도째','컨테이너째')});
+Object.assign(GIM.hohen,{n:'실험군과 대조군',r:'호엔하임이 매 턴 두 사람에게 실험 조건을 배정한다. 실험군은 공격하면 위력이 4 오르지만 턴 끝에 체력 9%를 잃는다. 대조군은 공격하지 않아야 한다. 수비하면 체력을 12% 회복하고, 공격하면 코인 위력이 떨어진다. 대조군이 전부 가만히 있으면 결과가 그의 가설과 어긋나 취약해진다.',
+ now(B,b,s){const l=this.blue(B,s),r=this.red(B,s),ok=l.length?l.every(u=>Hp_.isDef(B,u)):null;return{x:`대조군인 ${Hp_.names(l)||'사람'}: 공격하면 안 된다 · 실험군인 ${Hp_.names(r)||'사람'}: 공격하면 위력 +4, 대신 체력을 잃는다`,ok,v:ok?1:0}},
+ plan(B,b,s){const l=this.blue(B,s);s.k=l.length>0&&l.every(u=>Hp_.isDef(B,u));for(const u of l)if(Hp_.isDef(B,u))Hp_.heal(u,12);s.x=this.red(B,s).filter(u=>!Hp_.isDef(B,u)&&u.id!='gregor').map(u=>u.uid);if(s.k){s.pk=B.turn;Hp_.open(B,b,4);say(B,'대조군이 모두 가만히 있었다. 호엔하임 취약 4')}}});
 Object.assign(RX,{
  kimsat:{who:'sinclair',n:'앵두를 밀친 사람',r:'싱클레어가 수비하고 있으면, 표적이 누구든 그 칼을 대신 받는 것으로 친다.'},
  cassetti:{who:'donqui',n:'이유 모를 떨림',r:'돈키호테가 카세티를 때리면 유형과 상관없이 한 땀이 풀린다. 카세티는 이 사람 앞에서만 손을 떨고, 왜 떠는지 모른다.'},
@@ -48,15 +48,15 @@ Object.assign(RX,{
 Object.assign(PC,{
 chicken:{who:'outis',n:'어머니처럼 혼낸다',need:3,t:'바삭하게 익힌 다음 턴',c:(B,b,s)=>s.pk==B.turn-1,L:['“꼴이 그게 뭡니까! 고작 종이 한 장 탔다고 닭 머리를 뒤집어씁니까!” 오티스의 호통에 볏이 납작해졌다.','“…은봉이는 우리 어머니 이름인데.” 가게 이름을 촌스럽다고 하려던 오티스가 입을 다물었다. 료슈가 말했다. “말.실.” 말 그대로 말실수라는 뜻이다.','“혼내던 분이 드시고 싶어 하던 걸 만들면 되잖아요. 레시피 말고, 그 사람 생각을 하면서요.” 사장이 깃털을 한 움큼 뽑아냈다.']},
 santata:{who:'donqui',n:'재료의 소원',need:3,t:'상자를 제대로 돌려준 다음 턴',c:(B,b,s)=>s.pk==B.turn-1,L:['“울지 않는 가난하고 착한 이들에게 보내는 선물이라 했소? 이 상자 속의 이도 가난하고 착하였소!” 돈키호테가 곰 인형을 들어 보였다.','“크레용이란 아이는 마흔여덟 색 크레용을 받고 싶었대요. 그 소원은 목록에 적었습니까?”','“도시가 안 받아 준 건 압니다. 그래도 포장한 건 선물이 아니라 미움이잖아요.” 거인이 자루를 끌어안고 주저앉았다.']},
-kimsat:{who:'yisang',n:'S사의 말씨로',need:3,t:'칼이 뼈에 닿지 못한 다음 턴',c:(B,b,s)=>s.pk==B.turn-1,L:['“여기, 마지막으로 지키던 분의 집 마당이죠. 용진 빌딩 6층이 아니라.” 푸른 눈이 마당을 둘러보았다.','“방금 벤 사람들은 적이 아니라, 당신을 따라 고향을 떠나온 사람들입니다.” 칼끝이 내려갔다.','이상이 고향 말씨로 말했다. “벗들은 그대의 초대장이 살길인 줄 알고 따른 것이오. 원망은 산 이의 몫이니, 살아서 들으시오.”']},
+kimsat:{who:'yisang',n:'고향 말씨로 말을 건다',need:3,t:'김삿갓의 칼을 막아 낸 다음 턴',c:(B,b,s)=>s.pk==B.turn-1,L:['“여기, 마지막으로 지키던 분의 집 마당이죠. 용진 빌딩 6층이 아니라.” 푸른 눈이 마당을 둘러보았다.','“방금 벤 사람들은 적이 아니라, 당신을 따라 고향을 떠나온 사람들입니다.” 칼끝이 내려갔다.','이상이 고향 말씨로 말했다. “벗들은 그대의 초대장이 살길인 줄 알고 따른 것이오. 원망은 산 이의 몫이니, 살아서 들으시오.”']},
 timekiller:{who:'rodya',n:'지루했던 게 아니라',need:3,t:'시간을 8초 이상 아낀 다음 턴',c:(B,b,s)=>s.pk==B.turn-1,L:['“동생분이 두 시간만 남기고 다 빌려줬죠. 시험 잘 보라고.” 여러 목소리가 한꺼번에 조용해졌다.','“시험은 붙었잖아요. 동생분은 시계탑 앞에서 두 시에 만나자고 했고요. 돌려주려고 뛴 것도 압니다.”','로쟈가 도끼를 내려놓았다. “…나도 알아. 아무것도 못 바꾼 채로 시간만 간 거. 근데 남의 시간을 뜯어도, 그 애 하루는 안 돌아와.”']},
 cassetti:{who:'faust',n:'숫자를 세던 버릇',need:3,t:'가면이 떨어져 있을 때',c:(B,b,s)=>!s.n,L:['“손님 수를 왜 셉니까? ‘예, 셉니다, 잊지 않고 셉니다.’ 누구한테 하던 대답이죠?” 카세티가 손가락을 접다 멈췄다.','파우스트가 말했다. “당신은 왕자가 아니라, 퍼레이드에서 왕자 역을 맡은 여섯 번째 권속입니다. 저는… 이번에는 추측이 아닙니다.”','“가면은 이발사가 꿰매 준 거고, 배고픈 건 이백 년 됐고요. 왕국은 하나도 없습니다.” 그가 핏자국 난 의자에서 내려왔다.']},
 hohen:{who:'heath',n:'가능성',need:3,t:'대조군이 가만히 있던 다음 턴',c:(B,b,s)=>s.pk==B.turn-1,L:['“‘누구의 목숨이 더 값진가.’ 그 연설, 하신 적 없잖아요. 나중에 지어낸 거죠.” 눈동자 하나가 흔들렸다.','“마지막 한 자리에 당신을 밀어 넣은 건 요한입니다. 오른팔이 하는 일이 그런 거라고 했고요.” 붉은 손들이 느슨해졌다.','히스클리프가 안경을 고쳐 쓰는 시늉을 했다. “야, 박사. 넌 아직 가능성 믿냐? 난 믿어. 그거 하나로 버텨.” 커다란 눈이 감겼다.']}
 });
 Object.assign(HID,{
- santata:{h:'재료의 이름을 부른 사람만이 자루를 닫을 수 있다.',t:'돈키호테가 끝을 내거나, 말로 끝낸다',c:(B,k)=>!!B.peace||HK.by('donqui')(B,k)},
- crab:{h:'뒤집힌 게는 하늘을 처음 본다.',t:'컨테이너째 뒤집은 다음 턴에 이긴다',c:B=>B.g.s.pk==B.turn-1},
- sancho:{h:'이름을 기억하는 사람 앞에서는 창끝이 늦다.',t:'규칙을 세 번 이상 맞추고 끝낸다',c:HK.reads(3)}
+ santata:{h:'재료의 이름을 부른 사람만이 자루를 닫을 수 있다.',t:'돈키호테가 마지막 일격을 넣거나, 설득으로 끝낸다',c:(B,k)=>!!B.peace||HK.by('donqui')(B,k)},
+ crab:{h:'뒤집힌 게는 껍데기 안쪽이 무르다. 그 틈에 끝내라.',t:'컨테이너째 뒤집은 다음 턴에 이긴다',c:B=>B.g.s.pk==B.turn-1},
+ sancho:{h:'산초는 갈증을 눌러 주는 사람 앞에서 잠깐씩 제정신으로 돌아온다.',t:'규칙을 세 번 이상 지키고 끝낸다',c:HK.reads(3)}
 });
 Object.assign(FIELD,{
  'chicken.chicken':{cap:4,must:['outis'],why:'주방이 좁다. 접시를 낸 사람이 끝까지 책임진다며 오티스가 앞장섰다.'},
@@ -482,7 +482,7 @@ T사 징수직 직원| 수사관 배지는 넷만 나갑니다. 관리자 포함
 이 골목에는 가진 자의 시간을 훔치는 사람들이 산다고 했다. 순경은 하품을 하며 그 이름을 말했다. 유로지비.
 로쟈가 걸음을 멈췄다. 25구에서 시작한 이름이었다. 소냐의.
 T사 순경| 아아, 지루해. 저기 모퉁이만 돌면 금방…
-폭발이 말을 끊었다. 모퉁이를 먼저 돌던 홍루가 사라졌다. 사라졌다기보다, 많아졌다.
+폭발이 말을 끊었다. 모퉁이를 먼저 돌던 홍루가 산산조각이 났다.
 20구 유로지비| 티(T)사의 시곗줄들이다! 세금 걷으러 왔냐!
 단테가 시계를 감았다. 5급 직원의 눈이 반짝였다. {pain+8}
 마이| 방금 뭐야? 되감았어? 열린 공간에서 한 사람 몫만? 그럴 리가 없는데! …무섭지 않아? 시간이?
@@ -537,7 +537,7 @@ T사 순경| 아아, 지루해. 저기 모퉁이만 돌면 금방…
 마이가 쓰러진 사람 옆에 쪼그려 앉았다. 처음으로 말이 느렸다.
 마이| 십 분만 더 있었으면, 일 분만, 몇 초만. 나도 그랬지. 이 둥지에서 네가 본 변화는 전부 내가 만든 거야. 그런데 아무것도 안 변했지? 고통에서 벗어나는 길은 하나뿐이더라고. 시간을 멈추는 거.
 [ti_peace] 살인마는 사람의 얼굴로 끌려갔다. 합격증이 안주머니에 있었다. 이름 칸에 동생의 이름이 같이 적혀 있었다. {dev+1}
-[!ti_peace] LCA가 그것에 번호를 붙여 데려갔다. T사가 도로 빼앗아 갔다. {met:bumble}
+[!ti_peace] LCA가 번호를 붙여 데려갔지만, T사가 도로 빼앗아 갔다. {met:bumble}
 공장에서는 범블의 콧수염 초상화가 완성되어 있었다. 직공들은 여전히 느렸다. 그는 여전히 서두르라고 했다.
 로쟈| 아무것도 안 바뀌네. …바꾸려는 사람을, 아무것도 안 한 내가 말린 거잖아.
 홍루| 로쟈 씨는 범인을 이해했잖아요. 저는 그래서 알아요. 형제들이 저를 처음 죽이려고 했을 때, 저도 그랬거든요. 무섭기만 하지 않았어요. 조금 이해가 됐어요.
@@ -576,7 +576,7 @@ STORY.push(String.raw`
 파우스트가 바로 대답하지 못했다. 이 사람이 머뭇거리는 걸 다들 처음 보았다. 파우스트는 단테의 소매를 끌고 구석으로 갔다.
 파우스트| 단테. 접속이 되지 않습니다. 저는 지금… 파우스트가 아는 것을 알 수 없습니다. 다른 분들께는 비밀로 해 주십시오.
 늘 자기를 ‘파우스트’라고 부르던 사람이, ‘저’라고 말했다.
-[wx_warn] 파우스트가 나를 보았다. 놀라지 않은 얼굴이었다. 놀라지 않으려고 준비한 얼굴이었다. {trust.faust+1}
+[wx_warn] 파우스트가 나를 보았다. 놀라지 않은 얼굴이었다. 미리 마음의 준비를 해 둔 모양이었다. {trust.faust+1}
 ?? 파우스트의 부탁대로 입을 다문다 {trust.faust+2,wx_secret}
 ?K “사흘이에요. 그 안에 해결하고 포드로 돌아가면 돼요.” 파우스트가 할 말을 대신 해 준다 {cred+3,sus+2,wx_secret}
 ?? 이상에게는 말해 준다. 이 사람은 이미 눈치챘다 {trust.yisang+1,wx_yi}
