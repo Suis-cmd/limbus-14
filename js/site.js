@@ -1,14 +1,14 @@
 /* 사건마다의 현장과 카드를 적는 법. site1.js 부터 SITE(글) 로 적고, 여기서 카드·현장·반응 장면으로 바꾼다. core.js 보다 먼저 불러야 한다
  /arc 사건          아래 내용이 속하는 사건. 여러 번 나와도 이어 붙는다
- /card id 이름 | 설명 | i=그림 till=이 장면까지 to=다른 사건,…     id 첫 글자: m 기억, e 증거, w 들은 말
+ /card id 이름 | 설명 | i=그림 till=이 장면까지 to=다른 사건,…  if=기억 카드를 받는 조건     id 첫 글자: m 기억, e 증거, w 들은 말
  /more 카드 사건     이미 있는 카드를 다른 사건에서도 쓰게 한다
  /site a 이름 | before=이 장면이 든 고비 앞 bg=배경 free=시간 if=조건     다음 줄들은 들어올 때의 글
  /obj 키 그림 이름 | 설명     /man 인물 | 설명     /do 한 칸짜리 조사     /use 카드     /out 나갈 때의 글
  /to 카드 상대 [장면 또는 사건]     카드를 꺼냈을 때의 반응
  /graft 장면 | 글귀     그 글귀가 든 줄 뒤에 끼운다
  /here 장면 인물 …     말도 하지 않고 이름도 뜨지 않지만 그 자리에 있는 사람 */
-const ALIAS={조시마:'muk','시오미 요루':'yoru','소지 아비':'yoru','브랜드 매니저':'brandm',라피스:'lapis','쪽빛노인':'indigo','거울 속의 이상':'t_yisang','도끼를 든 로쟈':'t_rodya','쥐어진 싱클레어':'t_sinc',초소장:'t_outis',시험관:'t_exam',주인:'mandu',아이:'pip',단테:'dante',베르길리우스:'vergil',카론:'charon',원본:'origin','G사 패잔병':'gbug',늑대:'wolf','눈이 붉은 자':'vergil',패잔병:'gbug',역무원:'conductor',이그나츠:'conductor',화관지기:'villager','촌장 오벨':'mayor','영업 3팀 사원':'clerk',하녀장:'cook',레안드로:'leandro',오타비아:'ottavia',소드:'sode',산초:'donqui','큰 아우':'midbro',간수:'warden',은둔자:'heinrich','브랜드 디렉터':'rouge','푸른 여인':'bluelady',뷔페:'buffet',도슨트:'docent',임대옥:'daiyu',아세아:'asea',슈렌느:'shrenne',카르멘:'carmen',마왕:'erlking',돌시네아:'dul',리카르도:'ricardo',아이드:'aida',스미:'pirate',촌장:'mayor',재봉사:'inq',선인:'jiamu','푸른 옷의 여인':'bluelady','석상 머리':'alex',사장:'bong','흑운회 조직원':'kuro','유로지비 대장':'tcap',브누아:'benoit','20구 유로지비':FOE.yuroT.look,'기록부 직원':'censor',카세티:'cassetti','시간 살인마':'timekiller',산타타:'santata','붉은 눈':'vergil',할머니:'cook','부엌 할머니':'cook'};
-Object.assign(CNAME,{cassetti:'카세티',censor:'기록부 직원',conductor:'이그나츠',docent:'도슨트',midbro:'큰 아우',santata:'산타타',timekiller:'시간 살인마',villager:'화관지기',mayor:'촌장',cook:'부엌 할머니'});
+const ALIAS={조시마:'muk','시오미 요루':'yoru','소지 아비':'yoru','브랜드 매니저':'brandm',라피스:'lapis','쪽빛노인':'indigo','거울 속의 이상':'t_yisang','도끼를 든 로쟈':'t_rodya','쥐어진 싱클레어':'t_sinc',초소장:'t_outis',시험관:'t_exam',주인:'villager',아이:'pip',단테:'dante',베르길리우스:'vergil',카론:'charon',원본:'origin','G사 패잔병':'gbug',늑대:'wolf','눈이 붉은 자':'vergil',패잔병:'gbug',역무원:'conductor',이그나츠:'conductor',화관지기:'villager','촌장 오벨':'villager','영업 3팀 사원':'clerk',하녀장:'cook',레안드로:'leandro',오타비아:'ottavia',소드:'sode',산초:'donqui','큰 아우':'midbro',간수:'warden',은둔자:'heinrich','브랜드 디렉터':'rouge','푸른 여인':'bluelady',뷔페:'buffet',도슨트:'docent',임대옥:'daiyu',아세아:'asea',슈렌느:'shrenne',카르멘:'carmen',마왕:'erlking',돌시네아:'dul',리카르도:'ricardo',아이드:'aida',스미:'pirate',촌장:'villager',재봉사:'inq',선인:'jiamu','푸른 옷의 여인':'bluelady','석상 머리':'alex',사장:'bong','흑운회 조직원':'kuro','유로지비 대장':'tcap',브누아:'benoit','20구 유로지비':FOE.yuroT.look,'기록부 직원':'censor',카세티:'cassetti','시간 살인마':'timekiller',산타타:'santata','붉은 눈':'vergil',할머니:'cook','부엌 할머니':'cook'};
+Object.assign(CNAME,{cassetti:'카세티',censor:'기록부 직원',conductor:'이그나츠',docent:'도슨트',midbro:'큰 아우',santata:'산타타',timekiller:'시간 살인마',villager:'촌장',cook:'부엌 할머니'});
 /* 말하는 이름을 인물로. 사람 자료에 있는 이름이 먼저다 */
 const whoKey=(()=>{const m={...ALIAS};for(const k in CNAME)m[CNAME[k]]=k;for(const k in SINNER)m[SINNER[k].n]=k;const p={};for(const k in PPL)if(!p[PPL[k].n])p[PPL[k].n]=m[PPL[k].n]=k;return n=>{if(m[n])return m[n];for(const k in PPL)if(PPL[k].n==n)return m[n]=k;return''}})();
 /* 현장에서 얻는 경험은 덤이다. 전투로 크는 속도를 앞지르지 않게 줄여 준다 */
@@ -22,7 +22,7 @@ function SITE(t){
   if(s[0]!='/'){if(G_)G_.push(fxp(s));else if(buf)buf.push(fxp(s));else throw Error('현장 글 자리 '+s);continue}
   const c=s.match(/^\/(\w+) ?/)[1],r=s.slice(c.length+1).trim(),q=r.split(' | ').map(x=>x.trim());buf=null;G_=null;
   if(c=='arc'){arc=r;if(!ARC[arc])throw Error('사건 '+r);S=P=null}
-  else if(c=='card'){const[,id,n]=q[0].match(/^(\S+) (.+)$/),o=kv(q[2]);if(CARD[id])throw Error('카드 겹침 '+id);if(!/^[mew]_[a-z]+$/.test(id)||!q[1])throw Error('카드 '+s);CARD[id]={a:arc,t:id[0],n,d:q[1],i:o.i||'paper',...(o.till?{till:o.till}:{}),...(o.to?{to:o.to.split(',')}:{})};if(id[0]=='m')(SITES.grant[arc]=SITES.grant[arc]||[]).push(id)}
+  else if(c=='card'){const[,id,n]=q[0].match(/^(\S+) (.+)$/),o=kv(q[2]);if(CARD[id])throw Error('카드 겹침 '+id);if(!/^[mew]_[a-z]+$/.test(id)||!q[1])throw Error('카드 '+s);CARD[id]={a:arc,t:id[0],n,d:q[1],i:o.i||'paper',...(o.till?{till:o.till}:{}),...(o.to?{to:o.to.split(',')}:{}),...(o.if?{if:o.if}:{})};if(id[0]=='m')(SITES.grant[arc]=SITES.grant[arc]||[]).push(id)}
   else if(c=='more'){const[k,a]=r.split(' ');if(!CARD[k]||!ARC[a])throw Error('더 '+r);(CARD[k].to=CARD[k].to||[]).push(a)}
   else if(c=='site'){const[,a,n]=q[0].match(/^(\w+) (.+)$/),o=kv(q[1]),id=arc+'_'+a;if(LOOK[id])throw Error('현장 겹침 '+id);S=LOOK[id]={a:arc,n,bg:o.bg,free:+o.free,in:`lk_${id}_in`,out:`lk_${id}_out`,l:[],before:o.before,id,...(o.if?{if:o.if}:{})};P=null;open(S.in)}
   else if(c=='obj'){const m=q[0].match(/^(\w+) (\w+) (.+)$/);P={k:m[1],p:m[2],n:m[3],v:q[1],a:[],...(['crack','board','poster','door'].includes(m[2])?{w:1}:{})};if(S.l.some(p=>p.k==P.k))throw Error('물건 겹침 '+s);S.l.push(P)}

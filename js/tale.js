@@ -5,14 +5,14 @@ Object.assign(FOE,{
  t_rodya:{n:'도끼를 든 로쟈',hp:330,spd:[2,6],res:[1.25,1,.75],sr:{gloom:1.5,pride:.5},slots:2,boss:1,look:'t_rodya',sk:[S('걷으러 왔어','glut','slash',5,2,4),S('빈 그릇은 없네','gloom','slash',5,2,5,'win:sink:2:1'),S('한 번이면 돼','pride','slash',7,1,13)],pat:[[0,1],[1,1],[0,2],[1,0]]},
  t_sinc:{n:'쥐어진 싱클레어',hp:290,spd:[3,6],res:[1,1.25,.75],sr:{pride:1.5,wrath:.5},slots:2,boss:1,look:'t_sinc',sk:[S('바로 세워 드릴게요','wrath','slash',5,2,4,'c1:bleed:2:1'),S('못 하나 더','gloom','pierce',5,2,5,'win:bleed:2:2'),S('오른편에서','pride','slash',6,2,7,'hit:bleed:2:1')],pat:[[0,1],[1,2],[0,0],[1,0]]},
  t_outis:{n:'교대가 오지 않은 초소장',hp:310,spd:[3,6],res:[1,1,1.25],sr:{lust:1.5,sloth:.5},slots:2,boss:1,look:'t_outis',sk:[S('“누구냐.”','sloth','pierce',5,2,4),S('정지 사격','gloom','pierce',4,3,3,'last:bind:1'),S('암구호 불일치','pride','pierce',6,2,7)],pat:[[0,1],[1,1],[0,0],[1,2]]},
- t_exam:{n:'해결사 협회 시험관 브루노',hp:380,spd:[3,7],res:[1,1,1],sr:{pride:.75,sloth:1.5},slots:2,boss:1,look:'t_exam',sk:[S('제1문','pride','slash',5,2,4),S('함정 문항','envy','pierce',5,2,5),S('서술형','wrath','blunt',6,3,4)],pat:[[0,1],[1,0],[0,2],[1,1]]}
+ t_exam:{n:'해결사 협회 시험관 오스발트',hp:380,spd:[3,7],res:[1,1,1],sr:{pride:.75,sloth:1.5},slots:2,boss:1,look:'t_exam',sk:[S('제1문','pride','slash',5,2,4),S('함정 문항','envy','pierce',5,2,5),S('서술형','wrath','blunt',6,3,4)],pat:[[0,1],[1,0],[0,2],[1,1]]}
 });
 /* n 제목, c 조건, h 아직 열리지 않았을 때의 귀띔, q 할 일(장면 또는 결투) */
 const DUEL=(foe,must,n,why)=>({foes:[foe],n,cap:2,must,why});
 const TALE={
 yisang:[{n:'부치지 않은 편지',c:'trust.yisang>=4',q:['ta_yisang']},{n:'왼손의 악수',c:'trust.yisang>=6&day>=14',h:'열나흘은 지나야 한다',q:['tb_yisang',DUEL('t_yisang','yisang','거울 속의 이상','거울 속에는 거울을 만든 이상과, 거울에 비치지 않는 나만 들어갈 수 있다.'),'tb_yisang2']}],
 faust:[{n:'모르는 것의 목록',c:'trust.faust>=4',q:['ta_faust']},{n:'접속이 끊긴 밤',c:'trust.faust>=6',q:['tb_faust']}],
-donqui:[{n:'의뢰 제1호',c:'trust.donqui>=4',q:['ta_donqui']},{n:'이름 칸',c:'trust.donqui>=6&done_mancha',h:'라만차랜드의 일을 끝낸 뒤',q:['tb_donqui',DUEL('t_exam','donqui','해결사 협회 시험관 브루노','응시자 한 명과 보증인 한 명. 협회 규정이다.'),'tb_donqui2']}],
+donqui:[{n:'의뢰 제1호',c:'trust.donqui>=4',q:['ta_donqui']},{n:'이름 칸',c:'trust.donqui>=6&done_mancha',h:'라만차랜드의 일을 끝낸 뒤',q:['tb_donqui',DUEL('t_exam','donqui','해결사 협회 시험관 오스발트','응시자 한 명과 보증인 한 명. 협회 규정이다.'),'tb_donqui2']}],
 ryoshu:[{n:'칠하지 않은 자리',c:'trust.ryoshu>=4',q:['ta_ryoshu']},{n:'빨간 가방',c:'trust.ryoshu>=6&done_spider',h:'거미집의 일을 끝낸 뒤',q:['tb_ryoshu']}],
 meur:[{n:'오후 두 시의 좌석',c:'trust.meur>=4',q:['ta_meur']},{n:'방청석',c:'trust.meur>=6',q:['tb_meur']}],
 honglu:[{n:'거스름돈',c:'trust.honglu>=4',q:['ta_honglu']},{n:'혼자 보는 눈',c:'trust.honglu>=6&done_hong',h:'대관원의 일을 끝낸 뒤',q:['tb_honglu']}],
@@ -117,7 +117,7 @@ STORY.push(String.raw`
 ?? “둘 다 적어요. 칸이 좁으면 작게.” {dq_both,trust.donqui+2}
 ?? “돈키호테라고 적어요. 훔친 게 아니라 이어받은 거니까.” {dq_quix,trust.donqui+2}
 ?? “산초라고 적어요. 꿈을 꾼 사람 이름도 있어야죠.” {dq_sancho,trust.donqui+2}
-원서를 받은 시험관의 이름표에는 등급도 직함도 없이 ‘브루노’라고만 적혀 있었다. 실기 시험장은 건물 뒤의 빈터였다. 보증인도 함께 들어가야 한다고 했다.
+원서를 받은 시험관의 이름표에는 등급도 직함도 없이 ‘오스발트’라고만 적혀 있었다. 실기 시험장은 건물 뒤의 빈터였다. 보증인도 함께 들어가야 한다고 했다.
 시험관| 시험 과목은 하나입니다. 누구를 지키는지 보겠습니다.
 
 :tb_donqui2
@@ -307,7 +307,7 @@ STORY.push(String.raw`
 
 :ta_rodya
 !bus
-저녁 당번은 로쟈였다. 재료는 사 인분, 입은 열여섯. 로쟈는 콧노래를 부르며 국물을 늘렸다. 다들 배부르게 먹었다고 했다.
+저녁 당번은 로쟈였다. 재료는 사 인분, 입은 열다섯. 로쟈는 콧노래를 부르며 국물을 늘렸다. 다들 배부르게 먹었다고 했다.
 로쟈의 그릇만 처음부터 엎어져 있었다.
 로쟈| 난 요리하면서 다 집어 먹었지~ 배 터지겠네, 진짜.
 추운 데서 자란 사람은 이 거짓말을 안다. 솥을 저은 숟가락은 말라 있었다.

@@ -9,7 +9,7 @@ const fxLine=l=>l.length?`<p class="fxs">${l.map(x=>`<span class="${x.bad?'bad_'
 
 function zone(s){const a=C.ab(G);if(G.run&&G.run.zone){G.run=null;healAll()}
  if(s.won){const k=s.won;s.won=0;save();return zoneWon(k)}
- const deck=C.abDeck(G),off=free()?'':'disabled',sn=Object.keys(M.abn||{}).length,all=Object.keys(ABNO).length,se=C.sephOpen(G),nx=SEPH.find(x=>!a.se[x.k]);save();
+ Snd.scene('lab');const deck=C.abDeck(G),off=free()?'':'disabled',sn=Object.keys(M.abn||{}).length,all=Object.keys(ABNO).length,se=C.sephOpen(G),nx=SEPH.find(x=>!a.se[x.k]);save();
  app.innerHTML=`${zhead('lab','거울 속 로보토미 본사','격리 구역',`아직 무너지지 않은 쪽의 본사다. 오늘 남은 시간 ${G.fin==2?'제한 없음':G.ap+'칸'}`)}<div class="wrap">${gauges()}
  <div class="stat4"><div><b>${a.n}</b><span>작업</span></div><div><b>${a.due?'지금':5-a.n%5}</b><span>시련까지</span></div><div><b>${SEPH.filter(x=>a.se[x.k]).length}/${SEPH.length}</b><span>깨달은 부서</span></div><div><b>${sn}/${all}</b><span>관찰 기록</span></div></div>
  ${a.due?`<section><h2>시련이 온다</h2><p>경보가 울렸다. 격리실 문이 전부 잠겼다.</p><div class="fork"><button data-a="ord"><b>맞선다</b><small>이기면 경험과 파편. 시간을 쓰지 않는다</small></button><button data-a="hide"><b>차단문 뒤에서 버틴다</b><small>단테의 고통 +8. 모두 체력 -10%</small></button></div></section>`

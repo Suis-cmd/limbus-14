@@ -28,7 +28,7 @@ C.addExp=(G,n)=>{let up=0;G.exp+=n;while(G.exp>=C.need(G.lv)&&G.lv<20){G.exp-=C.
 /* 이름 뒤에 괄호가 붙으면 괄호 앞 글자로 조사를 고른다. ‘으로/로’는 ㄹ 받침을 모음처럼 다룬다 */
 C.josa=(n,a,b)=>{const m=n.replace(/\s*\([^)]*\)$/,'')||n,c=m.charCodeAt(m.length-1)-44032;const has=c>=0&&c<11172?c%28>0&&!(/으로$/.test(a)&&c%28==8):/[lmnr0136-8]$/i.test(m);return n+(has?a:b)};
 C.text=(G,x)=>{const d=C.domi(G),n=G.name||'나';return x.replace(/\$은/g,C.josa(n,'은','는')).replace(/\$이/g,C.josa(n,'이','가')).replace(/\$을/g,C.josa(n,'을','를')).replace(/\$과/g,C.josa(n,'과','와')).replace(/\$아/g,C.josa(n,'아','야')).replace(/\$N/g,n).replace(/\$D/g,(G.last||{}).day||1).replace(/\$K/g,((G.last||{}).fell&&FOE[G.last.fell]||{n:'이름 모를 것'}).n).replace(/\$V/g,d?SHARD[d.id].voice.replace(/\.$/,''):'비켜').replace(/\$L/g,d?SHARD[d.id].life:'살아 본 적 없는 나')};
-C.val=(G,k)=>k.startsWith('p.')?G.past&&G.past[k.slice(2)]?1:0:k=='loop'?G.loop:k.startsWith('done_')?G.done[k.slice(5)]=='done'?1:0:k.startsWith('arc_')?G.arc==k.slice(4)?1:0:k.startsWith('with_')?G.party.includes(k.slice(5))?1:0:k=='ero'?C.ero(G):k=='crew'?C.crew(G):k=='sus'?G.sus:k=='pain'?G.pain:k=='lv'?G.lv:k=='day'||k=='cred'||k=='dev'?G[k]:k=='ours'?C.ours(G):k=='herm'?C.owned(G,'hermann'):k=='allies'?C.allies(G).length:k.startsWith('cnt.')?G.cnt[k.slice(4)]||0:PPL[k]?(C.up(G,k)?1:0):k.startsWith('hurt_')?(C.hurtNow(G,k.slice(5))?1:0):k.startsWith('trust.')?G.trust[k.slice(6)]||0:k.startsWith('cd.')?(G.cd||{})[k.slice(3)]?1:0:k.startsWith('camp_')?C.camp(G)==k.slice(5)?1:0:k.startsWith('voice_')?C.voice(G)==k.slice(6)?1:0:k.startsWith('as_')?C.seatOn(G)=='s_'+k.slice(3)?1:0:G.flags[k]?1:0;
+C.val=(G,k)=>k.startsWith('p.')?G.past&&G.past[k.slice(2)]?1:0:k=='loop'?G.loop:k.startsWith('at_')?G.at==k.slice(3)?1:0:k.startsWith('rec_')?((G.rec||{}).done||{})[k.slice(4)]?1:0:k.startsWith('done_')?G.done[k.slice(5)]=='done'?1:0:k.startsWith('over_')?G.done[k.slice(5)]?1:0:k.startsWith('own_')?G.own[k.slice(4)]=='us'?1:0:k.startsWith('arc_')?G.arc==k.slice(4)?1:0:k.startsWith('with_')?G.party.includes(k.slice(5))?1:0:k=='ero'?C.ero(G):k=='crew'?C.crew(G):k=='sus'?G.sus:k=='pain'?G.pain:k=='lv'?G.lv:k=='day'||k=='cred'||k=='dev'?G[k]:k=='ours'?C.ours(G):k=='herm'?C.owned(G,'hermann'):k=='allies'?C.allies(G).length:k.startsWith('cnt.')?G.cnt[k.slice(4)]||0:PPL[k]?(C.up(G,k)?1:0):k.startsWith('hurt_')?(C.hurtNow(G,k.slice(5))?1:0):k.startsWith('trust.')?G.trust[k.slice(6)]||0:k.startsWith('cd.')?(G.cd||{})[k.slice(3)]?1:0:k.startsWith('camp_')?C.camp(G)==k.slice(5)?1:0:k.startsWith('voice_')?C.voice(G)==k.slice(6)?1:0:k.startsWith('as_')?C.seatOn(G)=='s_'+k.slice(3)?1:0:G.flags[k]?1:0;
 C.test=(G,c)=>!c||c.split('&').every(p=>{const m=p.match(/^([\w.]+)(>=|<)(\d+)$/);if(m){const v=C.val(G,m[1]);return m[2]=='<'?v<+m[3]:v>=+m[3]}return p[0]=='!'?!C.val(G,p.slice(1)):!!C.val(G,p)});
 /* 왜 고를 수 없는지는 까닭만 말하고, 얼마가 모자란지는 말하지 않는다 */
 C.lock=(G,o)=>{if(o.t=='K'&&C.ero(G)>=60)return'기억이 떠오르지 않는다';if(o.t=='E'&&(C.ero(G)<35||!G.on.length))return'몸속의 파편이 잠잠하다';if(C.test(G,o.c))return'';const p=o.c.split('&').find(q=>!C.test(G,q)).replace('!',''),k=p.match(/^[\w.]+/)[0];return/^trust\.|^crew$/.test(k)?'아직 그럴 사이가 아니다':k=='cred'?'아직 내 말을 믿지 않는다':PPL[k]?'곁에 없는 사람이다':k.startsWith('cd.')?'손에 든 것이 없다':'지금은 고를 수 없다'};
@@ -65,7 +65,7 @@ C.apply=(G,fx)=>{const out=[];if(!fx)return out;for(const f of fx.split(',')){le
   else if(k.startsWith('trust.')){const s=k.slice(6);G.trust[s]=clamp((G.trust[s]||0)+v,0,10)}
   else throw Error('효과 '+f);continue}
  if(f=='sus=0'){G.sus=0;out.push({x:'의심이 사라졌다'});continue}
- if(!/^\w+$/.test(f))throw Error('효과 '+f);G.flags[f]=1}
+ if(!/^\w+$/.test(f))throw Error('효과 '+f);if(f.startsWith('mt_')&&!G.flags[f]){const m=f.slice(3);if(MIRROR[m]&&!SEAT[m]&&!(G.open||[]).includes(m))out.push({x:`${C.facN(m)}: 나의 새 인격을 만들 수 있다`});else out.push({x:'수감자의 새 인격이 유리에 비쳤다'})}G.flags[f]=1}
  return out};
 C.cond=(G,id)=>G.cond[id]||(G.cond[id]={hp:1,sp:0});
 
@@ -80,16 +80,12 @@ C.remove=(G,s)=>{const e=C.shardEro(s);G.on=G.on.filter(x=>x!==s);G.resid=clamp(
 /* ---- 거울 세계의 나 (투영) ---- */
 C.PAIN=4;
 C.pslots=G=>2+Math.min(3,Math.floor(C.ours(G)/2));
-/* 조건이 둘이면 하나만 맞아도 열린다: 가지 않은 곳의 적을 잡아야만 열리는 투영은 없다 */
-C.req=(G,f)=>{if(SEAT[f])return C.seatReq(G,f);const a=C.req1(G,f,MIRROR[f].q),q=MIRROR[f].q2;if(!q)return a;const b=C.req1(G,f,q),c=b.v/b.n>a.v/a.n?b:a;return{...c,ok:a.ok||b.ok,t:`${a.t} 또는 ${b.t}`}};
-C.req1=(G,f,q)=>{const[k,n]=q,K=G.kills||{},m=k.split('.');let v,t;
- if(m[0]=='trust'){v=G.trust[m[1]]||0;t=`${m[1]=='dante'?'단테':SINNER[m[1]].n} 신뢰 ${n}`}
- else if(m[0]=='kill'){v=K[m[1]]||0;t=`${FOE[m[1]].n} 처치`}
- else if(k=='kills'){v=Object.values(K).reduce((a,b)=>a+b,0);t=`적 ${n}명 처치`}
- else if(k=='boss'){v=Object.keys(K).reduce((a,b)=>a+(FOE[b].boss?K[b]:0),0);t=`강적 ${n}회 처치`}
- else if(k=='shards'){v=G.on.length+G.bag.length;t=`거울 파편 ${n}개 보유`}
- else{v=G.lv;t=`레벨 ${n}`}
- return{ok:G.fac==f||(G.open||[]).includes(f)||v>=n,t,v:Math.min(v,n),n}};
+/* 그 단체와 얽힌 일 가운데 하나만 겪으면 열린다. v 는 지금 할 수 있는 일일수록 크다. 놓친 길은 보여 주지 않는다 */
+C.reqOk=(G,s)=>{const[t,x]=s.split(':');return t=='m'?!!G.flags['mt_'+x]:t=='a'?G.done[x]=='done':t=='r'?!!((G.rec||{}).done||{})[x]:(G.kills||{})[x]>0};
+C.reqNow=(G,s)=>{const[t,x]=s.split(':');return t=='m'?(G.day>=MEET[x].d&&(!MEET[x].c||C.test(G,MEET[x].c))?.8:.2):t=='a'?(G.done[x]?0:C.openArcs(G).includes(x)?.9:.3):t=='r'?(C.recOpen(G).some(y=>y.k==x)?.7:.1):.4};
+/* 이 구역에서 아직 만나지 않은 단체 */
+C.meets=(G,r)=>Object.keys(MEET).filter(k=>MEET[k].r==r&&!G.flags['mt_'+k]&&!G.seen['mt_'+k]&&(!MEET[k].c||C.test(G,MEET[k].c)));
+C.req=(G,f)=>{if(SEAT[f])return C.seatReq(G,f);const q=MIRROR[f].q,ok=G.fac==f||(G.open||[]).includes(f)||q.some(s=>C.reqOk(G,s)),l=q.map(s=>[s,C.reqNow(G,s)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);const n=l.map(([s])=>C.srcName(s)+(s[0]=='m'&&G.day<MEET[s.slice(2)].d?` (${MEET[s.slice(2)].d}일째부터)`:''));return{ok,l:n,t:n.join(' / '),v:ok?1:l.length?l[0][1]:0,n:1}};
 /* 자리: 이기든 말로 끝내든 열린다. 전에 비친 적 있는 자리(G.sees)는 그 사람과 다시 마주 서거나 곁에 두기만 해도 열린다 */
 C.seatReq=(G,f)=>{const s=SEAT[f],K=G.kills||{},old=(G.sees||{})[f],o=(G.open||[]).includes(f),k=s.src[0];let ok=o;
  /* 승진으로만 앉는 자리는 싸움으로 열리지 않는다 */
@@ -140,7 +136,7 @@ C.draft=(G,f)=>{const m=MIRROR[f];return{k:'',n:C.facN(f),fac:f,wp:m.w,def:'guar
 C.project=(G,k)=>{if(!k){G.pon='';return''}if(G.pon==k)return'';if(!(G.proj||[]).some(p=>p.k==k))return'사라진 투영입니다';const pn=C.wearSp(G.proj.find(p=>p.k==k).fac,G),c=C.cond(G,'me');if(c.sp-pn<-45)return'정신이 버티지 못합니다. 하루 쉬고 나서 바꾸세요';c.sp-=pn;G.pon=k;return''};
 
 /* ---- 전투 준비와 정산 ---- */
-const DIFF=[{n:'이야기',hp:1.1,pow:0,dm:1,lo:0,bt:0,d:'전투보다 이야기를 보고 싶을 때'},{n:'표준',hp:1.55,pow:1,dm:1.18,lo:.35,bt:0,d:'위력과 속도를 보고 골라야 이긴다'},{n:'악몽',hp:1.8,pow:2,dm:1.2,lo:.5,bt:.8,d:'거의 매번 최선을 골라야 끝을 본다'}];
+const DIFF=[{n:'이야기',hp:1.05,pow:0,dm:1,lo:0,bt:0,d:'전투보다 이야기를 보고 싶을 때'},{n:'표준',hp:1.31,pow:0,dm:1.1,lo:.35,bt:0,d:'위력과 속도를 보고 골라야 이긴다'},{n:'악몽',hp:1.52,pow:1,dm:1.2,lo:.5,bt:.8,d:'거의 매번 최선을 골라야 끝을 본다'}];
 C.foe=(G,id,lv,dp=0,gp=0)=>{const d={...FOE[id],id},df=DIFF[G.diff];if(d.mirror){const p=E.playerDef({...G,lv:Math.ceil(G.lv*.6)},1);d.sk=p.sk;d.res=p.res;d.n=`원본 ${G.name}`;d.sr={[G.weak]:1.5}}
  const pw=df.pow+(d.boss?1:0)+(lv>=6?1:0)+(lv>=13&&!d.mirror?1:0)+(d.boss?dp:gp);return E.unit(d,1,lv,{id,hpm:df.hp*(d.boss?1.25:1)*(d.mirror?1:1+Math.max(0,lv-5)*.018),ps:pw?[P('기세',{pow:pw})]:[]})};
 C.ally=(G,id,l=[])=>{const sl=id=='me'?C.stainLv(G):0;const c=C.cond(G,id),tr=G.trust[id]||0,ps=id!='me'&&tr>=3?[P('신뢰',{dmg:.04*Math.floor(tr/3)},['battle:@sp:5'])]:[];if(sl)ps.push(P('몸에 밴 자리',{dmg:sl*.04}));ps.push(...C.synPs(G,l,id));return E.unit(id=='me'?E.playerDef(G):C.sin(G,id),0,G.lv,{id,hp:c.hp,sp:c.sp,ps})};
@@ -244,43 +240,55 @@ C.iff=G=>{const l=Object.keys(ARC).filter(k=>ARC[k].iff),on=k=>G.flags['if_'+k],
  const w=l.filter(k=>!on(k)&&!G.done[k]&&G.day>=ARC[k].open&&G.day<=ARC[k].due&&C.test(G,ARC[k].c));if(!w.length||n>=C.IFMAX)return;
  const o=k=>(ARC[k].top?0:1e3)+(l.indexOf(k)*7+(G.loop||0)*11+(G.name||'').length*5)%l.length;w.sort((a,b)=>o(a)-o(b));
  for(const k of w.slice(0,C.IFMAX-n)){G.flags['if_'+k]=1;G.shift[k]=(G.shift[k]||0)+ARC[k].due-Math.min(88,G.day+20);if(ARC[k].news)C.tell(G,C.text(G,ARC[k].news))}};
-C.pass=(G,n)=>{for(let i=0;i<n;i++){if(G.fin)return;G.day++;G.ap=3;C.stainDay(G);C.iff(G);for(const k in ARC){const a=ARC[k];if(a.x)continue;if(!a.iff&&G.day==a.open&&a.news&&!G.done[k]&&C.test(G,a.c))C.tell(G,C.text(G,a.news));if(k!=G.arc&&!G.done[k]&&G.day>C.due(G,k)&&(!a.iff||G.flags['if_'+k])&&C.test(G,a.c)){G.done[k]='miss';const ar=G.arc;G.arc=k;C.apply(G,a.missfx);G.arc=ar;C.tell(G,C.text(G,a.miss))}}}};
+C.pass=(G,n)=>{for(let i=0;i<n;i++){if(G.fin)return;G.day++;G.ap=3;C.stainDay(G);C.iff(G);for(const k in ARC){const a=ARC[k];if(a.x)continue;if(!a.iff&&G.day==a.open&&a.news&&!G.done[k]&&C.test(G,a.c))C.tell(G,C.text(G,a.news));if(k!=G.arc&&!G.done[k]&&G.day>C.due(G,k)&&(!a.iff||G.flags['if_'+k])&&C.test(G,a.c))C.shut(G,k)}}};
+/* 우리 없이 끝난다 */
+C.shut=(G,k)=>{const a=ARC[k];G.done[k]='miss';const ar=G.arc;G.arc=k;C.apply(G,a.missfx);G.arc=ar;C.tell(G,C.text(G,a.miss))};
+/* 앞뒤가 정해진 두 사건: 뒤의 일에 먼저 나서면 앞의 일은 기다려 주지 않는다. ARC[앞].till = 뒤 */
+C.tills=(G,id)=>Object.keys(ARC).filter(k=>ARC[k].till==id&&!G.done[k]&&G.arc!=k&&C.test(G,ARC[k].c));
 C.rest=(G,h=.4,p=4)=>{for(const k of['me','dante',...Object.keys(SINNER)]){const c=C.cond(G,k);c.hp=Math.min(1,c.hp+h);c.sp=clamp(c.sp+10,-45,45)}G.pain=Math.max(0,G.pain-p)};
 /* 노드의 실제 레벨: 사건의 최소와 최대 안에서 내 레벨을 따라간다 */
 C.lv=(G,n)=>{const a=G.run||G.tl?[1,21]:(ARC[G.arc]||{lv:[1,21]}).lv;return clamp(G.lv+(G.tl?0:G.diff<2&&!G.run?Math.min(n.l||0,G.lv<10?n.l||0:1):n.l||0),a[0],a[1])};
-C.node=(G,n)=>({...n,...(n.foes&&!G.run&&!G.tl&&FIELD[G.arc+'.'+C.key(n)]||{}),lv:C.lv(G,n)});
+C.shift=(G,n)=>n.foes&&!G.run&&!G.tl?SHIFT.find(x=>x.a==G.arc+'.'+C.key(n)&&n.foes.length>1&&C.test(G,x.c)):null;
+C.node=(G,n0)=>{const v=C.shift(G,n0),n=v?{...n0,foes:v.f,whs:v.x}:n0;return C.node_(G,n)};
+C.node_=(G,n)=>({...n,...(n.foes&&!G.run&&!G.tl&&FIELD[G.arc+'.'+C.key(n)]||{}),lv:C.lv(G,n)});
 C.col=(G,c,i)=>(c.cols[i]||[]).filter(n=>!n.if||C.test(G,n.if));
 /* 다음 열. 조건에 맞는 노드가 없는 열은 건너뛴다. 끝이면 -1 */
 C.next=(G,c,from)=>{for(let i=from+1;i<c.cols.length;i++)if(C.col(G,c,i).length)return i;return-1};
 C.finish=(G,id)=>{G.done[id]='done';C.cardEnd(G,id);const a=ARC[id];if(a.canon&&G.own[id]===undefined)G.own[id]='none';C.pass(G,a.days);G.arc='';G.col=-1;C.unsplit(G);C.rest(G,1,6)};
 /* ---- 행선지 회의 ---- */
 C.need2=(G,id)=>25+(ARC[id].canon?0:12)+(ARC[id].risk||0);
-C.meet=(G,id)=>{const a=ARC[id],o=C.order(G),d=C.dist(G.at,a.r),L=['!bus','단테| 〈다음 행선지를 정하자. $N, 뭐 보이는 거 있어?〉',`“${REG[a.r].n}. ${a.pitch}”`];
+C.meet=(G,id)=>{const a=ARC[id],o=C.order(G),d=C.dist(G.at,a.r),L=['!bus','단테| 〈다음 행선지를 정하자. $N, 뭐 보이는 거 있어?〉',`“${REG[a.r].n}. ${a.pitch}”`,...C.tills(G,id).map(k=>`파우스트| 그곳에 먼저 가면 ${REG[ARC[k].r].n}의 ‘${ARC[k].n}’ 건은 우리 없이 끝날 것입니다.`)];
  if(id==o)L.push('베르길리우스| 마침 본사 지시도 그곳이다. 출발하지.',a.react?`${a.by||SINNER[a.who].n}| ${a.react}`:'카론| 부릉부릉.','{go_ok}');
  else{L.push(o?`베르길리우스| 지시서에는 ${REG[ARC[o].r].n}라고 적혀 있다. 기한은 ${Math.max(0,C.due(G,o)-G.day)}일 남았다.`:'베르길리우스| 지시서는 비어 있다. 아무 데나 가도 된다는 뜻은 아니지만.');if(a.react)L.push(`${a.by||SINNER[a.who].n}| ${a.react}`);
   if(G.cred>=C.need2(G,id))L.push('단테| 〈지금까지 $N 말이 맞았어. 그쪽으로 가자.〉','베르길리우스| …당신이 정했다면 됐습니다, 단테. 저는 운전석에 전할 뿐이니.','{go_ok}');
   else L.push(G.cred+15>=C.need2(G,id)?'단테의 초침이 망설였다. 조금만 더 밀면 넘어올 것 같았다.':'단테의 초침이 망설였다. 아직 내 말 하나로 버스를 돌릴 수는 없었다.','?K 아직 일어나지 않은 일을 하나 꺼내 증명한다 {cred+5,sus+7,go_ok}',`?T ${C.josa(SINNER[a.who].n,'이','가')} 거들어 준다 [trust.${a.who}>=3] {trust.${a.who}+1,go_ok}`,'?? 베르길리우스에게 맞선다. “이번엔 지시서가 틀렸습니다.” {sus+12,trust.vergil-1,go_ok}','?? 이번에는 접는다','[!go_ok] 베르길리우스| 현명하군. 보는 것과 우기는 것은 다르다.','[!go_ok] >_end','단테| 〈…이번에는 $N 말대로 하자.〉')}
- if(d)L.push('카론| 카론은 길 알아. 버스가 알아.');return L.map(C_line)};
+ if(d)L.push('카론| 카론은 길 알아. 버스가 알아.');return C.drive(G,L.map(C_line))};
 C.travel=(G,r)=>{const d=C.dist(G.at,r);G.at=r;C.pass(G,d);return d};
 /* 길에서 만나는 일: 조건이 맞는 것 가운데, 인물의 뒷이야기를 먼저 고른다 */
 C.road=G=>{const l=ROAD.filter(([id,c])=>!G.seen[id]&&C.test(G,c));if(!l.length)return null;const h=l.filter(x=>x[2]);if(!h.length&&E.rng()>.6)return null;const r=pick(h.length?h:l);G.seen[r[0]]=1;return r[0]};
 C.letter=G=>{for(const[id,k,d]of LETTER)if(!G.seen[id]&&C.up(G,k)&&G.day>=(G.got[k]||0)+d){G.seen[id]=1;return id}return null};
 /* 마지막에 와 준 사람들: 화면을 채우지 않게 넷까지만 말한다 */
 C.gather=G=>{const l=C.allies(G).filter(k=>!C.hurtNow(G,k)),h=C.allies(G).filter(k=>C.hurtNow(G,k)),s=[...l].sort((a,b)=>(PPL[b].oc||0)-(PPL[a].oc||0)||(G.got[b]||0)-(G.got[a]||0)),o=s.filter(k=>PPL[k].oc).slice(0,2),c=s.filter(k=>!PPL[k].oc).slice(0,4-o.length),t=[...o,...c];
- const L=t.map(k=>`${PPL[k].n}| ${PPL[k].fin}`);if(l.length>t.length)L.push(`그 뒤로 ${l.length-t.length}명이 더 서 있었다. 전부 이름을 아는 얼굴이었다.`);if(h.length)L.push(`오지 못한 사람도 있었다. 아직 다친 몸을 추스르는 중이라고 했다. ${h.slice(0,3).map(k=>PPL[k].n).join(', ')}.`);if(!l.length)L.push('아무도 오지 않았다. 부르지 않은 게 아니라, 부를 사람을 만들지 못한 것이다.');return L.map(C_line)};
+ const L=t.map(k=>`${PPL[k].n}| ${C.pp(G,k).fin}`);if(l.length>t.length)L.push(`그 뒤로 ${l.length-t.length}명이 더 서 있었다. 전부 이름을 아는 얼굴이었다.`);if(h.length)L.push(`오지 못한 사람도 있었다. 아직 다친 몸을 추스르는 중이라고 했다. ${h.slice(0,3).map(k=>PPL[k].n).join(', ')}.`);if(!l.length)L.push('아무도 오지 않았다. 부르지 않은 게 아니라, 부를 사람을 만들지 못한 것이다.');return L.map(C_line)};
 /* 한 장면에 찾아오는 사람은 둘까지. 덜 나온 사람이 먼저 온다 */
 C.CAMEO=2;
+/* 카론이 떠나고 라피스가 운전석에 앉은 뒤(charon_gone). 이름과 조사를 바꾸고, 카론의 말버릇이 든 줄은 js/lapis.js 의 새 줄로 바꾼다 */
+C.pp=(G,k)=>k=='lapis'&&G.flags.charon_gone?{...PPL[k],...LAPIS.ppl}:PPL[k];
+C.lapis=x=>x.replace(/카론(이라고|이라|이랑|으로|은|이|을|과|아|(?=[^가-힣]|$)|(?=[가-힣]))/g,(_,j)=>'라피스'+({이라고:'라고',이라:'라',이랑:'랑',으로:'로',은:'는',이:'가',을:'를',과:'와',아:'야'}[j]||''));
+C.drive=(G,L)=>G.flags.charon_gone?L.flatMap(l=>{if(!l.x||!/카론/.test((l.who||'')+l.x))return[l];const s=(l.who?l.who+'| ':'')+l.x;for(const[a,b]of LAPIS.say)if(s.startsWith(a))return b?[{...l,who:undefined,...C_line(b),w:l.w,fx:l.fx}]:[];if(LAPIS.keep.some(k=>s.includes(k)))return[l];return[{...l,...(l.who?{who:C.lapis(l.who)}:{}),x:C.lapis(l.x)}]}):L;
 /* 장면의 줄. 회의는 그때그때 만들고, *gather 자리에는 와 준 사람들이 들어간다 */
-C.lines=(G,id)=>{if(id=='meet')return C.meet(G,G.goal);if(id.startsWith('idn_'))return C.idLines(G,typeof M!='undefined'?M:{},id.slice(4));let L=C.scenes.o[id];if(!L)throw Error('장면 '+id);if(!id.startsWith('end_')){const who=l=>l.w&&l.k!='ch'&&PPL[l.w.replace(/^al_/,'')]?l.w.replace(/^al_/,''):'',w=[...new Set(L.map(who))].filter(k=>k&&C.up(G,k));if(w.length>C.CAMEO){const n=k=>G.cnt['cm_'+k]||0,go=w.map((k,i)=>[k,n(k),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).slice(0,C.CAMEO).map(x=>x[0]);for(const k of go)G.cnt['cm_'+k]=n(k)+1;L=L.filter(l=>{const k=who(l);return!k||go.includes(k)})}}return L.some(l=>l.x=='*gather')?L.flatMap(l=>l.x=='*gather'?C.gather(G):[l]):L};
+C.lines=(G,id)=>{if(id=='meet')return C.meet(G,G.goal);if(id.startsWith('idn_'))return C.idLines(G,typeof M!='undefined'?M:{},id.slice(4));let L=C.scenes.o[id];if(!L)throw Error('장면 '+id);if(!id.startsWith('end_')){const who=l=>l.w&&l.k!='ch'&&PPL[l.w.replace(/^al_/,'')]?l.w.replace(/^al_/,''):'',w=[...new Set(L.map(who))].filter(k=>k&&C.up(G,k));if(w.length>C.CAMEO){const n=k=>G.cnt['cm_'+k]||0,go=w.map((k,i)=>[k,n(k),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).slice(0,C.CAMEO).map(x=>x[0]);for(const k of go)G.cnt['cm_'+k]=n(k)+1;L=L.filter(l=>{const k=who(l);return!k||go.includes(k)})}}return C.drive(G,L.some(l=>l.x=='*gather')?L.flatMap(l=>l.x=='*gather'?C.gather(G):[l]):L)};
 /* 회의가 끝난 뒤: 이동하고, 길에서 일이 생기고, 도착한다. 할 일 목록을 돌려준다 */
-C.depart=G=>{const id=G.goal,ok=G.flags.go_ok,free=id&&id[0]=='@';delete G.flags.go_ok;G.goal='';if(!id||!ok&&!free)return[{s:'hub'}];if(!free){G.arc=id;C.grant(G)}const d=C.travel(G,free?id.slice(1):ARC[id].r),r=C.road(G),q=[];if(r)q.push({s:'scene',id:r});if(free){if(!d)C.pass(G,1);return[...q,{s:'hub'}]}G.col=-1;C.unsplit(G);const sp=C.split(G,id);return[...q,{s:'scene',id:ARC[id].intro},...(sp?[{s:'scene',id:sp}]:[]),{s:'map'}]};
+C.depart=G=>{const id=G.goal,ok=G.flags.go_ok,free=id&&id[0]=='@';delete G.flags.go_ok;G.goal='';if(!id||!ok&&!free)return[{s:'hub'}];if(!free){for(const k of C.tills(G,id))C.shut(G,k);G.arc=id;C.grant(G)}const d=C.travel(G,free?id.slice(1):ARC[id].r),r=C.road(G),q=[];if(r)q.push({s:'scene',id:r});if(free){if(!d)C.pass(G,1);return[...q,{s:'hub'}]}G.col=-1;C.unsplit(G);const sp=C.split(G,id);return[...q,{s:'scene',id:ARC[id].intro},...(sp?[{s:'scene',id:sp}]:[]),{s:'map'}]};
 /* 버스로 돌아왔을 때 먼저 일어나는 일 */
 C.swayTurn=G=>{const f=C.seatOn(G);if(!f)return'';const n=C.stain(G),v=C.voice(G),o=G.swy=G.swy||{};if(n>=100){G.stain[f]=60;o[f]=2;return'sv3_'+v}if(n>=70&&(o[f]||0)<2){o[f]=2;return'sv2_'+v}if(n>=40&&!o[f]){o[f]=1;return'sv1_'+v}return''};
 C.arrive=G=>{if(!G.fin&&G.day>=END_DAY){G.fin=1;G.arc='fin';G.at='hid';G.col=-1;G.run=null;C.grant(G);C.unsplit(G);const sp=C.split(G,'fin');return[{s:'scene',id:ARC.fin.intro},...(sp?[{s:'scene',id:sp}]:[]),{s:'map'}]}if(G.fin)return null;const sv=C.swayTurn(G);if(sv)return[{s:'scene',id:sv},{s:'hub'}];const l=C.letter(G);return l?[{s:'scene',id:l},{s:'hub'}]:null};
 /* 결말 뒤에 남은 것들 */
 /* 언제 어디서 그렇게 됐는지 */
 C.where=(G,k)=>{const w=G.wh[k];return w?`${w[1]}일째, ${w[0]?w[0]+'에서 ':''}${w[2]?'우리가 없는 동안 ':''}`:''};
-C.after=G=>{const p=[];for(const k in PPL){const s=C.life(G,k);if(!s||s=='met')continue;p.push([C.full(G,PPL[k].n),s=='dead'?C.where(G,k)+'죽었다.':s=='gone'?C.where(G,k)+'떠났다. 어디 있는지 아무도 모른다.':PPL[k].epi,s])}const c={};for(const k in G.own)c[G.own[k]]=(c[G.own[k]]||0)+1;return{people:p,own:Object.entries(c).map(([k,n])=>`${OWN[k]} ${n}`)}};
+/* 살아남은 사람의 마지막 한 줄. 내가 한 일이 그 사람의 하루에 남는다 */
+C.epi=(G,k)=>{const e=(EPI[k]||[]).find(x=>C.test(G,x[0]));return e?e[1]:C.pp(G,k).epi};
+C.after=G=>{const p=[];for(const k in PPL){const s=C.life(G,k);if(!s||s=='met')continue;p.push([C.full(G,PPL[k].n),s=='dead'?C.where(G,k)+'죽었다.':s=='gone'?C.where(G,k)+'떠났다. 어디 있는지 아무도 모른다.':C.epi(G,k),s])}const c={};for(const k in G.own)c[G.own[k]]=(c[G.own[k]]||0)+1;return{people:p,own:Object.entries(c).map(([k,n])=>`${OWN[k]} ${n}`)}};
 if(typeof module!='undefined')module.exports=C;
 
 /* ---- 카드 ---- 손에 든 것은 지금 사건의 것만 보인다. 이미 지나간 일은 손에서 사라진다 */
@@ -290,7 +298,7 @@ C.hand=G=>Object.keys(G.cd||{}).filter(k=>{const c=CARD[k];return c&&C.uses(k).i
 /* 다른 사건에서도 쓸 수 있는 것은 가방에 남는다 */
 C.bag=G=>Object.keys(G.cd||{}).filter(k=>CARD[k]&&CARD[k].t!='m'&&C.uses(k).some(a=>!G.done[a]));
 /* 사건에 들어설 때, 그 사건에 대해 아는 것이 떠오른다 */
-C.grant=G=>{for(const k of SITES.grant[G.arc]||[])if(!G.cd[k])G.cd[k]=G.day};
+C.grant=G=>{for(const k of SITES.grant[G.arc]||[])if(!G.cd[k]&&C.test(G,CARD[k].if))G.cd[k]=G.day};
 /* 그 사건의 이야기에 속하는 장면들. 카드는 여기서만 꺼낼 수 있다 */
 C.sceneOf=(m=>a=>{if(m[a])return m[a];const A=ARC[a],o=C.scenes.o,s=new Set(),q=[A.intro,...A.cols.flat().flatMap(n=>[n.sc,n.pre,n.post])].filter(Boolean);while(q.length){const x=q.pop();if(s.has(x)||!o[x])continue;s.add(x);for(const l of o[x])if(l.to&&l.to!='_end')q.push(l.to);if(C.fall[x])q.push(C.fall[x])}return m[a]=s})({});
 C.cardLock=(G,k)=>CARD[k].t=='m'&&C.ero(G)>=60?'침식 60 이상: 기억이 떠오르지 않는다':'';
@@ -301,9 +309,21 @@ C.here=(G,sc,seen)=>HERE[sc]||[...new Set([...(SITES.here[sc]||[]),...(seen||[])
 /* 줄에서 그 자리에 나타난 사람을 찾는다: 말한 사람, 소개된 사람 */
 C.speak=(l,seen)=>{const k=l.k=='say'?whoKey(l.who):'';if(k&&(PPL[k]||SINNER[k]||CNAME[k]||['dante','vergil','charon'].includes(k))&&k!='dante')seen.add(k);for(const m of(l.fx||'').matchAll(/\bmet:(\w+)/g))if(PPL[m[1]])seen.add(m[1])};
 /* 그 자리에 있는 사람. main 은 이 장면의 사람, side 는 곁에 있는 수감자들 */
-C.near=(G,l,bg)=>{const F=G.flags,main=[];for(const s of l){const m=s.match(/^(\w+)(?:@(\w+))?(?:\?(.+))?$/),k=m[1];if(m[2]&&m[2]!=bg||m[3]&&!C.test(G,m[3])||F['dead_'+k]||F['gone_'+k]||C.hurtNow(G,k))continue;main.push(k)}return{main,side:['dante',...Object.keys(SINNER)].filter(k=>!main.includes(k))}};
+C.near=(G,l,bg)=>{const F=G.flags,main=[];for(const s of l){const m=s.match(/^(\w+)(?:@(\w+))?(?:\?(.+))?$/),k=m[1];if(k=='charon'&&F.charon_gone||m[2]&&m[2]!=bg||m[3]&&!C.test(G,m[3])||F['dead_'+k]||F['gone_'+k]||C.hurtNow(G,k))continue;main.push(k)}return{main,side:['dante',...Object.keys(SINNER)].filter(k=>!main.includes(k))}};
 /* 카드를 꺼낸다. 장면 이름이나 줄 목록을 돌려준다. 사람마다 같은 카드에 한 번만 제대로 반응한다 */
-C.show=(G,c,w,sc)=>{const o=C.scenes.o,id=[`cx_${c}_${w}_${sc}`,`cx_${c}_${w}_${G.arc}`,`cx_${c}_${w}`].find(i=>o[i]&&C.test(G,CARDIF[i])),key=c+'>'+w,n=k=>G.cnt[k]=(G.cnt[k]||0)+1;
+C.heedId=(G,c,w,sc)=>[`cx_${c}_${w}_${sc}`,`cx_${c}_${w}_${G.arc}`,`cx_${c}_${w}`].find(i=>C.scenes.o[i]&&C.test(G,CARDIF[i]));
+/* 이 사람이 이 단서에 아직 들려주지 않은 이야기가 있는지 */
+C.heed=(G,c,w,sc)=>{const i=C.heedId(G,c,w,sc);return!!i&&!G.cdr[i]&&!C.cardLock(G,c)};
+C.heeds=(G,w,sc)=>C.hand(G).some(c=>C.heed(G,c,w,sc));
+/* 이 물건에 쓸 단서를 들고 있는지 */
+C.heedObj=(G,s,p)=>!!p.use&&!C.look(G,s).d[p.k]&&C.hand(G).some(c=>p.use[c]&&!C.cardLock(G,c));
+/* 두 번 빗나간 단서와 이야기 난이도에서는 알아볼 사람을 직접 짚어 준다 */
+C.missed=(G,c)=>Object.keys(G.cdr).filter(k=>k.startsWith(c+'>')&&!Object.keys(G.cdr).some(i=>i.startsWith(`cx_${c}_${k.split('>')[1]}`))).length;
+C.point=(G,c)=>G.diff==0||C.missed(G,c)>1;
+/* 이 사건에서 이 단서로 들을 이야기가 더 남았는지 */
+C.left=(G,c)=>Object.keys(C.scenes.o).some(i=>{if(!i.startsWith(`cx_${c}_`)||G.cdr[i])return false;const a=i.slice(4+c.length).split('_')[1];return!a||!ARC[a]||a==G.arc})||ARC[G.arc].cols.flat().some(n=>n.lk&&LOOK[n.lk].l.some(p=>p.use&&p.use[c]&&!((G.lk[n.lk]||{d:{}}).d[p.k])));
+C.clue=(G,c)=>CLUE[c+'@'+G.arc]||(CARD[c].a==G.arc||!G.arc?CLUE[c]:'')||CLUE[c]||'';
+C.show=(G,c,w,sc)=>{const id=C.heedId(G,c,w,sc),key=c+'>'+w,n=k=>G.cnt[k]=(G.cnt[k]||0)+1;
  if(id&&!G.cdr[id]){G.cdr[id]=G.cdr[key]=1;n('cdhit');return id}
  const again=G.cdr[key];G.cdr[key]=1;const t=again?2:CARD[c].t=='m'?0:1,m=n('cdmiss'),sus=w=='doh'||w=='dante'?0:CARD[c].t=='m'?(again?2:w=='vergil'?6:4):m>2?2:0,fx=sus?'sus+'+sus:'';
  if(GEN[w])return[{k:'say',who:C.whoN(w),x:GEN[w][t],fx}];

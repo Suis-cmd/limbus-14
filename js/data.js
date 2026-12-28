@@ -31,24 +31,24 @@ const FACTION={
  pequod:{x:1,n:'피쿼드호',kw:'burn',d:'기름은 끓고 배는 멈추지 않는다.',hp:6,p:P('고래기름',{},['win:burn:2:1','turn:@shield:4'])},
  rose:{x:1,n:'장미스패너 공방',kw:'tremor',d:'톱날이 달아오를 때까지가 준비 운동이다.',hp:4,p:P('과열된 톱날',{dmg:.05},['first:tremor:2:1','win:burst'])}
 };
-/* 투영용 소속 정보: 투영 조건 [종류, 값], 직급, 제복(옷, 옷 색, 고유색), 어울리는 무기와 죄악 */
+/* 투영용 소속 정보: 열리는 길(하나만 맞아도 열린다. m 길에서 만남, a 사건, r 접대, k 적), 직급, 제복(옷, 옷 색, 고유색), 어울리는 무기와 죄악 */
 const MIRROR={
- kurokumo:{q:['trust.ryoshu',2],r:['와카슈'],u:['haori','#25232e','#d23a35'],w:'sword',s:['wrath','lust','pride']},
- blade:{q:['trust.yisang',2],r:['칼잡이'],u:['haori','#e2dacb','#4aa3c9'],w:'sword',s:['pride','sloth','gloom']},
- liu:{q:['trust.heath',2],r:['6과 해결사'],u:['open','#5a1c22','#ec7a34'],w:'fist',s:['wrath','envy','lust']},
- seven:{q:['trust.outis',2],r:['6과 해결사'],u:['coat','#4a4d3c','#86b53f'],w:'sword',s:['glut','gloom','envy']},
- warp:{q:['trust.donqui',2],r:['2등급 정리 요원'],u:['collar','#33475c','#4aa3c9'],w:'dagger',s:['gloom','envy','glut']},
- dieci:{q:['trust.honglu',2],r:['6과 해결사'],u:['cape','#33475c','#e8bd55'],w:'fist',s:['sloth','gloom','lust']},
- tcorp:{q:['trust.meur',2],r:['2등급 징수직 직원'],u:['coat','#6a6256','#e8bd55'],w:'hammer',s:['sloth','wrath','pride']},
- zwei:{q:['trust.sinclair',2],r:['6과 해결사'],u:['army','#33475c','#ece6dc'],w:'great',s:['gloom','sloth','pride']},
- middle:{q:['kill.midbro',1],q2:['kills',10],r:['작은 아우'],u:['open','#2b2a33','#a457cf'],w:'fist',s:['envy','wrath','pride']},
- ncorp:{q:['kill.inq',1],q2:['trust.sinclair',4],r:['작은 망치'],u:['army','#e2dacb','#d23a35'],w:'hammer',s:['wrath','lust','pride']},
- thumb:{q:['kill.thumb',1],q2:['lv',6],r:['솔다토'],u:['fur','#5a1c22','#e8bd55'],w:'spear',s:['pride','wrath','lust']},
- index:{q:['trust.dante',3],r:['수행자'],u:['cape','#e2dacb','#4aa3c9'],w:'great',s:['gloom','pride','sloth']},
- ring:{q:['kill.painter',1],q2:['shards',4],r:['점묘파 스튜던트'],u:['worn','#6a6256','#ec7a34'],w:'spear',s:['lust','envy','glut']},
- rabbit:{q:['boss',3],r:['팀원'],u:['collar','#2b2a33','#ec7a34'],w:'dagger',s:['wrath','glut','envy']},
- pequod:{q:['trust.ishmael',3],r:['선원'],u:['scarf','#5a1c22','#ec7a34'],w:'spear',s:['wrath','envy','gloom']},
- rose:{q:['kill.rose',1],q2:['lv',5],r:['해결사'],u:['brace','#33475c','#e8bd55'],w:'great',s:['envy','sloth','wrath']}
+ kurokumo:{q:['a:tower','r:kurocloud','k:kuro'],r:['와카슈'],u:['haori','#25232e','#d23a35'],w:'sword',s:['wrath','lust','pride']},
+ blade:{q:['a:tower','r:swordgang','k:blade'],r:['칼잡이'],u:['haori','#e2dacb','#4aa3c9'],w:'sword',s:['pride','sloth','gloom']},
+ liu:{q:['m:liu','r:liu'],r:['6과 해결사'],u:['open','#5a1c22','#ec7a34'],w:'fist',s:['wrath','envy','lust']},
+ seven:{q:['m:seven','r:seven'],r:['6과 해결사'],u:['coat','#4a4d3c','#86b53f'],w:'sword',s:['glut','gloom','envy']},
+ warp:{q:['m:warp','a:warpx','a:station','r:warpcrew'],r:['2등급 정리 요원'],u:['collar','#33475c','#4aa3c9'],w:'dagger',s:['gloom','envy','glut']},
+ dieci:{q:['m:dieci','a:library'],r:['6과 해결사'],u:['cape','#33475c','#e8bd55'],w:'fist',s:['sloth','gloom','lust']},
+ tcorp:{q:['m:tcorp','a:timetax'],r:['2등급 징수직 직원'],u:['coat','#6a6256','#e8bd55'],w:'hammer',s:['sloth','wrath','pride']},
+ zwei:{q:['m:zwei','r:zwei'],r:['6과 해결사'],u:['army','#33475c','#ece6dc'],w:'great',s:['gloom','sloth','pride']},
+ middle:{q:['k:midbro','k:punk','a:yuro'],r:['작은 아우'],u:['open','#2b2a33','#a457cf'],w:'fist',s:['envy','wrath','pride']},
+ ncorp:{q:['k:inq','a:calw','a:photo'],r:['작은 망치'],u:['army','#e2dacb','#d23a35'],w:'hammer',s:['wrath','lust','pride']},
+ thumb:{q:['k:thumb','r:thumbs','a:hong'],r:['솔다토'],u:['fur','#5a1c22','#e8bd55'],w:'spear',s:['pride','wrath','lust']},
+ index:{q:['m:index','r:index','k:rien'],r:['수행자'],u:['cape','#e2dacb','#4aa3c9'],w:'great',s:['gloom','pride','sloth']},
+ ring:{q:['k:painter','a:ring','a:skein'],r:['점묘파 스튜던트'],u:['worn','#6a6256','#ec7a34'],w:'spear',s:['lust','envy','glut']},
+ rabbit:{q:['m:rabbit','r:rcorp'],r:['팀원'],u:['collar','#2b2a33','#ec7a34'],w:'dagger',s:['wrath','glut','envy']},
+ pequod:{q:['a:umida','a:lake','k:ahab'],r:['선원'],u:['scarf','#5a1c22','#ec7a34'],w:'spear',s:['wrath','envy','gloom']},
+ rose:{q:['k:rose','a:kcorp'],r:['해결사'],u:['brace','#33475c','#e8bd55'],w:'great',s:['envy','sloth','wrath']}
 };
 const WEAPON={sword:['도검','slash'],great:['대검','slash'],scythe:['낫','slash'],spear:['창','pierce'],dagger:['단검','pierce'],lance:['기창','pierce'],hammer:['전투망치','blunt'],fist:['건틀릿','blunt'],staff:['장봉','blunt']};
 

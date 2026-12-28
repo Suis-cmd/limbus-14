@@ -100,8 +100,13 @@ const HEFT={
 'fin.origin':[1.98, 0, 1],/* Lv21 추천 73% 8.5턴 쓰러짐 0.4, 모름 70% */
 'skein.rufo':[1.14, 3, 1.3],/* Lv21 추천 96% 9.5턴 쓰러짐 1.1, 모름 90% */
 };
-const HDIFF=[.3,.6,.6],BITE=[[17,.4],[14,.3],[11,.2],[8,.1]];
+const HDIFF=[0,.2,.5],BITE=[[17,.4],[14,.3],[11,.2],[8,.1]];
 /* 강적을 만난 때의 레벨이 낮으면 가볍고, 18부터 제 무게가 나온다 */
 C.ramp=lv=>Math.max(0,Math.min(1,(lv-6)/12));
 C.hard=(G,n)=>{const h=HEFT[C.fkey(G,n)],k=(HDIFF[G.diff]??1)*C.ramp(n.lv);return h?[1+(h[0]-1)*k,Math.round(h[1]*k),1+(h[2]-1)*k,G.diff>0&&C.ramp(n.lv)>=.88?h[3]||0:0]:[1,0,1,0]};
 C.bite=(G,n)=>{if(n.t=='bt')return 0;const b=BITE.find(x=>n.lv>=x[0]),t=(DIFF[G.diff]||DIFF[1]).bt;return b||t?+((b?b[1]:0)*(HDIFF[G.diff]??1)+t).toFixed(2):0};
+
+/* 마음: 앞의 선택을 기억하는 동료가 먼저 나서거나 물러선다. 싸움마다 한 사람만 보인다 */
+C.mood=(G,B,n)=>{if(n.whs)B.say_=n.whs;if(G.run||G.tl||!n.foes.some(f=>FOE[f]&&FOE[f].boss))return;const m=MOOD.find(m=>(!m.b||m.b.some(b=>n.foes.includes(b)))&&(!m.once||!(G.moods||{})[m.c])&&C.test(G,m.c)&&B.al.some(u=>u.id==m.k&&alive(u)));if(!m)return;const u=B.al.find(u=>u.id==m.k);if(m.once)(G.moods=G.moods||{})[m.c]=1;for(const v of m.all?B.al.filter(v=>alive(v)&&!v.dan):[u]){if(m.sh)v.sh+=m.sh;if(m.sp)v.sp=clamp(v.sp+m.sp,-45,45)}B.say_=m.x};
+/* 둘째 겹(js/deep.js): 어느 싸움인지와 난이도를 알려 주고, 강적마다 잰 체력과 위력을 얹는다 */
+{const cb=C.battle;C.battle=(G,n,known)=>{const B=cb(G,n,known);B.dd=G.diff;C.mood(G,B,n);B.dk=C.fkey(G,n);const x=E.dp(B);if(x){const v=DEEPV[B.dk]||DEEPV[B.g.k],u=B.g.u;if(v&&v[1]){u.max=u.hp=Math.max(1,Math.round(u.max*v[1]));if(v[2])u.ps=[...u.ps,P('겨눔',{pow:v[2]})]}}return B}}
