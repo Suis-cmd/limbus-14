@@ -87,6 +87,9 @@
  benoit:{h:'long',hc:'#5a4a40',e:'sharp',ec:'#e85a2a',sg:'#e86a3a',fit:'fur',c:'#4a2a24',w:'claw2',mask:'#eee6d8',horn:'#e0d6c4',z:1.26,bw:1.15},
  rufo:{h:'hood',hc:'#6a6a74',e:'sharp',ec:'#f0b02a',sg:'#e8402a',fit:'fur',c:'#3a3a44',w:'brush',wolf:1,mask:'#8a8a96',m:'none',z:1.14},
  bhunt:{h:'crop',hc:'#3a2c24',e:'sharp',ec:'#c9a45a',sg:'#b8863a',fit:'cape',c:'#5a2a24',w:'sword',m:'flat',mask:'#2a2420',z:1.04,bw:1.08},
+ cosimo:{h:'slick',hc:'#4a3026',e:'droopy',ec:'#8a7a6a',sg:'#a89078',fit:'collar',c:'#24242c',w:'rapier',m:'flat',tie:'#5a1c22',z:1.06},
+ kidsol:{h:'crop',hc:'#5a4636',e:'wary',ec:'#c89a5a',sg:'#c8a060',fit:'army',c:'#6a1f22',w:'none',m:'flat',z:.9},
+ witness:{h:'sweep2',hc:'#e8e6e0',e:'cool',ec:'#6a6a70',sg:'#a0a0a8',fit:'coat',c:'#5a5c62',w:'none',m:'flat',z:1.04},
  silvano:{h:'sweep2',hc:'#d8d4cc',e:'droopy',ec:'#8a9a8a',sg:'#c8a860',fit:'cape',c:'#3a4a3c',w:'rapier',m:'flat',beard:1,z:1.06},
  leandro:{h:'part',hc:'#5a3a24',e:'gentle',ec:'#d08a3a',sg:'#e0b050',fit:'collar',c:'#7a2a2c',w:'pistol',m:'grin',tie:'#e6d6a8',z:1.05},
  ottavia:{h:'sleek',hc:'#c8c0b8',e:'cool',ec:'#c04a3a',sg:'#d8a83a',fit:'fur',c:'#2c1c20',w:'pistol',m:'flat',tie:'#d8a83a',z:1.16},
@@ -145,3 +148,5 @@ Object.assign(BEAST,{
   P(`M48 ${44-q}Q46 ${10-q} 74 ${8-q}Q102 ${10-q} 100 ${44-q}Q98 ${72-q} 74 ${74-q}Q50 ${72-q} 48 ${44-q}Z`,'#f0c8a4');P(`M42 ${66-q}Q34 ${0-q} 74 ${-2-q}Q114 ${0-q} 106 ${70-q}Q98 ${50-q} 96 ${28-q}Q74 ${34-q} 54 ${28-q}Q52 ${50-q} 42 ${66-q}Z`,'#1a1a20',{fold:.1});P(`M58 ${44-q}h10M80 ${44-q}h10`,'#ff3a3a',{w:5,flat:1,tone:4});P(`M66 ${62-q}Q74 ${56-q} 82 ${62-q}`,'#4a0d16',{w:4});P('M62 100Q74 120 66 132','#d02a30',{w:6})}
 });
 }
+/* 갈림 이야기 셋째 묶음의 외형(tool/if) */
+for(const x of IFT)if(x.look)A.look[x.k]=x.look;

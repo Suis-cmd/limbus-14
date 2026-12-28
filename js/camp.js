@@ -30,7 +30,7 @@ for(const[k,c,v]of RISE_)SWAY[k]=[c,v];
 /* 적이 어느 편인가 */
 const FCAMP={};
 for(const l of `middle|donato,punk,midbro,ricardo,matthias
-thumb|hunter,crossbow,bhunt,silvano,leandro,ottavia,thumb,leiheng,valen
+thumb|hunter,crossbow,bhunt,silvano,leandro,ottavia,cosimo,thumb,leiheng,valen
 index|rien
 ring|docent,painter,callisto,fauve,fauve2,rufo
 web|yoru
@@ -71,7 +71,7 @@ silent:{t:['“…….”','“됐어. 말 안 해도 돼.”'],x:'sus-2,cred-2'
 /* 이름을 불러 주는 말. 자리에서 나를 떼어 내는 것은 늘 다른 사람의 목소리다 */
 const CALL={yisang:'$N. 그대의 이름이 그러하오. 내가 기억하고 있으니, 잠시 잊어도 좋소.',faust:'$N. 14번. 파우스트는 두 번 부르지 않습니다. …$N.',donqui:'$N 나리! 본인도 안다오, 그 옷이 벗겨지지 않는 기분을. 그러니 큰 소리로 부르겠소! $N!',ryoshu:'이.름. $N. 외웠다. 벗어.',meur:'네 이름을 말하겠다. $N. 확인을 요구하면 다시 말하겠다. $N.',honglu:'$N 씨. 봐요, 돌아보잖아요. 그럼 아직 $N 씨예요.',heath:'야, $N! …어, 봤냐? 쳐다봤어. 됐네, 뭐.',ishmael:'$N 님. 점검표에 그 이름으로 적혀 있어요. 다른 이름으로는 태워 드릴 수 없어요.',rodya:'$N~ 밥 먹자. 그 자리 사람 말고, 우리 $N 말이야.',sinclair:'저, 저도 불릴 때마다 돌아왔어요. 그러니까… $N 씨. $N 씨!',outis:'$N. 관등성명을 대라. …좋아. 그 이름이면 통과다.',gregor:'$N. 그 옷 말고 네 걸로 갈아입어. 담배 한 대 피울 동안 기다려 줄게.'};
 /* 강적을 만났을 때의 본모습 */
-const AWK_OF={};for(const l of `duel|silvano,gwakmu,leiheng,kimsat,im,silence,gs_shi,gs_liu,gs_xiao,gs_kurocloud
+const AWK_OF={};for(const l of `duel|silvano,cosimo,gwakmu,leiheng,kimsat,im,silence,gs_shi,gs_liu,gs_xiao,gs_kurocloud
 guard|guido,dongrang,crab,brandm,gs_thumbs,gs_hana,harvest
 hunger|laszlo,quixote,dulcinea,sancho,cassetti,barber,buffet,docent,souschef
 mirror|origin,t_yisang,rufo,callisto,conductor,gs_blueecho,gs_argalia
@@ -525,3 +525,5 @@ ${v.z}
 ?? 거울을 보고 나서 대답한다 {day+1,sus+4,ero+5}
 ?? 어제 일을 한 사람씩 찾아가 사과한다 {day+1,cred+4,pain+4}
 `)}
+/* 갈림 이야기 셋째 묶음(plus10.js) */
+for(const x of IFT){if(x.camp)FCAMP[x.k]=x.camp;if(x.awk)AWK_OF[x.k]=x.awk}

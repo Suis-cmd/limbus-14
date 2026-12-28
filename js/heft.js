@@ -88,6 +88,7 @@ const HEFT={
 'bona.ottavia':[1.13, 1, 1.06],/* Lv21 추천 88% 8.7턴 쓰러짐 1.3, 모름 90% */
 'tally.donato':[1.75, 5, 1.54],/* Lv21 추천 89% 9.0턴 쓰러짐 1.2, 모름 68% */
 'seja.gwakmu':[1.43, 9, 1.9],/* Lv21 추천 92% 10.0턴 쓰러짐 1.6, 모름 57% */
+'knot.cosimo':[1.31, 8, 1.84],/* 갈림 이야기 2~25편 */'stone.i15_foe':[1.11,6,1.6],'thirtyninth.i18_foe':[1.54,3,1.3],'unfinished.irene':[1.69,8,1.78],'scabbard.harumi':[1.26,7,1.72],'eleven.vasily':[1,4,1.42],'rats.simgong':[1.33,5,1.54],'queue.i19_foe':[1.42,5,1.5],'invite.i12_foe':[1.38,4,1.42],'thirteen.thirteen':[1.26,7,1.72],'chair.i07_foe':[2.1,9,1.9],'gate.i22_foe':[1.43,7,1.66],'thirteenth.i14_foe':[1,5,1.54],'lantern.adela':[1.28,6,1.6],'praise.i17_foe':[1.39,9,1.9],'threefires.i21_foe':[1.26,2,1.24],'answer.haben':[1.61,10,2.02],'twentyseven.isolde':[1.61,8,1.84],'twentyseventh.i23_foe':[1.5,4,1.42],'tenseconds.i24_foe':[1.15,4,1.42],'twentypages.i20_foe':[1.32,9,1.9],'fiftysix.arturo':[1,5,1.54],'maids.i02_foe':[1.27,7,1.72],'courier.theofil':[1.41,6,1.6],'hundred.seolwol':[1.23,5,1.54],/* Lv21 추천 91% 9.4턴 쓰러짐 1.4, 모름 62% */
 'bona.silvano':[1, 7, 1.72],/* Lv21 추천 94% 10.7턴 쓰러짐 2.0, 모름 73% */
 'sisyphe.souschef':[1.65, 7, 1.72],/* Lv19 추천 93% 10.3턴 쓰러짐 1.3, 모름 63% */
 'sisyphe.brandm':[1.81, 1, 1.06],/* Lv20 추천 91% 9.2턴 쓰러짐 1.3, 모름 77% */

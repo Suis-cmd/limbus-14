@@ -255,8 +255,8 @@ C.finish=(G,id)=>{G.done[id]='done';C.cardEnd(G,id);const a=ARC[id];if(a.canon&&
 /* ---- 행선지 회의 ---- */
 C.need2=(G,id)=>25+(ARC[id].canon?0:12)+(ARC[id].risk||0);
 C.meet=(G,id)=>{const a=ARC[id],o=C.order(G),d=C.dist(G.at,a.r),L=['!bus','단테| 〈다음 행선지를 정하자. $N, 뭐 보이는 거 있어?〉',`“${REG[a.r].n}. ${a.pitch}”`];
- if(id==o)L.push('베르길리우스| 마침 본사 지시도 그곳이다. 출발하지.',a.react?`${SINNER[a.who].n}| ${a.react}`:'카론| 부릉부릉.','{go_ok}');
- else{L.push(o?`베르길리우스| 지시서에는 ${REG[ARC[o].r].n}라고 적혀 있다. 기한은 ${Math.max(0,C.due(G,o)-G.day)}일 남았다.`:'베르길리우스| 지시서는 비어 있다. 아무 데나 가도 된다는 뜻은 아니지만.');if(a.react)L.push(`${SINNER[a.who].n}| ${a.react}`);
+ if(id==o)L.push('베르길리우스| 마침 본사 지시도 그곳이다. 출발하지.',a.react?`${a.by||SINNER[a.who].n}| ${a.react}`:'카론| 부릉부릉.','{go_ok}');
+ else{L.push(o?`베르길리우스| 지시서에는 ${REG[ARC[o].r].n}라고 적혀 있다. 기한은 ${Math.max(0,C.due(G,o)-G.day)}일 남았다.`:'베르길리우스| 지시서는 비어 있다. 아무 데나 가도 된다는 뜻은 아니지만.');if(a.react)L.push(`${a.by||SINNER[a.who].n}| ${a.react}`);
   if(G.cred>=C.need2(G,id))L.push('단테| 〈지금까지 $N 말이 맞았어. 그쪽으로 가자.〉','베르길리우스| …당신이 정했다면 됐습니다, 단테. 저는 운전석에 전할 뿐이니.','{go_ok}');
   else L.push(G.cred+15>=C.need2(G,id)?'단테의 초침이 망설였다. 조금만 더 밀면 넘어올 것 같았다.':'단테의 초침이 망설였다. 아직 내 말 하나로 버스를 돌릴 수는 없었다.','?K 아직 일어나지 않은 일을 하나 꺼내 증명한다 {cred+5,sus+7,go_ok}',`?T ${C.josa(SINNER[a.who].n,'이','가')} 거들어 준다 [trust.${a.who}>=3] {trust.${a.who}+1,go_ok}`,'?? 베르길리우스에게 맞선다. “이번엔 지시서가 틀렸습니다.” {sus+12,trust.vergil-1,go_ok}','?? 이번에는 접는다','[!go_ok] 베르길리우스| 현명하군. 보는 것과 우기는 것은 다르다.','[!go_ok] >_end','단테| 〈…이번에는 $N 말대로 하자.〉')}
  if(d)L.push('카론| 카론은 길 알아. 버스가 알아.');return L.map(C_line)};

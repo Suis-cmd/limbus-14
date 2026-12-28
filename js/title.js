@@ -150,6 +150,7 @@ orso|피쿼드호 요리사
 rowen|워더링하이츠 하녀
 nina|라만차랜드 매표원
 seol|홍루의 대역
+cosimo|엄지 처형인
 silvano|보냐텔리 가문 검술 스승
 leandro|보냐텔리 가문 후계
 ottavia|엄지 언더보스
@@ -161,6 +162,7 @@ berta|xu_boss_seen=구더기 왕자;병원 세탁부
 flavio|구 G사 군의관
 gwakmu|좌의정 호위무사
 mungyeom|좌의정댁 서리`.split('\n')){const[k,t]=l.split('|');if(!PPL[k])throw Error('직책 '+k);TITLE[k]=t.split(';').map(x=>x.includes('=')?x.split('='):['',x])}
+for(const x of IFT)if(x.t)TITLE[x.k]=[['',x.t]];
 C.ttl=(G,k)=>{const l=TITLE[k];if(!l)return'';const x=l.find(([c])=>C.test(G,c));return x?x[1]:''};
 /* 대본 이름으로 찾는다. 별명으로 부른 이름(은둔자, 간수…)에는 정체가 새지 않게 붙이지 않는다 */
 C.ttlN=(G,n)=>{const k=whoKey(n);return k&&PPL[k]&&(PPL[k].n==n||n=='브누아'||PPL[k].oc&&PPL[k].n.startsWith(n+' '))?C.ttl(G,k):''};
