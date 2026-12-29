@@ -131,3 +131,6 @@ html .flow{position:fixed;z-index:6;background:#120d0e;display:flex;flex-directi
 .hd_{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}.hd_ button{background:none;border:0;padding:4px 2px;margin:-4px 0;min-height:0;color:#ffd9a0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 html .flow.in{position:static;border:1px solid var(--line);color:inherit;background:none;color:#f3e9d8;background:#120d0e;border-radius:4px}.mate small{color:#e8cfa6}
 @media(orientation:landscape) and (min-width:560px) and (max-height:560px){.fl_{display:grid;grid-template-columns:1fr 1fr;align-content:start}.fl_ .gm,.fl_ .st{grid-column:1/-1}.fr{grid-template-columns:26px minmax(0,1fr) 24px minmax(0,1fr) 26px;padding:3px 7px;gap:0 5px}.fc{width:26px;height:26px}.fr>span b{font-size:12.5px}.fr>span small{font-size:11.5px}.fr em{font-size:12px}.fh{padding:2px 8px}.fh b{font-size:14px}.fh strong{font-size:15px}.fr.gm,.fr.st{font-size:12px}}
+
+/* 안내가 칸보다 길면 눌러서 전부 본다 */
+.info{position:relative}.info.lg{cursor:pointer;overflow:hidden}.info.lg::after{content:"전체 보기";position:absolute;right:0;bottom:0;padding:1px 6px 1px 18px;font-size:12px;font-weight:700;color:#f0c878;background:linear-gradient(90deg,transparent,#16110f 14px)}.itx{font-size:16px;line-height:1.6}.itx b.n{font-weight:500}

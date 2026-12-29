@@ -271,7 +271,7 @@ C.finish=(G,id)=>{G.done[id]='done';C.cardEnd(G,id);const a=ARC[id];if(a.canon&&
 C.need2=(G,id)=>25+(ARC[id].canon?0:12)+(ARC[id].risk||0);
 C.meet=(G,id)=>{const a=ARC[id],o=C.order(G),d=C.dist(G.at,a.r),L=['!bus','단테| 〈다음 행선지를 정하자. $N, 뭐 보이는 거 있어?〉',`“${REG[a.r].n}. ${a.pitch}”`,...C.tills(G,id).map(k=>`파우스트| 그곳에 먼저 가면 ${REG[ARC[k].r].n}의 ‘${ARC[k].n}’ 건은 우리 없이 끝날 것입니다.`)];
  if(id==o)L.push('베르길리우스| 마침 본사 지시도 그곳이다. 출발하지.',a.react?`${a.by||SINNER[a.who].n}| ${a.react}`:'카론| 부릉부릉.','{go_ok}');
- else{L.push(o?`베르길리우스| 지시서에는 ${REG[ARC[o].r].n}라고 적혀 있다. 기한은 ${Math.max(0,C.due(G,o)-G.day)}일 남았다.`:'베르길리우스| 지시서는 비어 있다. 아무 데나 가도 된다는 뜻은 아니지만.');if(a.react)L.push(`${a.by||SINNER[a.who].n}| ${a.react}`);
+ else{L.push(o?`베르길리우스| 지시서에는 ${C.josa(REG[ARC[o].r].n,'이라고','라고')} 적혀 있다. 기한은 ${Math.max(0,C.due(G,o)-G.day)}일 남았다.`:'베르길리우스| 지시서는 비어 있다. 아무 데나 가도 된다는 뜻은 아니지만.');if(a.react)L.push(`${a.by||SINNER[a.who].n}| ${a.react}`);
   if(G.cred>=C.need2(G,id))L.push('단테| 〈지금까지 $N 말이 맞았어. 그쪽으로 가자.〉','베르길리우스| …당신이 정했다면 됐습니다, 단테. 저는 운전석에 전할 뿐이니.','{go_ok}');
   else L.push(G.cred+15>=C.need2(G,id)?'단테의 초침이 망설였다. 조금만 더 밀면 넘어올 것 같았다.':'단테의 초침이 망설였다. 아직 내 말 하나로 버스를 돌릴 수는 없었다.','?K 아직 일어나지 않은 일을 하나 꺼내 증명한다 {cred+5,sus+7,go_ok}',`?T ${C.josa(SINNER[a.who].n,'이','가')} 거들어 준다 [trust.${a.who}>=3] {trust.${a.who}+1,go_ok}`,'?? 단테에게 한 번만 믿어 달라고 한다. “이번에는 지시서가 틀렸습니다.” {sus+12,trust.vergil-1,go_ok}','?? 이번에는 접는다','[!go_ok] 베르길리우스| 현명하군. 보는 것과 우기는 것은 다르다.','[!go_ok] >_end','단테| 〈…알았어. 이번에는 $N 말대로 하자. 베르길리우스, 그쪽으로 가 줘.〉')}
  if(d)L.push('카론| 카론은 길 알아. 버스가 알아.');return C.drive(G,L.map(C_line))};
@@ -345,9 +345,15 @@ C.look=(G,s)=>G.lk[s]||(G.lk[s]={t:0,d:{}});
 C.lookL=(G,s)=>LOOK[s].l.filter(p=>(!p.if||C.test(G,p.if))&&(p.p||C.near(G,[p.k]).main.length));
 C.lookCost=(G,s)=>{const o=C.look(G,s).t-LOOK[s].free;return o<0?0:4+o*2};
 C.lookWorn=G=>Math.min(C.cond(G,'me').hp,C.cond(G,'dante').hp)<.3;
-C.lookLock=(G,s,p)=>!p.a[C.look(G,s).d[p.k]||0]?'':C.lookCost(G,s)&&C.lookWorn(G)?'더 버티면 쓰러진다':'';
-/* 한 칸을 써서 조사한다. 시간이 넘으면 그만큼 다친다 */
-C.lookGo=(G,s,p)=>{const st=C.look(G,s),d=st.d[p.k]||0,c=C.lookCost(G,s),r=c?C.apply(G,'heal-'+c):[];st.t++;st.d[p.k]=d+1;return{id:p.a[d][1],r}};
+C.lookLock=(G,s,p)=>!p.a[C.look(G,s).d[p.k]||0]?'':C.lookTired(G,s);
+/* 조사하거나 단서를 꺼낼 때마다 한 칸을 쓴다. 시간이 넘으면 모두가 다치고, 그동안 강적이 싸울 준비를 마친다 */
+C.lookSpend=(G,s)=>{const c=C.lookCost(G,s),r=c?C.apply(G,'heal-'+c+',edge-2'):[];C.look(G,s).t++;return r};
+C.lookTired=(G,s)=>C.lookCost(G,s)&&C.lookWorn(G)?'더 버티면 쓰러진다':'';
+C.lookShow=(G,s,c,w)=>{const r=C.lookSpend(G,s);return{id:C.show(G,c,w,s),r}};
+/* 남긴 시간(셋까지)은 싸울 준비에 쓴다 */
+C.lookLeft=(G,s)=>clamp(LOOK[s].free-C.look(G,s).t,0,3)*2;
+C.lookEnd=(G,s)=>{const n=C.lookLeft(G,s);return n?C.apply(G,'edge+'+n):[]};
+C.lookGo=(G,s,p)=>{const st=C.look(G,s),d=st.d[p.k]||0,r=C.lookSpend(G,s);st.d[p.k]=d+1;return{id:p.a[d][1],r}};
 /* 카드를 물건에 쓴다. 맞으면 그 물건은 끝까지 본 것이 된다 */
 C.lookUse=(G,s,p,c)=>{const id=(p.use||{})[c];if(!id||C.look(G,s).d[p.k])return'';C.look(G,s).d[p.k]=p.a.length;G.cnt.cdhit=(G.cnt.cdhit||0)+1;return id};
 /* 예전 판의 저장: 사건 도중이면 새로 생긴 칸만큼 자리를 옮기고, 그 사건의 기억을 쥐여 준다. d02 는 한 판 먼저 옮겼으므로 카드가 없던 저장만 옮긴다 */
