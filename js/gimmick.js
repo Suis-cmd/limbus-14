@@ -256,7 +256,7 @@ dulcinea:{who:'donqui',n:'집 나간 언니',r:'조명이 돈키호테를 더 �
  start(B,b,s,q){if(canAct(q)&&E.rng()<.5)B.g.s.t=q},win(B,b,s,q,W){if(W===q&&B.g.s.t===q)for(const f of Hp_.foes(B)){E.sp(f,-10);Hp_.frag(B,f,1)}}},
 quixote:{who:'donqui',n:'산초의 창',r:'돈키호테가 아버지에게 합으로 이길 때마다 고인 피가 15 흩어진다.',win(B,b,s,q,W,L){if(W===q&&L===b)B.g.s.b=Math.max(0,(B.g.s.b||0)-15)}},
 heishou:{who:'honglu',n:'이홍원의 지름길',r:'홍루는 등불이 어디 걸려 있는지 안다. 첫 턴이 밝다.',start(B){if(B.turn==1){B.g.s.lit=1;B.hide=false}}},
-jiamu:{who:'honglu',n:'처음 하는 말대꾸',r:'홍루가 가모에게 합으로 이기면 모두의 침잠과 순종이 사라지고, 말대꾸가 한 턴 빨리 돌아온다.',win(B,b,s,q,W,L){if(W!==q||L!==b)return;for(const u of B.al)delete u.st.sink;B.g.o.n={};B.g.o.h={};B.g.s.cd=Math.max(0,(B.g.s.cd||0)-1)}},
+jiamu:{who:'honglu',n:'처음 하는 말대꾸',r:'홍루가 가모에게 합으로 이기면 모두의 침잠과 순종이 사라지고, 다 같이 금지를 어겨 가모의 말문을 막는 방법을 한 턴 빨리 다시 쓸 수 있다.',win(B,b,s,q,W,L){if(W!==q||L!==b)return;for(const u of B.al)delete u.st.sink;B.g.o.n={};B.g.o.h={};B.g.s.cd=Math.max(0,(B.g.s.cd||0)-1)}},
 docent:{who:'ryoshu',n:'가짜 그림',r:'료슈가 공격한 턴에는 칠해진 색 하나가 벗겨진다.',plan(B,b,s,q){if(Hp_.att(B).some(x=>x.u===q)&&B.g.s.c.length){const c=B.g.s.c.shift();Hp_.say(B,`료슈가 ${SIN[c][0]}의 색을 긁어냈다`)}}},
 thumb:{who:'outis',n:'옛 전쟁의 예법',r:'오티스는 상급자에게 덤빈 사람으로 세지 않는다.'},
 yoru:{who:'ryoshu',n:'그물에서 자란 사람',r:'료슈에게는 실이 걸리지 않는다. 거미집에 이미 묶여 있는 사람이기 때문이다. 료슈가 소지 아비에게 합으로 이기면 소지 아비의 호흡이 흩어진다.',win(B,b,s,q,W,L){if(W===q&&L===b)delete b.st.poise}},
