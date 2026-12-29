@@ -3,7 +3,7 @@
 C.ECO={};
 {const add=(id,n,now,late)=>{const L=C.scenes.o[id];let hit=0;for(let i=0;i<L.length&&!hit;i++)if(L[i].k=='ch'){let j=i;while(L[j]&&L[j].k=='ch')j++;const cs=L.slice(i,j),want=ECHO_AT[id]||0;if(want&&!cs.some(c=>c.x.includes(want))){i=j;continue}
   const c=cs[n],key='e_'+id+'_'+n;if(!c||c.to)throw Error('선택의 결과: 없는 선택지 '+key);c.fx=[c.fx,key].filter(Boolean).join(',');
-  if(now){const l=C_line(now);l.w=l.w?key+'&'+l.w:key;L.splice(j+(L[j-1].ec||0),0,l)}
+  if(now){const ls=now.split(' / ').map((x,q)=>{const l=C_line(x);if(q)l.on=1;l.w=l.w?key+'&'+l.w:key;return l});L.splice(j+(L[j-1].ec||0),0,...ls)}
   if(late){const l=C_line(late),s='eco_'+id+'_'+n;C.scenes.o[s]=[C_line('!bus'),l.w?{...l,w:''}:l];C.scenes.ids.push(s);C.ECO[key]={s,c:l.w||'',d:id.startsWith('t_')?4:3}}hit=1}
   if(!hit)throw Error('선택의 결과: 자리 없음 '+id)};
  let ids=[];for(const l of ECHO.join('\n').split('\n')){const s=l.trim();if(!s)continue;if(s[0]=='#'){const k=s.slice(1);ids=k.endsWith('*')?C.scenes.ids.filter(x=>x.startsWith(k.slice(0,-1))):[k];if(!ids.length||!C.scenes.o[ids[0]])throw Error('선택의 결과: 없는 장면 '+k);continue}

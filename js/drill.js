@@ -1,7 +1,7 @@
 /* 거울 너머에서 익힌 것. 강한 적일수록 뒤로 갈수록 ‘거울의 기운’을 끌어 쓰고, 우리는 로보토미 본사와 도서관에서 익힌 만큼 그것을 버틴다.
    점수: 두 장을 끝내면 6점씩, 시련을 막거나 부장을 깨닫게 하면 3점, 손님과 싸워 이기면 2점, 말로 돌려보내면 1점. 3점마다 한 단계, 여덟 단계까지.
    LEAK: 적에게 실리는 한 단계의 [체력, 주는 피해] 비율. 난이도마다 다르다 */
-const LEAK=[[.03,.025],[.065,.052],[.045,.04]],DR={arc:6,ord:3,se:3,win:2,talk:1,step:3,max:8,dmg:.055,tk:.045};
+const LEAK=[[.03,.025],[.057,.046],[.045,.04]],DR={arc:6,ord:3,se:3,win:2,talk:1,step:3,max:8,dmg:.055,tk:.045};
 Object.assign(C,{
  drillP:G=>{const a=G.ab||{},r=(G.rec||{}).done||{},w=Object.values(r);return(G.done.lobcorp=='done'?DR.arc:0)+(G.done.ruina=='done'?DR.arc:0)+(a.ord||0)*DR.ord+Object.values(a.se||{}).filter(Boolean).length*DR.se+w.filter(x=>x==1).length*DR.win+w.filter(x=>x==2).length*DR.talk},
  drill:G=>Math.min(DR.max,Math.floor(C.drillP(G)/DR.step)),

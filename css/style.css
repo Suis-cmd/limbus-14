@@ -202,3 +202,9 @@ label.f{display:block;margin:0 0 18px}label.f>span,.lab{display:block;font-weigh
 .drl b{font-weight:700}.note.drl{margin-top:12px;font-size:15px;line-height:1.6}.drb{margin:12px 0}.drb ul{margin:8px 0 0;padding-left:20px}.drb summary small{display:block;opacity:.75;font-weight:400}
 /* 공략 단서 */
 .tips{margin:12px 0}.tips summary b{color:inherit}.tips summary small{display:block;opacity:.75;font-weight:400}.tips p{border-top:1px solid var(--line);padding-top:10px;margin:10px 0 0}.tips q{quotes:'“' '”'}.tips .lk_{opacity:.6}
+
+/* 안내 모아 보기 */
+.gdt{margin:14px 0 12px}.gdl{display:grid;gap:8px}.gdl .how{margin:0}.gdl .how summary{padding:10px 0}.gdl .how small{display:block;margin-top:2px}.gdl .how p{margin:10px 0 0}.gdl .how button{margin-top:12px}
+
+/* 이미 끝난 일을 늦게 찾아가는 곳 */
+.lth{font-size:18px;margin:18px 0 4px}.arc.lt_{border-top:2px dashed var(--line)}.arc.lt_ h3{font-size:20px}.arc.lt_ button{min-height:46px}.pin.lt_{border-style:dashed;border-color:var(--ink);color:var(--ink)}

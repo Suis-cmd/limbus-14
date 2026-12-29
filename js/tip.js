@@ -28,15 +28,22 @@ const TIP={
   ['me','한 번 싸워 보니 무엇이 잘 듣는지 알겠다.','참격 공격과 분노 죄악이 잘 듣는다. 관통 공격과 우울 죄악은 잘 듣지 않는다.','know','이 강적과 한 번 싸운다']],
  dongrang:[
   ['yisang','동랑은 가장 아프게 당한 것을 잊지 않소. 다음에는 반드시 그것부터 막을 것이오.','동랑은 이번 턴에 자신에게 가장 큰 피해를 입힌 공격 유형을 다음 턴에 막는다. 참격, 관통, 타격을 턴마다 바꾸자. 막힌 유형을 아무도 쓰지 않으면 동랑이 취약해진다.',''],
-  ['yeongchae','상패를 보면 같은 연구로 두 번 받은 게 없어요. 똑같은 걸 다시 가져가면 화를 내셨거든요.','공격하는 사람 수가 지난 턴과 같으면 모두가 체력을 잃는다. 세 명, 네 명, 세 명처럼 턴마다 인원을 바꾸고 나머지는 수비시키자.','cd.e_gmilk','K사 연구소의 사무실에서 동랑의 서랍을 연다'],
+  ['me','받은 상을 보면 같은 연구로 두 번 받은 것이 없다. 동랑은 똑같은 것을 다시 내밀면 인정하지 않는 사람이다.','공격하는 사람 수가 지난 턴과 같으면 모두가 체력을 잃는다. 세 명, 네 명, 세 명처럼 턴마다 인원을 바꾸고 나머지는 수비시키자.','cd.e_gmilk','K사 연구소의 사무실에서 동랑의 서랍을 연다'],
   ['yisang','그는 이길 때마다 도리어 허전해하는 사람이오. 채우려 할수록 비어 가는구료.','동랑이 합에서 이길 때마다 공허가 쌓이고, 넷이 되면 스스로 흐트러진다. 공허가 2 이상일 때는 말을 걸어 설득할 수도 있다. 합에서 몇 번 졌다고 서두르지 말자.','trust.yisang>=3','이상의 신뢰를 3까지 올린다'],
   ['me','한 번 싸워 보니 무엇이 잘 듣는지 알겠다.','색욕 죄악이 잘 듣고 질투 죄악은 잘 듣지 않는다. 참격, 관통, 타격은 모두 똑같이 듣는다.','know','이 강적과 한 번 싸운다']]
 };
-const TIPN={beck:'베크',yeongchae:'영채'};
 /* 지금 아는 단서를 적어 두고, 번호를 돌려준다 */
 C.tips=(G,M,k)=>{const l=TIP[k];if(!l)return[];const m=M.tip=M.tip||{};
  return l.filter((t,i)=>m[k+i]||((t[3]=='know'?(M.know||{})[k]:C.test(G,t[3]))?m[k+i]=1:0))};
-C.tipWho=w=>w=='me'?'나':SINNER[w]?SINNER[w].n:TIPN[w];
+C.tipWho=w=>w=='me'?'나':SINNER[w]?SINNER[w].n:PPL[w].n;
+/* 단서를 손에 넣은 자리에서 그 단서가 어느 강적에게 쓸모 있는지 떠올린다 */
+C.tipCard=(G,M,c)=>{const o=[],m=M.tip=M.tip||{};for(const k in TIP)TIP[k].forEach((t,i)=>{if(t[3]=='cd.'+c&&!m[k+i]&&G.cd[c]){m[k+i]=1;if(SINNER[t[0]])o.push({k:'nar',x:`${C.josa(C.tipWho(t[0]),'이','가')} 다가와 그것을 함께 들여다보았다.`});o.push(...C.tipSay(t))}});return o};
+C.tipSay=t=>[t[0]=='me'?{k:'nar',x:t[1]}:{k:'say',who:C.tipWho(t[0]),x:t[1]},{k:'sys',x:'공략 단서: '+t[2]}];
+/* 강적과 싸우기 직전: 처음 듣는 단서만 말로 들려준다. 약점은 싸운 뒤에 알게 되므로 여기서는 말하지 않는다 */
+C.tipTalk=(G,M,n)=>{if(G.run||!n||n.t!='boss')return 0;const k=E.gimOf(n.foes),l=TIP[k];if(!l)return 0;const m=M.tip=M.tip||{},w=l.map((t,i)=>i).filter(i=>l[i][3]!='know'&&!m[k+i]&&C.test(G,l[i][3])&&!C.tipGone(G,l[i][0]));if(!w.length)return 0;for(const i of w)m[k+i]=1;G.tpk={k,w,bg:n.bg||(ARC[G.arc]||{}).bg||'bus'};return 1};
+C.tipGone=(G,w)=>w!='me'&&(G.flags['dead_'+w]||G.flags['gone_'+w]||C.hurtNow(G,w));
+C.scenes.o.tiptalk=[C_line('!bus'),C_line('싸움이 시작되기 전에 준비할 것을 떠올렸다.')];C.scenes.ids.push('tiptalk');
+{const ln=C.lines;C.lines=(G,id)=>{if(id!='tiptalk'||!G||!G.tpk||!TIP[G.tpk.k])return ln(G,id);const{k,w,bg}=G.tpk,t=w.map(i=>TIP[k][i]).filter(Boolean),a=t[0]&&t[0][0];return[{k:'bg',v:bg},{k:'nar',x:/^wf_/.test(k)?(a=='me'?'다시 맞붙기 전에, 나는 저 상대에 대해 알아낸 것을 떠올렸다.':`다시 맞붙기 전에 ${C.josa(C.tipWho(a),'이','가')} 숨을 고르며 말했다.`):a=='me'?'싸움이 시작되기 전에, 나는 저 상대에 대해 아는 것을 떠올렸다.':`싸움이 시작되기 전에 ${C.josa(C.tipWho(a),'이','가')} 목소리를 낮추어 말했다.`},...t.flatMap(C.tipSay)]}}
 if(typeof document!='undefined'){
  globalThis.tipBox=(k,open)=>{const l=TIP[k];if(!l)return'';const n=C.tips(G,M,k);return`<details class="how tips"${open?' open':''}><summary><span><b>공략 단서 ${n.length}/${l.length}</b><small>한 번 들은 단서는 다음 회차에도 남는다</small></span></summary>${l.map(t=>n.includes(t)?`<p><q>${esc(t[1])}</q> <small>${esc(C.tipWho(t[0]))}</small><br><b>${esc(t[2])}</b></p>`:`<p class="lk_"><b>아직 모르는 단서</b><br>얻는 방법: ${esc(t[4])}</p>`).join('')}</details>`};
 }

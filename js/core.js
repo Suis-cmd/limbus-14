@@ -63,6 +63,7 @@ C.apply=(G,fx)=>{const out=[];if(!fx)return out;for(const f of fx.split(',')){le
  if(f.startsWith('idn:')){C.idOpen(G,f.slice(4));continue}
  if(f.startsWith('card:')){const c=f.slice(5);if(!CARD[c])throw Error('카드 '+c);if(!G.cd[c]){G.cd[c]=G.day;out.push({x:`「${CARD[c].n}」`,card:c})}continue}
  if(f.startsWith('drop:')){const c=f.slice(5);if(G.cd[c]){delete G.cd[c];out.push({x:`건넸다: 「${CARD[c].n}」`,bad:1})}continue}
+ if(f.startsWith('clr:')){delete G.flags[f.slice(4)];continue}
  if(f.startsWith('end:')){out.push({end:f.slice(4)});continue}
  if(m=f.match(/^(own|met|ally|hurt|gone|dead):(\w+)$/)){const[,a,b]=m;if(a=='own'){if(!OWN[b])throw Error('효과 '+f);C.own(G,G.arc,b);out.push({x:b=='us'?`황금가지 회수 (우리 ${C.ours(G)})`:`황금가지: ${OWN[b]}`,bad:b!='us'&&b!='none'})}else{const x=C.person(G,a,b);if(x)out.push(x)}continue}
  if(m=f.match(/^([\w.]+)([+-])(\d+)$/)){const v=+(m[2]+m[3]),k=m[1];let n=0;if(!v)continue;const lab=(n,bad)=>out.push({x:`${n} ${v>0?'+':''}${v}`,bad:bad?v>0:v<0});
@@ -148,7 +149,7 @@ C.draft=(G,f)=>{const m=MIRROR[f];return{k:'',n:C.facN(f),fac:f,wp:m.w,def:'guar
 C.project=(G,k)=>{if(!k){G.pon='';return''}if(G.pon==k)return'';if(!(G.proj||[]).some(p=>p.k==k))return'사라진 투영입니다';const pn=C.wearSp(G.proj.find(p=>p.k==k).fac,G),c=C.cond(G,'me');if(c.sp-pn<-45)return'정신이 버티지 못합니다. 하루 쉬고 나서 바꾸세요';c.sp-=pn;G.pon=k;return''};
 
 /* ---- 전투 준비와 정산 ---- */
-const DIFF=[{n:'이야기',hp:1.05,pow:0,dm:1,lo:0,bt:0,d:'전투보다 이야기를 보고 싶을 때'},{n:'표준',hp:1.265,pow:0,dm:1.1,lo:.35,bt:0,d:'위력과 속도를 보고 골라야 이긴다'},{n:'악몽',hp:1.4,pow:1,dm:1.2,lo:.5,bt:.8,d:'거의 매번 최선을 골라야 끝을 본다'}];
+const DIFF=[{n:'이야기',hp:1.05,pow:0,dm:1,lo:0,bt:0,d:'전투보다 이야기를 보고 싶을 때'},{n:'표준',hp:1.42,pow:0,dm:1.15,lo:.35,bt:0,d:'위력과 속도를 보고 골라야 이긴다'},{n:'악몽',hp:1.47,pow:1,dm:1.25,lo:.5,bt:.8,d:'거의 매번 최선을 골라야 끝을 본다'}];
 C.foe=(G,id,lv,dp=0,gp=0)=>{const d={...FOE[id],id},df=DIFF[G.diff];if(d.mirror){const p=E.playerDef({...G,lv:Math.ceil(G.lv*.6)},1);d.sk=p.sk;d.res=p.res;d.n=`원본 ${G.name}`;d.sr={[G.weak]:1.5}}
  const pw=df.pow+(d.boss?1:0)+(lv>=6?1:0)+(lv>=13&&!d.mirror?1:0)+(d.boss?dp:gp);return E.unit(d,1,lv,{id,hpm:df.hp*(d.boss?1.25:1)*(d.mirror?1:1+Math.max(0,lv-5)*.018),ps:pw?[P('기세',{pow:pw})]:[]})};
 C.ally=(G,id,l=[])=>{const sl=id=='me'?C.stainLv(G):0;const c=C.cond(G,id),tr=G.trust[id]||0,ps=id!='me'&&tr>=3?[P('신뢰',{dmg:.04*Math.floor(tr/3)},['battle:@sp:5'])]:[];if(sl)ps.push(P('몸에 밴 자리',{dmg:sl*.04}));ps.push(...C.synPs(G,l,id));return E.unit(id=='me'?E.playerDef(G):C.sin(G,id),0,G.lv,{id,hp:c.hp,sp:c.sp,ps})};
@@ -245,9 +246,9 @@ C.acc=G=>clamp(100-G.dev*4,10,100);
 C.drift=G=>{const n=G.dev>=18?3:G.dev>=11?2:G.dev>=5?1:0;while((G.cnt.drift||0)<n){G.cnt.drift=(G.cnt.drift||0)+1;for(const k in ARC){const a=ARC[k];if(a.x||G.done[k]||k==G.arc)continue;const h=(k.length*7+k.charCodeAt(0)*3+G.cnt.drift*5)%4,room=C.due(G,k)-Math.max(a.open+6,G.day+4);G.shift[k]=(G.shift[k]||0)+clamp(h,0,Math.max(0,room))}}};
 C.tell=(G,x)=>{G.news.push({d:G.day,x});if(G.news.length>60)G.news.shift()};
 /* 하루씩 넘기며, 기한이 지난 사건은 우리 없이 끝난다 */
-/* 갈림 사건은 한꺼번에 셋까지만 열린다. 먼저 끝나거나 지나간 자리에 다음 것이 들어온다. 열린 날부터 스무 날(늦어도 여든여덟째 날)이 마감이고,
+/* 갈림 사건은 한꺼번에 넷까지만 열린다. 먼저 끝나거나 지나간 자리에 다음 것이 들어온다. 열린 날부터 스무 날(늦어도 여든여덟째 날)이 마감이고,
    조건이 맞아도 자리가 없어 못 열린 것은 놓친 것으로 치지 않는다. 차례는 회차마다 다르다 */
-C.IFMAX=3;
+C.IFMAX=4;
 C.iff=G=>{const l=Object.keys(ARC).filter(k=>ARC[k].iff),on=k=>G.flags['if_'+k],n=l.filter(k=>on(k)&&C.state(G,k)=='open').length;
  const w=l.filter(k=>!on(k)&&!G.done[k]&&G.day>=ARC[k].open&&G.day<=ARC[k].due&&C.test(G,ARC[k].c));if(!w.length||n>=C.IFMAX)return;
  const o=k=>(ARC[k].top?0:1e3)+(l.indexOf(k)*7+(G.loop||0)*11+(G.name||'').length*5)%l.length;w.sort((a,b)=>o(a)-o(b));
@@ -300,7 +301,9 @@ C.arrive=G=>{if(!G.fin&&G.day>=END_DAY){G.fin=1;G.arc='fin';G.at='hid';G.col=-1;
 C.where=(G,k)=>{const w=G.wh[k];return w?`${w[1]}일째, ${w[0]?w[0]+'에서 ':''}${w[2]?'우리가 없는 동안 ':''}`:''};
 /* 살아남은 사람의 마지막 한 줄. 내가 한 일이 그 사람의 하루에 남는다 */
 C.epi=(G,k)=>{const e=(EPI[k]||[]).find(x=>C.test(G,x[0]));return e?e[1]:C.pp(G,k).epi};
-C.after=G=>{const p=[];for(const k in PPL){const s=C.life(G,k);if(!s||s=='met')continue;p.push([C.full(G,PPL[k].n),s=='dead'?C.where(G,k)+'죽었다.':s=='gone'?C.where(G,k)+'떠났다. 어디 있는지 아무도 모른다.':C.epi(G,k),s])}const c={};for(const k in G.own)c[G.own[k]]=(c[G.own[k]]||0)+1;return{people:p,own:Object.entries(c).map(([k,n])=>`${OWN[k]} ${n}`)}};
+/* 떠났지만 어디서 무엇을 하는지 우리가 아는 사람 */
+C.epiGone=(G,k)=>{const e=((typeof EPIG!='undefined'&&EPIG[k])||[]).find(x=>C.test(G,x[0]));return e?e[1]:''};
+C.after=G=>{const p=[];for(const k in PPL){const s=C.life(G,k);if(!s||s=='met')continue;p.push([C.full(G,PPL[k].n),s=='dead'?C.where(G,k)+'죽었다.':s=='gone'?C.epiGone(G,k)||C.where(G,k)+'떠났다. 어디 있는지 아무도 모른다.':C.epi(G,k),s])}const c={};for(const k in G.own)c[G.own[k]]=(c[G.own[k]]||0)+1;return{people:p,own:Object.entries(c).map(([k,n])=>`${OWN[k]} ${n}`)}};
 if(typeof module!='undefined')module.exports=C;
 
 /* ---- 카드 ---- 손에 든 것은 지금 사건의 것만 보인다. 이미 지나간 일은 손에서 사라진다 */

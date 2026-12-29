@@ -260,3 +260,36 @@ K('b_milena',{b:148,t:7,r:'seven',A:'G D Em C G Bm C D',B:'Em Bm C G Am G F#7 D7
 K('b_max',{b:132,t:3,r:'waltz',A:'F#m D Bm C#7 F#m A Bm C#7',B:'D E C#m F#m Bm D G#m7b5 C#7',m:['vln','c#6/8 a5/4 | f#5/8 a5/4 | d6/8 b5/4 | g#5/12 | a5/4 c#6 f#6 | e6/8 c#6/4 | d6/4 b5 f#5 | f5/8 r/4'],
  n:['acc','f#5/8 a5/4 | g#5/8 b5/4 | e5/8 g#5/4 | a5/12 | f#5/4 b5 d6 | c#6/8 a5/4 | b5/4 g#5 d5 | c#5/12'],k:['piano'],a:['harp','0.4.7.5.4.2.',54]});
 Object.assign(Score.BOSS,{mb_nothing:'b_nothing',mb_gebura:'b_mgebura',ru_self:'b_fourteen',ru_milena:'b_milena',ru_max:'b_max'})}
+/* 갈래 이야기의 강적 8곡 */
+{const K=Score.K;
+/* 선장이 된 이스마엘: 노를 젓는 박자에 맞춘 뱃노래가 점점 명령처럼 굳는다 */
+K('b_wfishm',{b:104,r:'taiko',A:'Am G F E Am Dm Bdim E',B:'F C G Am Dm Am E E',m:['strs','a4/8 e5 | d5/6 b4/2 g4/8 | c5/8 a4/4 f4 | g#4/12 b4/4 | c5/8 e5/4 a5 | f5/6 e5/2 d5/8 | d5/8 f5 | e5/12 r/4',{v:4}],n:['choir','a5/12 g5/4 | e5/16 | d5/8 b4 | c5/16 | f5/8 d5 | e5/8 c5 | b4/8 d5 | g#4/12 r/4',{v:3}],k:['bell'],a:['cello','0...4...0...5...',58],h:'mchor'});
+/* 연기에 잠긴 모제스: 느린 재즈. 곰방대 연기처럼 끝음이 흐려진다 */
+K('b_wfmoses',{b:96,r:'strut',sw:.3,A:'Cm Fm Cm G7 Ab Fm Dm7b5 G7',B:'Eb Bb Ab G7 Cm Fm G7 G7',m:['flute','g4/6 c5/2 d#5/8 | f5/6 d#5/2 c5/8 | g5/8 d#5/4 c5 | b4/12 d5/4 | c5/6 d#5/2 g#5/8 | f5/8 c5 | d5/6 f5/2 g#5/8 | g5/12 r/4',{v:4}],n:['brass','a#5/8 g5 | f5/12 d5/4 | d#5/8 c5 | b4/16 | c5/8 d#5/4 g5 | g#5/8 f5 | d5/8 f5 | b4/12 r/4',{v:2}],k:['piano'],a:['piano','0..4..5.0..4..5.',56]});
+/* 거울 속의 이상: 앞뒤로 접히는 가락. 뒷마디가 앞마디를 거꾸로 되짚는다 */
+K('b_wfys',{b:118,t:5,r:'five',A:'Bm G A F#m Em Bm C# F#7',B:'D A G Bm Em G C# F#7',m:['piano','b4/4 d5 f#5 b5/8 | b5/4 g5 d5 b4/8 | a4/4 c#5 e5 a5/8 | a5/4 f#5 c#5 a4/8 | g4/4 b4 e5 g5/8 | f#5/4 d5 b4 f#4/8 | g#4/4 c#5 f5 g#5/8 | a#5/20',{v:3}],n:['glock','f#5/12 d5/8 | e5/12 c#5/8 | d5/12 b4/8 | b4/20 | g5/12 e5/8 | d5/12 b4/8 | c#5/12 f5/8 | f#5/20',{v:3}],k:['bell'],a:['piano','0.4.5.4.0.0.5.4.5.0.',54]});
+/* 다시 카드를 쥔 힌들리: 판이 커질수록 빨라지는 술집 음악 */
+K('b_wfhind',{b:152,t:7,r:'seven',A:'Dm A7 Dm Gm Dm Bb E7 A7',B:'F C Gm Dm Bb Gm E7 A7',m:['brass','d5/4 f5 a5/6 | g5/4 e5 c#5/6 | d5/4 a4 d5/6 | a#5/4 g5 d5/6 | f5/4 a5 d6/6 | c6/4 a#5 f5/6 | e5/4 g#5 b5/6 | a5/10 r/4',{v:3}],n:['strs','a5/8 c6/6 | g5/8 e5/6 | a#5/8 g5/6 | f5/14 | d5/8 f5/6 | g5/8 a#5/6 | g#5/8 e5/6 | c#5/10 r/4',{v:3}],k:['piano'],a:['piano','0.4.5.0.4.5.4.',58]});
+/* 가장 오래 굶은 이발사: 삐걱거리는 왈츠. 가위 소리처럼 끊긴다 */
+K('b_wfbarb',{b:138,t:3,r:'waltz',A:'Gm D7 Gm Cm Eb Bb A7 D7',B:'Bb F Cm Gm Eb Cm A7 D7',m:['strs','g4/4 a#4 d5 | f#5/8 d5/4 | g5/4 d5 a#4 | c5/8 d#5/4 | g5/4 a#5 g5 | f5/8 d5/4 | c#5/4 e5 g5 | f#5/8 r/4',{v:4}],n:['mbox','d5/8 f5/4 | c5/8 a4/4 | d#5/8 c5/4 | a#4/12 | g5/8 d#5/4 | c5/8 g5/4 | e5/8 c#5/4 | d5/8 r/4',{v:4}],k:['org'],a:['pizz','0...4.5.4.5.',58]});
+/* 칼을 멈추지 못하는 료슈: 자장가가 칼춤으로 바뀐다 */
+K('b_wfryo',{b:126,r:'taiko',A:'Em C D Bm Em Am F#7 B7',B:'G D Am Em C Am F#7 B7',m:['erhu','e5/8 g5/4 b5 | a5/6 g5/2 e5/8 | f#5/8 a5/4 d5 | b4/12 d5/4 | e5/4 g5 b5/8 | c6/6 b5/2 a5/8 | a#5/8 e5 | d#5/12 r/4',{v:4}],n:['mbox','b5/8 d6 | a5/12 f#5/4 | c6/8 a5 | g5/16 | e5/8 g5/4 c6 | a5/8 e5 | c#5/8 e5 | d#5/12 r/4',{v:5}],k:['pipa'],a:['koto','0.4.5.4.0.4.5.0.',58]});
+/* 도끼를 놓지 않은 로쟈: 눈길을 혼자 걷는 무거운 걸음 */
+K('b_wfrod',{b:100,r:'taiko',A:'F#m D Bm C#7 F#m E D C#7',B:'A E Bm F#m D Bm C#7 C#7',m:['cello','f#4/8 a4/4 c#5 | d5/12 c#5/4 | b4/8 d5/4 f#5 | f5/16 | f#5/8 c#5/4 a4 | g#4/8 b4 | a4/8 f#4 | f4/12 r/4',{v:6}],n:['choir','c#5/16 | b4/8 g#4 | d5/16 | c#5/8 a4 | f#5/16 | d5/8 b4 | f5/8 g#5 | c#5/12 r/4',{v:4}],k:['bell'],a:['strs','0.......4...5...',56],h:'mchor'});
+/* 이름을 부르는 하얀 사람: 안개 속의 노 젓는 소리와 끊어지는 가락 */
+K('b_wfquee',{b:88,r:'strut',A:'Dm C Bb A Dm Gm Em7b5 A7',B:'F C Gm Dm Bb Gm A7 A7',m:['flute','d5/6 r/2 f5/4 r | e5/6 r/2 c5/4 r | d5/4 r a#4/6 r/2 | a4/12 r/4 | f5/6 r/2 a5/4 r | g5/8 d5/4 r | e5/6 r/2 g5/4 r | c#5/12 r/4',{v:5}],n:['choir','a5/12 f5/4 | g5/16 | a#5/8 g5 | f5/16 | d5/12 f5/4 | g5/8 d5 | e5/16 | c#5/12 r/4',{v:4}],k:['bell'],a:['cello','0.....4.0.....5.',56],h:'mchor'});
+/* 벽을 다시 그리는 소냐: 처음부터 다시 시작하는 짧은 가락. 네 마디마다 같은 자리로 돌아온다 */
+K('b_wfsonya',{b:112,r:'strut',A:'Em C G D Em C Am B7',B:'G D C Em Am C F#7 B7',m:['cel','e5/4 g5 b5 g5 | e5/4 g5 c6 g5 | d5/4 g5 b5 d6 | a5/8 f#5 | e5/4 g5 b5 e6 | d6/8 c6 | c6/4 b5 a5 e5 | d#5/12 r/4',{v:3}],n:['strs','b5/12 a5/4 | g5/16 | b5/8 d6 | a5/16 | g5/12 e5/4 | c6/8 g5 | a5/8 e5 | f#5/12 r/4',{v:3}],k:['glock'],a:['piano','0.4.5.4.0.4.5.4.',56],h:'choir'});
+/* 망치를 쥔 싱클레어: 성탄절 종소리 위에 못을 박는 박자가 겹친다 */
+K('b_wfsinc',{b:136,r:'taiko',A:'Gm Eb Cm D7 Gm Bb EbM7 D7',B:'Bb F Gm Eb Cm Gm A7 D7',m:['brass','g4/4 a#4 d5 g5 | d#5/8 a#4 | c5/4 d#5 g5 c5 | d5/12 f#4/4 | g5/4 d5 a#4 g4 | f5/8 d5 | g5/6 d#5/2 a#4/8 | f#4/12 r/4',{v:4}],n:['choir','d5/16 | g5/8 d#5 | g5/16 | f#5/8 a5 | a#5/16 | f5/8 a#5 | d5/8 g5 | a5/12 r/4',{v:4}],k:['bell'],a:['stac','0.0.5.0.4.0.5.0.',55],h:'mchor'});
+/* 상패를 지키는 동랑: 농장에서 부르던 노래가 물속에서 늘어진다 */
+K('b_wfdrang',{b:94,t:3,r:'waltz',A:'D Bm G A D F#m Em A7',B:'Bm F#m G D Em Bm E7 A7',m:['clar','f#5/8 a5/4 | b5/8 f#5/4 | g5/4 b5 d6 | c#6/8 a5/4 | f#5/4 e5 d5 | c#5/8 f#5/4 | g5/4 e5 b4 | c#5/8 r/4',{v:4}],n:['strs','a5/12 | d6/8 b5/4 | b5/12 | e5/8 a5/4 | d5/12 | a5/8 f#5/4 | b5/8 g5/4 | a5/8 r/4',{v:3}],k:['mbox'],a:['harp','0.4.5.4.5.4.',54],h:'choir'});
+/* 왕관을 쓴 히스클리프: 벼락을 기다리는 북. 마왕의 곡보다 빠르고 거칠다 */
+K('b_wfheath',{b:158,r:'elec',A:'Dm Bb C A7 Dm F Gm A7',B:'F C Dm Bb Gm Dm E7 A7',m:['strs','d5/2 f5 a5/4 d6 a5 | a#5/4 f5 d5/8 | c5/2 e5 g5/4 c6 g5 | a5/12 c#5/4 | d6/4 a5 f5 d5 | c6/8 a5 | a#5/4 g5 d5 g5 | e5/12 r/4',{v:4}],n:['brass','a5/8 f5 | d5/16 | g5/8 e5 | c#5/16 | f5/8 a5 | f5/8 c5 | d5/8 a#4 | c#5/12 r/4',{v:3}],k:['horn'],a:['stac','0.0.4.0.5.0.4.0.',55],h:'mchor'});
+/* 막을 내리지 않는 산손: 끝날 듯하다가 처음으로 돌아가는 회전목마 */
+K('b_wfsanson',{b:166,t:3,r:'waltz',A:'A E F#m D A Bm E7 E7',B:'D A E F#m D A B7 E7',m:['acc','c#6/4 e6 c#6 | b5/8 g#5/4 | a5/4 c#6 f#6 | d6/8 a5/4 | e6/4 c#6 a5 | b5/4 d6 f#6 | e6/8 d6/4 | b5/8 r/4',{v:3}],n:['mbox','e5/8 a5/4 | g#5/12 | f#5/8 c#6/4 | a5/12 | c#5/8 e5/4 | d5/8 f#5/4 | g#5/8 b5/4 | d5/8 r/4',{v:3}],k:['org'],a:['pizz','0...4.5.4.5.',57]});
+/* 그날의 발렌치나: 빗소리에 맞춘 행진곡. 술에 취하기 전의 곧은 박자 */
+K('b_wfvalen',{b:128,r:'taiko',A:'Cm Ab Eb Bb Cm Fm Ab G7',B:'Eb Bb Fm Cm Ab Eb D7 G7',m:['horn','c5/4 c5/2 d#5 g5/8 | c5/6 d#5/2 g#5/8 | g5/8 a#5/4 g5 | f5/12 d5/4 | d#5/4 g5 c6/8 | g#5/6 g5/2 f5/8 | d#5/8 c5 | b4/12 r/4',{v:4}],n:['erhu','g5/16 | d#5/8 g#5 | a#5/16 | d5/8 f5 | g5/8 d#5 | c6/8 g#5 | g#5/8 d#5 | g5/12 r/4',{v:3}],k:['strs'],a:['cello','0...4.0.5...4.0.',57],h:'mchor',amb:['rain']});
+/* 노을을 지키는 뫼르소: 음이 바뀌지 않는 듯 아주 느리게 내려가는 가락 */
+K('b_wfmeur',{b:82,r:'strut',A:'FM7 Em7 Dm7 C FM7 G Am E7',B:'Am G F C Dm Am Bm7b5 E7',m:['cello','a5/12 g5/4 | g5/12 e5/4 | f5/12 d5/4 | e5/16 | a5/8 c6 | b5/8 g5 | a5/12 e5/4 | g#5/12 r/4',{v:4}],n:['flute','c6/16 | b5/12 d6/4 | a5/16 | g5/12 c6/4 | e6/8 c6 | d6/16 | c6/8 a5 | b5/12 r/4',{v:3}],k:['piano'],a:['piano','0..4..5.4..5..4.',55],h:'choir'});
+Object.assign(Score.BOSS,{wf_ishm:'b_wfishm',wf_moses:'b_wfmoses',wf_ysmir:'b_wfys',wf_hind:'b_wfhind',wf_barb:'b_wfbarb',wf_ryoshu:'b_wfryo',wf_rodya:'b_wfrod',wf_quee:'b_wfquee',wf_sonya:'b_wfsonya',wf_sinc:'b_wfsinc',wf_drang:'b_wfdrang',wf_heath:'b_wfheath',wf_sanson:'b_wfsanson',wf_valen:'b_wfvalen',wf_meur:'b_wfmeur'})}
