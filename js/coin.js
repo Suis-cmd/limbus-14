@@ -32,12 +32,26 @@ const Hx=(()=>{
   pride:'M32 3 39 22 37 45H27L25 22ZM15 17 23 32 25 49 12 45 9 30ZM49 17 41 32 39 49 52 45 55 30ZM19 52H45V59H19Z',
   envy:'M32 4 38 14 49 10 50 21 60 26 53 34 57 45 46 47 42 57 32 52 22 57 18 47 7 45 11 34 4 26 14 21 15 10 26 14ZM32 22A10 10 0 1 0 32 42A10 10 0 1 0 32 22Z'};
  const glyph=(t,n='')=>{const l=G[t]||G.none;return l[hsh(n)%l.length]};
+ /* 상태 일곱 가지의 문양 */
+ const T={burn:'M13 2C14 7 20 9 20 15.5C20 20 16.5 22.5 12 22.5S4 20 4 15.5C4 11.5 6.5 10 7.5 6.5C9 8 9.8 9.2 10 11C11.8 8.8 12.8 6 13 2ZM12 20C14 20 15.6 18.6 15.6 16.6C15.6 14.4 13.6 13.6 12.8 11.6C12 14 8.6 14.4 8.6 17C8.6 18.8 10 20 12 20Z',
+  bleed:'M12 1.5C15.5 7 19.5 10.8 19.5 15.4A7.5 7.5 0 0 1 4.5 15.4C4.5 10.8 8.5 7 12 1.5ZM8 14.2C7.2 17.6 9.4 20 12.2 20.2C10.4 18.8 9.6 16.8 10 14.2Z',
+  tremor:'M12 1.5 15 8 12.6 11.2 15.6 15.2 12 22.5 9.8 15.6 11.4 12.2 8.6 8.6ZM5.2 5.5 7 7.2C5.2 10 5.2 14 7 16.8L5.2 18.5C2.2 14.8 2.2 9.2 5.2 5.5ZM18.8 5.5C21.8 9.2 21.8 14.8 18.8 18.5L17 16.8C18.8 14 18.8 10 17 7.2Z',
+  rupture:'M12 1 14 7.6 20 3.8 17 10 23 12.4 16.8 14.4 19.6 20.6 13.6 17 11.4 23 9.4 16.8 3.4 19.8 6.8 13.8 1 11.2 7.2 9.4 4.4 3.4 10 7ZM12.2 9.4 10 12.8 12.6 12.6 11.4 15.6 14.4 11.6 11.8 11.8Z',
+  sink:'M10.4 1.5H13.6V9H17.6L12 15.4 6.4 9H10.4ZM2 15.4C4.4 13.6 6 15.6 7.4 16.4C9 17.4 10.4 17 12 16C14 17.2 15.4 17.2 17 16.2C18.6 15.2 20 14 22 15.4V18C20 16.8 18.8 18 17.4 18.8C15.4 19.8 13.8 19.6 12 18.6C10.2 19.6 8.4 19.8 6.6 18.8C5.2 18 4 16.8 2 18ZM5 20.6H19V22.6H5Z',
+  poise:'M2 8.4H13.2C15.4 8.4 15.8 5.4 13.8 5.2C12.6 5.1 12 5.9 12.1 7H9.7C9.4 4.4 11.2 2.7 13.6 2.7C18.8 2.7 18.6 10.9 13.4 10.9H2ZM2 12.6H18.2C23 12.6 23 20.2 18 20C15.8 19.9 14.5 18.4 14.7 16.4H17C17 17.3 17.5 17.7 18.2 17.7C20 17.7 20 15 18.2 15H2ZM4 16.6H12.4V18.8H4Z',
+  charge:'M14.4 1.5 4.5 13.4H10.6L8.6 22.5 19.5 9.8H13Z'};
  return{glyph,
+  st:k=>`<svg class="ic_" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${T[k]}"/></svg>`,
   sin:k=>`<svg class="sin_" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="${S[k]}"/></svg>`,
   /* 문양 하나. sp가 있으면 가시 테두리 */
   svg:(t,n,sp)=>`<svg class="hx_" viewBox="0 0 64 64" aria-hidden="true">${sp?`<path class="o" d="${spike}"/>`:''}<path class="a" d="${oct(sp?27:30)}"/><path class="b" d="${oct(sp?22.5:24.5)}"/><g class="g" transform="translate(${sp?10.5:8.6} ${sp?10.5:8.6}) scale(${sp?.67:.73})">${glyph(t,n)}</g></svg>`,
   gear:`<svg class="gear" viewBox="0 0 100 100" aria-hidden="true"><path class="t" d="${(()=>{let d='';for(let i=0;i<10;i++){const a=i*36,p=(r,x)=>{const t=(a+x)*Math.PI/180;return(50+Math.cos(t)*r).toFixed(1)+' '+(50+Math.sin(t)*r).toFixed(1)};d+=(i?'L':'M')+p(38,-12)+'L'+p(48,-7)+'L'+p(48,7)+'L'+p(38,12)}return d+'Z'})()}"/><circle cx="50" cy="50" r="30" class="i"/><circle cx="50" cy="50" r="21" class="c"/><path class="h" d="M50 36V50L60 56"/></svg>`}
 })();
+/* 상태 표시: 색 문양 + 위력(큰 수) + 남은 횟수(작은 수). 충전은 횟수만 센다 */
+const STC={burn:'#ff9242',bleed:'#ff4f55',tremor:'#f0c23e',rupture:'#5fd98a',sink:'#5cb6ff',poise:'#bfe9e6',charge:'#7ce4ff'};
+const stChip=(k,v)=>`<span class="stc" style="--s:${STC[k]}" aria-label="${STN_[k][0]} ${k=='charge'?'횟수 '+v.c:`위력 ${v.p}, 횟수 ${v.c}`}">${Hx.st(k)}<b>${k=='charge'?v.c:v.p}</b>${k=='charge'?'':`<small>${v.c}</small>`}</span>`;
+/* 효과 설명 속의 상태 이름에 같은 문양을 붙인다 */
+const stWord=t=>t.replace(/(화상|출혈|진동|파열|침잠|호흡|충전)(?= (위력|횟수|폭발))/g,w=>{const k=Object.keys(STN_).find(k=>STN_[k][0]==w);return`<span class="stw" style="--s:${STC[k]}">${Hx.st(k)}${w}</span>`});
 /* 기술 하나의 문양: 죄악 색 테두리에 공격 유형 그림 */
 const skHx=k=>k?Hx.svg(k.ego?k.t:k.t||k.k||'none',k.n,k.ego):Hx.svg('none');
 

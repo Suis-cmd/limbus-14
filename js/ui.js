@@ -58,7 +58,7 @@ const vitInfo=k=>{const[n,d,u,w,e]=VITX[k];modal(`<h2>${n}</h2><p>${d}</p><div c
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-vit]');if(t&&$('#modal').hidden&&!Tut.l)vitInfo(t.dataset.vit)});
 const gauges=(top='',end='')=>`<div class="lim vit">${top}<button class="lh" data-vit="hp" aria-label="체력 설명">${hpRow('단테','dante')}${hpRow('나','me')}</button><div class="lg">${VITS().map(([k,n,v])=>`<button class="lgi ${v>=60?'hot':''}" data-vit="${k}" aria-label="${n} ${Math.round(v)}, 100이 되면 끝난다">${lic(k)}<span>${n}</span><b>${Math.round(v)}</b>${segs(v)}</button>`).join('')}</div>${end}</div>`;
 const skText=k=>`${TYPE[k.t]} · 위력 ${k.b} ${k.p<0?'-':'+'} 코인 ${k.c}개 × ${Math.abs(k.p)}${k.p<0?' (앞면이 나올수록 약해진다. 정신력이 낮을 때 강하다)':''}${k.w?` · 추가 대상 ${k.w}`:''}`;
-const skBox=(k,x='')=>`<div class="sk" style="--c:${SIN[k.sin][1]}"><i>${SIN[k.sin][0]}</i><div><b>${esc(k.n)}</b> ${x}<br>${skText(k)}<p>${k.fx.map(E.fxText).join('. ')||'추가 효과 없음'}</p></div></div>`;
+const skBox=(k,x='')=>`<div class="sk" style="--c:${SIN[k.sin][1]}"><i>${SIN[k.sin][0]}</i><div><b>${esc(k.n)}</b> ${x}<br>${skText(k)}<p>${stWord(k.fx.map(E.fxText).join('. '))||'추가 효과 없음'}</p></div></div>`;
 const defText=d=>({guard:`방어: 보호막 약 ${Math.round(d.b*1.6)}~${Math.round((d.b+d.p)*1.6)}`,evade:`회피: 코인마다 ${d.b}~${d.b+d.p}로 맞서 피하면 피해 없음`,counter:`반격: 맞은 뒤 ${d.b} + 2 × ${d.p}로 되갚음`}[d.k]);
 
 /* ---- 진행기 ---- */

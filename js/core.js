@@ -16,10 +16,11 @@ function C_line(s){let m;
  if(s[0]=='?'){m=s.match(/^\?([?KET]) (.*)$/);let x=m[2],o={k:'ch',t:m[1]};x=x.replace(/ >(\w+)$/,(_,a)=>(o.to=a,''));x=x.replace(/ ?\{([^}]*)\}$/,(_,a)=>(o.fx=a,''));x=x.replace(/ ?\[([^\]]*)\]$/,(_,a)=>(o.c=a,''));o.x=x.trim();return o}
  if(m=s.match(/^([^|]{1,12})\| (.*)$/))return{k:'say',who:m[1],x:m[2]};
  return{k:'nar',x:s}}
-C.fall={p0b:'p0c',p1a:'p1b'};
+/* 갈래가 끝나고 이어지는 장면. 갈래 끝에 > 가 없으면 여기에 적어야 뒷장면이 나온다 */
+C.fall={p0b:'p0c',p1a:'p1b',c1_save:'c1_herm',o_end_m:'o_end_z',a_end_s:'a_end_z',g_dr_save:'g_dr_end',l_ric_s:'l_ric_z',l_end_s:'l_end_a',w_end_s:'w_end_z',s_vend_l:'s_vend_z',s_end_l:'s_end_z',z_end:'z_end_w',z_end_f:'z_end_z',z_waltz:'z_out',r_end_both:'r_end_z',e_end_s:'e_end_z',c2_boss_a:'c2_boss_b',xv_end_home:'xv_end_z',xg_end:'xg_end_b',xu_end:'xu_end_l',xj_end_w:'xj_end_z'};
 C.on=(G,l)=>!l.w||C.test(G,l.w);
 
-C.fresh=()=>({v:3,day:1,cred:30,dev:0,own:{},done:{},got:{},wh:{},hurt:{},aid:{},cnt:{},news:[],arc:'',at:'d4',shift:{},fin:0,t:0,name:'',look:null,fac:'lcb',wp:'sword',def:'guard',stat:{hp:4,spd:4,sp:4},weak:'sloth',sk:[],lv:1,exp:0,on:[],bag:[],resid:0,sus:5,pain:0,trust:{},flags:{},col:-1,run:null,ap:3,party:['faust','heath','yisang'],cond:{},deaths:{},seen:{},screen:'title',diff:1,eroSeen:0,mirror:0,proj:[],pon:'',kills:{},loop:0,past:null,tale:{},bt:'',tl:'',hid:{},deeds:{},idn:{},idu:{},cd:{},cdr:{},lk:{},cv:3});
+C.fresh=()=>({v:3,day:1,cred:30,dev:0,own:{},done:{},got:{},wh:{},hurt:{},aid:{},cnt:{},news:[],arc:'',at:'d4',shift:{},fin:0,t:0,name:'',look:null,fac:'lcb',wp:'sword',def:'guard',stat:{hp:4,spd:4,sp:4},weak:'sloth',sk:[],lv:1,exp:0,on:[],bag:[],resid:0,sus:5,pain:0,trust:{},flags:{},col:-1,run:null,ap:3,party:['faust','heath','yisang'],cond:{},deaths:{},seen:{},screen:'title',diff:1,eroSeen:0,mirror:0,proj:[],pon:'',kills:{},loop:0,past:null,tale:{},bt:'',tl:'',hid:{},deeds:{},idn:{},idu:{},cd:{},cdr:{},lk:{},cv:4});
 C.slots=G=>3+(G.lv>=4?1:0)+(G.lv>=7?1:0);
 C.ero=G=>clamp(G.resid+G.on.reduce((s,x)=>s+C.shardEro(x),0),0,100);
 C.shardEro=s=>Math.round(SHARD[s.id].ero*(1+(s.g-1)*.3));
@@ -65,7 +66,7 @@ C.apply=(G,fx)=>{const out=[];if(!fx)return out;for(const f of fx.split(',')){le
  if(f.startsWith('end:')){out.push({end:f.slice(4)});continue}
  if(m=f.match(/^(own|met|ally|hurt|gone|dead):(\w+)$/)){const[,a,b]=m;if(a=='own'){if(!OWN[b])throw Error('효과 '+f);C.own(G,G.arc,b);out.push({x:b=='us'?`황금가지 회수 (우리 ${C.ours(G)})`:`황금가지: ${OWN[b]}`,bad:b!='us'&&b!='none'})}else{const x=C.person(G,a,b);if(x)out.push(x)}continue}
  if(m=f.match(/^([\w.]+)([+-])(\d+)$/)){const v=+(m[2]+m[3]),k=m[1];let n=0;if(!v)continue;const lab=(n,bad)=>out.push({x:`${n} ${v>0?'+':''}${v}`,bad:bad?v>0:v<0});
-  if(k=='sus'){G.sus=clamp(G.sus+v,0,100);out.push({x:v>0?v>5?'사람들이 나를 더 의심한다':'누군가 나를 수상하게 여긴다':'나를 의심하는 마음이 조금 줄었다',bad:v>0})}else if(k=='pain'){G.pain=clamp(G.pain+v,0,100);lab('단테의 고통',1)}
+  if(k=='sus'){G.sus=clamp(G.sus+(v>0&&G.diff===0?Math.ceil(v/2):v),0,100);out.push({x:v>0?v>5?'사람들이 나를 더 의심한다':'누군가 나를 수상하게 여긴다':'나를 의심하는 마음이 조금 줄었다',bad:v>0})}else if(k=='pain'){G.pain=clamp(G.pain+v,0,100);lab('단테의 고통',1)}
   else if(k=='ero'){G.resid=clamp(G.resid+v,-60,100);lab('침식',1)}
   else if(k=='cred'){G.cred=clamp(G.cred+v,0,100);out.push({x:v>0?'신용이 올랐다. 사람들이 내 말을 더 믿는다':'신용이 떨어졌다. 사람들이 내 말을 덜 믿는다',bad:v<0})}else if(k=='dev'){G.dev=Math.max(0,G.dev+v);C.drift(G)}
   else if(k=='day'){C.pass(G,v);out.push({x:`${v}일이 지났다`})}else if(k=='boughs'){for(const a in G.own)if(G.own[a]=='us'&&n++<-v)G.own[a]='none';out.push({x:`황금가지 ${v}`,bad:1})}else if(k.startsWith('cnt.')){const q=k.slice(4);G.cnt[q]=(G.cnt[q]||0)+v}
@@ -147,7 +148,7 @@ C.draft=(G,f)=>{const m=MIRROR[f];return{k:'',n:C.facN(f),fac:f,wp:m.w,def:'guar
 C.project=(G,k)=>{if(!k){G.pon='';return''}if(G.pon==k)return'';if(!(G.proj||[]).some(p=>p.k==k))return'사라진 투영입니다';const pn=C.wearSp(G.proj.find(p=>p.k==k).fac,G),c=C.cond(G,'me');if(c.sp-pn<-45)return'정신이 버티지 못합니다. 하루 쉬고 나서 바꾸세요';c.sp-=pn;G.pon=k;return''};
 
 /* ---- 전투 준비와 정산 ---- */
-const DIFF=[{n:'이야기',hp:1.05,pow:0,dm:1,lo:0,bt:0,d:'전투보다 이야기를 보고 싶을 때'},{n:'표준',hp:1.31,pow:0,dm:1.1,lo:.35,bt:0,d:'위력과 속도를 보고 골라야 이긴다'},{n:'악몽',hp:1.52,pow:1,dm:1.2,lo:.5,bt:.8,d:'거의 매번 최선을 골라야 끝을 본다'}];
+const DIFF=[{n:'이야기',hp:1.05,pow:0,dm:1,lo:0,bt:0,d:'전투보다 이야기를 보고 싶을 때'},{n:'표준',hp:1.265,pow:0,dm:1.1,lo:.35,bt:0,d:'위력과 속도를 보고 골라야 이긴다'},{n:'악몽',hp:1.475,pow:1,dm:1.2,lo:.5,bt:.8,d:'거의 매번 최선을 골라야 끝을 본다'}];
 C.foe=(G,id,lv,dp=0,gp=0)=>{const d={...FOE[id],id},df=DIFF[G.diff];if(d.mirror){const p=E.playerDef({...G,lv:Math.ceil(G.lv*.6)},1);d.sk=p.sk;d.res=p.res;d.n=`원본 ${G.name}`;d.sr={[G.weak]:1.5}}
  const pw=df.pow+(d.boss?1:0)+(lv>=6?1:0)+(lv>=13&&!d.mirror?1:0)+(d.boss?dp:gp);return E.unit(d,1,lv,{id,hpm:df.hp*(d.boss?1.25:1)*(d.mirror?1:1+Math.max(0,lv-5)*.018),ps:pw?[P('기세',{pow:pw})]:[]})};
 C.ally=(G,id,l=[])=>{const sl=id=='me'?C.stainLv(G):0;const c=C.cond(G,id),tr=G.trust[id]||0,ps=id!='me'&&tr>=3?[P('신뢰',{dmg:.04*Math.floor(tr/3)},['battle:@sp:5'])]:[];if(sl)ps.push(P('몸에 밴 자리',{dmg:sl*.04}));ps.push(...C.synPs(G,l,id));return E.unit(id=='me'?E.playerDef(G):C.sin(G,id),0,G.lv,{id,hp:c.hp,sp:c.sp,ps})};
@@ -171,7 +172,7 @@ C.key=n=>n.foes[n.foes.length>1&&FOE[n.foes[1]].boss?1:0];
 C.fkey=(G,n)=>(G.run?'run'+C.cap(n):G.tl?'tale':G.arc)+'.'+C.key(n);C.fit=(G,n)=>FIT[C.fkey(G,n)]||[1,0];
 /* 도우러 오는 일은 한 사람에 두 번까지, 한 번 온 뒤에는 열흘을 쉰다 */
 C.AID=2;
-C.helper=(G,n)=>(n.aid||[]).find(k=>C.up(G,k)&&(G.aid[k]||{n:0}).n<C.AID&&G.day>=((G.aid[k]||{}).d||0));
+C.helper=(G,n)=>(n.aid||[]).map(k=>{const[a,c]=k.split('?');return C.test(G,c)?a:''}).filter(Boolean).find(k=>C.up(G,k)&&(G.aid[k]||{n:0}).n<C.AID&&G.day>=((G.aid[k]||{}).d||0));
 /* 잔챙이는 전투 화면 없이 한 번의 선택으로 끝난다. all=정면 돌파, know=예지로 급습, skip=비켜 간다 */
 C.NEW=1.15;C.OLD=.35;
 /* 정면으로 부딪히기 전에 얻을 공적을 미리 보여 줄 때 쓴다 */
@@ -353,4 +354,6 @@ C.lookUse=(G,s,p,c)=>{const id=(p.use||{})[c];if(!id||C.look(G,s).d[p.k])return'
 /* 예전에는 효과만 받은 파편이 있었다. 기술까지 받게 하고, 그 때문에 침식이 갑자기 오르지 않게 차이만큼 덜어 준다 */
 C.whole=g=>{const h=(g.on||[]).filter(s=>SHARD[s.id]&&!s.act);if(!h.length)return g;const d=h.reduce((n,s)=>n+C.shardEro(s)-Math.round(SHARD[s.id].ero*(1+(s.g-1)*.3)*.6),0);return{...g,resid:clamp((g.resid||0)-d,-60,100),on:g.on.map(s=>s.act?s:{...s,act:1})}};
 C.fix=g0=>{const g=C.whole(g0),o=g.cv||0,r=C.fix2(g);return o>=3?r:{...r,cv:3,col:r.arc=='sisyphe'&&!r.run&&r.col>=ARC.sisyphe.add7?r.col+1:r.col}};
-C.fix2=g=>{if(g.cv>=2)return g;const a=g.arc&&ARC[g.arc],r={...g,cv:2,cd:{...g.cd},cdr:g.cdr||{},done:g.done||{}};if(!a)return r;const old=g.arc=='d02'&&g.cd;if(a.moved&&!old&&g.col>=0)r.col=g.col+a.moved.filter(i=>g.col>=i).length;if(g.arc=='d02'){if(!g.cd&&g.col>=0)Object.assign(r.cd,{m_root:1,m_mask:1,m_apple:1,m_hand:1})}else C.grant(r);return r};
+/* 갈림길 화면을 없애고 칸을 늘린 판(4). 예전 칸 번호를 새 번호로 옮긴다. REMAP 은 path.js 에 있다 */
+C.fix3=C.fix;C.fix=g0=>{if((g0.cv||0)>=4)return C.whole(g0);const r={...C.fix3(g0),cv:4},m=!r.run&&REMAP[r.arc];if(!m||!(r.col>=0))return r;r.flags={...r.flags};if(m.fx)m.fx(r,r.col);r.col=m.to[r.col]??r.col;return r};
+C.fix2=g=>{if(g.cv>=2)return g;const a=g.arc&&ARC[g.arc],r={...g,cv:2,cd:{...g.cd},cdr:g.cdr||{},done:g.done||{}};if(!a)return r;const old=g.arc=='d02'&&g.cd;const mv=REMAP[g.arc]?REMAP[g.arc].mv:a.moved;if(mv&&!old&&g.col>=0)r.col=g.col+mv.filter(i=>g.col>=i).length;if(g.arc=='d02'){if(!g.cd&&g.col>=0)Object.assign(r.cd,{m_root:1,m_mask:1,m_apple:1,m_hand:1})}else C.grant(r);return r};

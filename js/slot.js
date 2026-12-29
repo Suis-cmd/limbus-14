@@ -14,6 +14,8 @@ const ONLY = { vergil: '베르길리우스', charon: '카론', carmen: '카르�
 /* 아직 그림이 없는 사람들. 화관지기의 모습을 빌려 쓰지 않도록 따로 둔다 */
 for (const [k, sg] of [['mayor', '#d8a040'], ['mandu', '#c89868'], ['kiosk', '#8a9a7a'], ['gramps', '#a8a098']]) L[k] = { sg, z: .98 };
 /* 작은 짐승 자리를 쓰던 적도 사람 그림이 들어오면 사람 크기의 자리에 선다 */
+/* 윤곽으로만 있던 적도 그림이 들어오면 그 그림의 키와 폭을 쓴다 */
+for (const k in PEOP) if (L[k] && L[k].frm) { const { frm, gr, ...r } = L[k]; L[k] = { z: 1, w: 'none', ...r }; }
 for (const k in PEOP) if (L[k] && L[k].sm) { const { art, sm, ...r } = L[k]; L[k] = { z: 1, w: 'none', ...r }; }
 /* 공격 유형마다 다른 무기를 든 14번. 그림이 없으면 기본 그림으로 선다 */
 const KIND = { pierce: '_p', blunt: '_b' }, KN = { _p: '관통', _b: '타격' }, KEY2 = ['me_p', 'me_b', 'mf_p', 'mf_b'];
@@ -96,7 +98,7 @@ const get0 = Px.get, foot0 = Px.foot;
 const letter = (im, l, rev) => { const c = mk(im.width, im.height), g = c.getContext('2d'); g.drawImage(im, 0, 0); const [x, y] = im.head; g.font = '700 12px Galmuri11,"IBM Plex Sans KR",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 3; g.strokeStyle = '#0c0914'; g.translate(x + 3, y + 2); if (rev) g.scale(-1, 1); g.strokeText(l.doll, 0, 0); g.fillStyle = Dot.mix(l.lt || l.sg, '#ffffff', l.lt ? .25 : .55); g.fillText(l.doll, 0, 0); c.foot = im.foot; c.head = im.head; return c; };
 Px.get = (l, pose = 'idle0', face = 1) => { const s = src(l); if (!s && !l.doll) return get0(l, pose); const q = s ? s.id + '|' + pose : pose + '|' + (face < 0) + JSON.stringify(l); let c = cache.get(q); if (!c) { c = s ? draw({ ...s.s, flip: s.cf.flip, rig: isBase(l.k) && RIG[l.k] }, pose) : letter(get0(l, pose), l, face < 0); cache.set(q, c); if (cache.size > 700) cache.delete(cache.keys().next().value); } return c; };
 /* 누르는 자리와 머리 위 표시가 쓰는 키 */
-Slot.tall = l => { const s = !l.frm && src(l); return s ? Math.min(100, s.s.idle.height - (s.s.idle.pt || 0)) : 0; };
+Slot.tall = l => { const s = !l.frm && src(l); return s ? Math.min(116, s.s.idle.height - (s.s.idle.pt || 0)) : 0; };
 /* 말을 탄 강적처럼 폭이 넓은 그림은 큰 몸집의 자리를 준다 */
 const big0 = A.big; A.big = id => { if (big0(id)) return true; const l = FOE[id] && L[FOE[id].look || id], s = l && !l.frm && src(l); return !!s && s.s.idle.width > 104; };
 Px.foot = l => lk(l.k) || l.frm || lk(whose(l.k)) ? F : foot0(l);

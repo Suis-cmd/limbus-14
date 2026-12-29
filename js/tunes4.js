@@ -180,13 +180,6 @@ K('b_yuro',{b:106,r:'ritual',A:'Cm Fm Cm G Ab Eb Fm G',B:'Eb Bb Ab Eb Fm Cm D7 G
 /* 일반석 객차: 좌석에 갇힌 승객들. 두드려도 열리지 않는 문 */
 K('b_coach',{b:138,r:'dnb',bs:'reese',A:'F#m F#m G F#m Bm F#m C C#7',B:'D E F#m C#m Bm F#m G C#7',m:['ther','f#5/8 a5 | g#5/12 f#5/4 | g5/8 b5 | a5/16 | b5/8 d6 | c#6/12 a5/4 | g5/8 e5 | f5/16',{v:4}],
  n:['strs','a5/8 f#5 | g#5/12 b5/4 | c#6/8 a5 | g#5/16 | f#5/8 b5 | a5/12 f#5/4 | g5/8 d6 | c#6/8 f5',{v:3}],k:['mbox'],a:['piano','0.0.4.0.0.0.5.0.',60],x:[['dr','d',{'*':'z:x.x.......x.x...'},{v:-2,f:0}]],amb:['engine']});
-/* 도서관의 손님 1~3: 낮은 손님은 가볍게, 높은 손님은 무겁게 */
-K('b_recep1',{b:150,sw:.5,r:'swing',bs:'upr',A:'Am7 D7 Am7 E7 Am7 F7 Bm7b5 E7',B:'Dm7 G7 CM7 FM7 Bm7b5 E7 Am7 E7',m:['piano','a5/2 c6 e6 c6 g5/4 e5 | f#5/2 a5 c6 a5 d5/8 | c5/2 e5 a5 e5 c6/4 a5 | g#5/2 b5 d6 b5 e5/8 | a5/2 c6 e6 c6 g5/4 c6 | d#6/2 c6 a5 f5 c5/8 | d5/2 f5 a5 b5 d6/8 | g#5/4 e5 b4/8',{v:3}],
- n:['vibes','c6/6 a5/2 f5/8 | b5/6 g5/2 f5/8 | e5/4 g5 b5/8 | a5/12 e5/4 | f5/4 a5 d6/8 | b5/4 g#5 d5/8 | e5/4 g5 c6/8 | b5/8 g#5',{v:6}],k:['clar'],a:['rhodes','0..2..4..5..4.2.',60]});
-K('b_recep2',{b:144,r:'break_',A:'Em9 CM7 Am7 B7 Em9 G Am7 B7',B:'C D Em Bm Am Em F#7 B7',m:['vln','b5/6 g5/2 f#5/8 | e5/4 g5 b5/8 | c6/6 a5/2 g5/8 | f#5/12 d#5/4 | b5/6 e6/2 d6/8 | b5/4 g5 d5/8 | e5/4 a5 c6/8 | b5/4 a5 f#5/8',{v:3}],
- n:['brass','g5/6 c6/2 e6/8 | d6/6 a5/2 f#5/8 | g5/4 b5 e6/8 | d6/12 b5/4 | c6/6 a5/2 e5/8 | b5/6 g5/2 e5/8 | a#5/8 c#6 | b5/16',{v:2}],k:['mtpt'],a:['grand','0.2.4.5.4.2.4.2.',62]});
-K('b_recep3',{b:154,r:'metal',A:'C#m A F#m G#7 C#m E D G#7',B:'A B G#m C#m F#m C#m D G#7',m:['strs','c#6/6 g#5/2 e5/8 | c#6/4 a5 e5/8 | a5/6 f#5/2 c#5/8 | d#5/4 f#5 c6/8 | c#6/6 e6/2 g#5/8 | b5/4 g#5 e5/8 | f#5/4 a5 d6/8 | c6/8 g#5',{v:3}],
- n:['choir','e5/8 c#6 | d#5/12 b5/4 | d#5/8 g#5 | e5/16 | a5/8 f#5 | g#5/12 c#5/4 | f#5/8 a5 | g#5/16',{v:4}],k:['piano'],a:['grand','0.4.2.4.5.4.7.4.',62]});
 /* 부장들: 무너진 마음이 괴물이 되었다 */
 K('b_seph',{b:128,r:'half',A:'Bbm Bbm Gb F7 Bbm Ebm Cb F7'.replace('Cb','B'),B:'Gb Ab Db Bbm Ebm Bbm B F7',m:['pipe','f5/6 a#5/2 c#6/8 | c6/4 a#5 f5/8 | f#5/6 a#5/2 c#6/8 | c6/12 a5/4 | f5/6 a#5/2 f6/8 | d#6/4 a#5 f#5/8 | b5/4 f#5 d#5/8 | a5/12 r/4',{v:0}],
  n:['choir','c#6/8 a#5 | c6/8 g#5 | f5/8 g#5 | a#5/16 | f#5/8 d#5 | f5/8 c#5 | d#5/8 f#5 | f5/16',{v:4}],k:['ther'],a:['harp','0.2.4.5.7.5.4.2.',60],mv:4,amb:['machine']});

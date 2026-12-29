@@ -32,6 +32,22 @@ const ding=(S,f,v,d,ps,o={})=>ps.forEach(([m,a,l],i)=>tone(S,{f:f*m,d:d*(l||1/(1
 const METAL=[[1,1],[2.76,.6],[5.4,.35],[8.9,.18]],BELL=[[.5,.4,1.3],[1,1],[2,.5],[2.4,.3],[3,.25],[4.5,.12]];
 
 /* ---------- 악보 읽기 ---------- */
+/* 음악 파일. js/bgm.js 에 파일 이름을 적은 자리는 악보 대신 그 파일을 되풀이해 튼다. 못 여는 파일이면 악보로 돌아간다 */
+const LOCAL=typeof location!='undefined'&&location.protocol=='file:',BAD={},cue=n=>{const v=typeof BGM=='undefined'||BAD[n]?0:BGM[n];return v?typeof v=='string'?{src:v}:v.src?v:0:0};
+/* 재생기 둘을 번갈아 쓴다. 첫 손짓 때 풀어 두어야 사파리에서도 나중에 바뀌는 곡이 난다 */
+const DECK=[];let turn=0;
+const deck=(S,i)=>{let d=DECK[i];if(!d){d=DECK[i]={el:new Audio(),own:null};d.el.preload='auto'}if(!d.g&&!LOCAL&&S){d.g=S.c.createGain();S.c.createMediaElementSource(d.el).connect(d.g);d.g.connect(S.mus)}return d};
+const HUSH='data:audio/wav;base64,'+btoa('RIFFD\x03\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00@\x1f\x00\x00@\x1f\x00\x00\x01\x00\x08\x00data \x03\x00\x00'+'\x80'.repeat(800));
+const unlock=S=>{if(typeof BGM=='undefined'||!Object.values(BGM).some(Boolean))return;for(let i=0;i<2;i++){const d=deck(S,i);if(d.ok)continue;d.ok=1;if(d.own)continue;d.el.src=HUSH;const p=d.el.play();if(p)p.catch(()=>{d.ok=0})}};
+class Tape{constructor(S,name,o,fail){this.S=S;this.name=name;this.v=clip(o.vol==null?1:+o.vol,0,2);this.k=0;const d=this.d=deck(S,turn=1-turn),e=d.el;if(d.own)d.own.end();d.own=this;d.ok=1;this.from=Math.max(0,+o.start||0);this.loop=Math.max(0,+o.loop||0);
+  e.onerror=()=>{if(d.own==this&&!this.dead){this.end();fail()}};e.onended=()=>{if(d.own==this&&!this.dead){try{e.currentTime=this.loop}catch(x){}e.play().catch(()=>{})}};e.loop=!this.loop&&!this.from;e.src=o.src;if(this.from)e.onloadedmetadata=()=>{e.onloadedmetadata=null;if(d.own==this)e.currentTime=this.from};this.fade(1,1.4);this.go()}
+ go(){if(this.dead||document.hidden)return;const p=this.d.el.play();if(p)p.catch(x=>{if(x&&x.name=='NotAllowedError')this.wait=1})}
+ /* 1.4초에 걸쳐 커지고 작아진다. 내려받은 폴더에서 열면 소리 통로에 이을 수 없어 재생기의 크기를 직접 바꾼다 */
+ fade(to,s,then){clearInterval(this.tm);const a=this.k,t0=performance.now();const f=()=>{const p=Math.min(1,(performance.now()-t0)/(s*1000));this.k=a+(to-a)*p;this.level();if(p>=1){clearInterval(this.tm);if(then)then()}};this.tm=setInterval(f,40);f()}
+ level(){if(this.dead)return;const q=this.k*this.v;if(this.d.g)this.d.g.gain.value=q*.5;else this.d.el.volume=clip(q*.9*(X.lv.m**1.5),0,1)}
+ run(){if(this.wait){this.wait=0;this.go()}}
+ stop(s){this.off=1;this.fade(0,s,()=>this.end())}
+ end(){if(this.dead)return;this.dead=1;clearInterval(this.tm);const e=this.d.el;if(this.d.own==this){this.d.own=null;e.onended=e.onerror=e.onloadedmetadata=null;e.pause()}}}
 class Play{constructor(S,name,t){const s=this.s=Score.make(name);this.S=S;this.name=name;this.g=S.c.createGain();this.g.gain.value=1;this.g.connect(S.mus);this.ag=S.c.createGain();this.ag.connect(S.amb);
   this.st=60/s.b/4;this.t0=t;this.i=0;this.heat=0;this.live=[];this.nx={};this.sg=S.c.createGain();this.sg.gain.value=s.g;this.sg.connect(this.g);this.lh=s.L.map(l=>l.h?0:1);
   /* 겹마다 크기·좌우·울림을 정해 둔 통로 하나를 쓴다 */
@@ -126,24 +142,24 @@ const WORDS=[[/전화(벨|가|기가)[^.]{0,8}울[렸리]|벨이 울[렸리]/,'p
 
 const X={on:1,ctx:null,S:null,want:null,now:null,h:0,lv:{m:.8,f:.9,a:.8},last:{},spd:1,tm:0,off:0,SONG,ALIAS,BOSS,FX,Play,build,
  init(){if(!this.on)return;try{if(!this.ctx){this.ctx=new(window.AudioContext||window.webkitAudioContext)();this.S=build(this.ctx);this.gains();if(!this.tm)this.tm=setInterval(()=>this.pump(),180)}
-   if(this.ctx.state!='running'&&!document.hidden)this.ctx.resume().then(()=>this.pump()).catch(()=>{});if(this.want&&!this.now&&this.ldw!=this.want){this.ldw=this.want;this.start(this.want)}}catch(e){this.ctx=null;this.S=null}},
- gains(){const S=this.S;if(!S)return;const t=S.c.currentTime;for(const[k,n]of[['m',S.mus],['f',S.fx],['a',S.amb]])n.gain.setTargetAtTime((this.lv[k]**1.5)*(k=='m'?1.9:k=='f'?2.6:1.5),t,.03)},
+   unlock(this.S);if(this.ctx.state!='running'&&!document.hidden)this.ctx.resume().then(()=>this.pump()).catch(()=>{});if(this.want&&!this.now&&this.ldw!=this.want){this.ldw=this.want;this.start(this.want)}}catch(e){this.ctx=null;this.S=null}},
+ gains(){const S=this.S;if(!S)return;const t=S.c.currentTime;for(const[k,n]of[['m',S.mus],['f',S.fx],['a',S.amb]])n.gain.setTargetAtTime((this.lv[k]**1.5)*(k=='m'?1.9:k=='f'?2.6:1.5),t,.03);if(this.now&&this.now.level)this.now.level()},
  vol(k,v){this.lv[k]=clip(+v||0,0,1);this.gains()},
  set(on){this.on=on;this.ldw=null;if(on){this.init();return}if(this.now){this.now.stop(.2);this.now=null}if(this.ctx)setTimeout(()=>{if(!this.on&&this.ctx)this.ctx.suspend().catch(()=>{})},350)},
- pick(n){return SONG[n]?n:SONG[ALIAS[n]]?ALIAS[n]:'home'},
+ pick(n){return SONG[n]||cue(n)?n:SONG[ALIAS[n]]?ALIAS[n]:'home'},
  /* 악기 견본을 조금씩 나눠 만들어 화면이 멈칫하지 않게 하고, 앞부분에 쓸 것이 다 되면 부른다 */
  load(n,then){const c=this.S.c,l=Score.make(n).need.filter(([i,m])=>!Band.has(i,m)),my=++this.ld;const go=()=>{if(my!=this.ld)return;const t=performance.now();while(l.length&&performance.now()-t<9)Band.get(c,...l.shift());if(l.length)setTimeout(go,6);else{Band.trim();then()}};go()},ld:0,
  /* 장면 이름을 받아 음악을 바꾼다. 소리가 아직 켜지지 않았으면(첫 손짓 전) 기억해 두었다가 켜질 때 시작한다 */
  scene(n){n=this.pick(n);if(this.want==n)return;this.want=n;this.h=0;if(this.S&&this.on)this.start(n)},
- start(n){this.load(n,()=>{if(this.want==n&&this.S&&this.on&&!(this.now&&this.now.name==n))this.play(n)})},
- play(n){const t=this.S.c.currentTime,old=this.now;if(old)old.stop(n=='grief'?.5:1.4);this.now=new Play(this.S,n,t+(n=='grief'?1.6:.12));this.now.heat=this.h;for(const g of[this.now.g,this.now.ag]){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(1,t+1.4)}this.pump()},
+ start(n){if(cue(n)){this.ld++;if(!(this.now&&this.now.name==n))this.play(n);return}this.load(n,()=>{if(this.want==n&&this.S&&this.on&&!(this.now&&this.now.name==n))this.play(n)})},
+ play(n){const t=this.S.c.currentTime,old=this.now;if(old)old.stop(n=='grief'?.5:1.4);const q=cue(n);if(q){this.now=new Tape(this.S,n,q,()=>{BAD[n]=1;if(this.want!=n)return;this.now=null;SONG[n]?this.start(n):this.scene('home')});this.now.heat=this.h;return}this.now=new Play(this.S,n,t+(n=='grief'?1.6:.12));this.now.heat=this.h;for(const g of[this.now.g,this.now.ag]){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(1,t+1.4)}this.pump()},
  heat(v){this.h=clip(v,0,1);if(this.now)this.now.heat=this.h},
  pump(){if(!this.on||!this.now||!this.ctx||this.ctx.state!='running')return;this.now.run(this.ctx.currentTime+.7)},
  duck(v,d=.7){const g=this.S.duck.gain,t=this.S.c.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(v,t,.02);g.setTargetAtTime(1,t+d,.25)},
  fx(k,o={}){const S=this.S,f=FX[k];if(!S||!this.on||!f||S.c.state=='suspended')return;const t=S.c.currentTime,g=GAP[k]||.05;if(t-(this.last[k]??-9)<g)return;if(this.busy(t)>=24&&LIGHT[k])return;this.last[k]=t;this.used.push(t);const q=1/Math.sqrt(Math.max(1,this.spd||1));try{f(S,o,q);if(DUCK[k])this.duck(DUCK[k],k=='talk'||k=='win'||k=='lose'?2:.5)}catch(e){}},
  used:[],busy(t){this.used=this.used.filter(x=>t-x<.25);return this.used.length*3},
  story(x){if(!x||NOT.test(x))return;for(const[r,k]of WORDS)if(r.test(x)){this.fx(k);return}}};
-if(typeof document!='undefined'&&document.addEventListener){document.addEventListener('visibilitychange',()=>{const c=X.ctx;if(!c)return;if(document.hidden)c.suspend().catch(()=>{});else if(X.on)c.resume().then(()=>X.pump()).catch(()=>{})});
+if(typeof document!='undefined'&&document.addEventListener){document.addEventListener('visibilitychange',()=>{const c=X.ctx;if(!c)return;for(const d of DECK)if(d.own)document.hidden?d.el.pause():d.own.go();if(document.hidden)c.suspend().catch(()=>{});else if(X.on)c.resume().then(()=>X.pump()).catch(()=>{})});
  /* 사파리는 돌아온 뒤 손짓이 한 번 있어야 다시 켜 준다 */
  for(const e of['pointerdown','keydown'])document.addEventListener(e,()=>{if(X.on&&X.ctx&&X.ctx.state!='running')X.init()},{passive:true,capture:true})}
 return X})();
