@@ -11,6 +11,7 @@ const SAME = { t_yisang: 'yisang', t_rodya: 'rodya', t_sinc: 'sinclair', t_outis
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 /* 장면에만 서는 사람들. 이름표가 따로 없어 여기서 붙인다 */
 const ONLY = { vergil: '베르길리우스', charon: '카론', carmen: '카르멘', asea: '아세아', bluelady: '푸른 여인', sode: '소드', mayor: '촌장', mandu: '만두 가게 주인', kiosk: '매점 주인', gramps: '할아버지' };
+for (const k in CNAME) if (k.startsWith('bu_')) ONLY[k] = CNAME[k];
 /* 아직 그림이 없는 사람들. 화관지기의 모습을 빌려 쓰지 않도록 따로 둔다 */
 for (const [k, sg] of [['mayor', '#d8a040'], ['mandu', '#c89868'], ['kiosk', '#8a9a7a'], ['gramps', '#a8a098']]) L[k] = { sg, z: .98 };
 /* 작은 짐승 자리를 쓰던 적도 사람 그림이 들어오면 사람 크기의 자리에 선다 */
@@ -39,7 +40,7 @@ A.of = (id, G) => { if (id == 'me') { const p = G && E.proj(G); return p ? A.me(
   if (/^p[jf]_/.test(id)) { const f = id.slice(3), m = MIRROR[f]; return A.me({ ...((G && G.look) || LOOK0), sex: id[1] == 'f' ? 1 : 0, fit: m.u[0], c: m.u[1], t: m.u[2] }, m.w, f); }
   const i = G && G.sk && SINNER[id] && C.idOn(G, id); if (!i) return of1(id, G); return L['id_' + i]; };
 /* 적은 이름표(id)와 생김새(look)가 다를 수 있다. 사람 호엔하임과 뒤틀린 호엔하임처럼 id가 같은 둘을 섞지 않는다 */
-A.foe = (id, G) => { const f = id != 'me' && FOE[id], k = f && f.look; return k && k != id && L[k] ? L[k] : A.of(id, G); };
+A.foe = (id, G) => { const f = id != 'me' && FOE[id], k = f && f.look; return k == 'origin' && k != id ? A.of(k, G) : k && k != id && L[k] ? L[k] : A.of(id, G); };
 const lk = k => k && Slot.im[k] ? Slot.im[k] : null;
 /* 그림을 받지 못한 환상체는 종류별 윤곽을 같은 자세표로 움직인다 */
 const fr = l => l.frm ? FRM(l.k, l.frm, l.sg, l.gr) : null;

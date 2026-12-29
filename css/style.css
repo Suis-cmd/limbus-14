@@ -194,3 +194,11 @@ label.f{display:block;margin:0 0 18px}label.f>span,.lab{display:block;font-weigh
 @media(orientation:landscape) and (max-height:540px){.dlg>.foot:last-child{bottom:-14px;margin:12px -18px -14px;padding:7px 18px 10px}}
 /* 낮은 화면에서는 위의 닫기만으로 충분하므로 닫기뿐인 아래 줄을 붙박지 않는다 */
 @media(orientation:landscape) and (max-height:540px){.dlg>.foot:last-child:has(>[data-m=x]:only-child),.dlg>.foot:last-child:has(>[data-m=_x]:only-child){position:static;box-shadow:none}}
+
+.lend{display:flex;gap:12px;align-items:center;justify-content:space-between;border-block:1px solid var(--line);padding:10px 0;margin:12px 0}.lend p{margin:0}.lend button{flex:none}
+.gains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 24px;margin:0 0 12px}.gains p{margin:0;font-size:14px}
+.reqs button.on{border-color:var(--ink);background:var(--soft)}
+/* 거울 너머에서 익힌 것 */
+.drl b{font-weight:700}.note.drl{margin-top:12px;font-size:15px;line-height:1.6}.drb{margin:12px 0}.drb ul{margin:8px 0 0;padding-left:20px}.drb summary small{display:block;opacity:.75;font-weight:400}
+/* 공략 단서 */
+.tips{margin:12px 0}.tips summary b{color:inherit}.tips summary small{display:block;opacity:.75;font-weight:400}.tips p{border-top:1px solid var(--line);padding-top:10px;margin:10px 0 0}.tips q{quotes:'“' '”'}.tips .lk_{opacity:.6}

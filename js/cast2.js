@@ -150,3 +150,8 @@ Object.assign(BEAST,{
 }
 /* 갈림 이야기 셋째 묶음의 외형(tool/if) */
 for(const x of IFT)if(x.look)A.look[x.k]=x.look;
+/* 거울 너머의 두 사람. 밀레나: 지휘팀 직원, 회색 외투와 목발 / 막스: 편지 가방을 든 오랜 친구 */
+Object.assign(A.look,{milena:{h:'lpony',hc:'#6a4a38',e:'gentle',ec:'#5a8a9a',sg:'#e8b85a',fit:'coat',c:'#8a8e98',w:'cane',m:'smile',z:.96,sk:'#f4dccb'},
+ max:{h:'messy',hc:'#8a7a5a',e:'droopy',ec:'#6a5a48',sg:'#c8a06a',fit:'scarf',c:'#4a4438',w:'none',m:'flat',glass:1,z:1.04,sk:'#ecd0b8'}});
+/* 거울 너머 본사의 부장들(사람 모습). 그림이 들어오기 전에는 이름표를 단 두건으로 선다 */
+for(const[k,sg,w]of[['malkuth','#d8a850','none'],['yesod','#9a6ac8','none'],['hod','#e8883a','none'],['netzach','#5aa85a','none'],['tiphereth','#e8c84a','none'],['gebura','#d0404a','great'],['chesed','#4a8ad8','none'],['binah','#c8a040','none'],['hokma','#a8b0b8','none']])A.look['bu_'+k]={h:'short',sg,fit:'coat',c:'#2a2a35',w,z:1};

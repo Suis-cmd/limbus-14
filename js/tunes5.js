@@ -246,3 +246,17 @@ K('b_jiaqiu',{b:112,r:'taiko',A:'Dm Dm C Dm Bb C Gm A7',B:'F C Dm Bb Gm Dm Em7b5
 K('b_claw',{b:132,t:5,r:'five',A:'C#m C#m D C#m G#m A D G#7',B:'A E D C#m F#m C#m D G#7',m:['org','c#5/8 e5/4 g#5/8 | c#5/8 g#4/4 c#5/8 | d5/8 f#5/4 a5/8 | g#5/20 | b4/8 d#5/4 g#5/8 | a5/12 e5/8 | f#5/8 d5/4 a4/8 | c5/20',{v:2}],
  n:['strs','c#6/12 a5/8 | b5/12 g#5/8 | a5/8 f#5/4 d5/8 | e5/20 | c#6/8 a5/4 f#5/8 | g#5/12 e5/8 | f#5/12 a5/8 | g#5/20',{v:3}],k:['bell'],a:['piano','0.4.0.4.0.5.4.0.4.5.',58],amb:['clock']});
 Score.BOSS.wf_jiaqiu='b_jiaqiu';Score.BOSS.wf_claw='b_claw'}
+/* 거울 너머의 두 장. 아무 것도 없는: 남의 목소리로 문을 두드리는 괴물 / 게부라: 이번에는 늦지 않으려는 수호자
+   책 속의 14호: 넷에서 끊기는 시계 / 밀레나: 일곱까지 세는 사람(7박) / 막스: 태우지 못한 편지의 왈츠 */
+{const K=Score.K;
+K('b_nothing',{b:124,r:'half',A:'Cm Cm Db Cm Fm Ab G7 G7',B:'Ab Gm Fm Eb Db Cm D7 G7',m:['ther','c5/8 d#5/4 c5 | g5/12 r/4 | c#5/8 f5/4 g#5 | g5/12 r/4 | f5/6 g#5/2 c6/8 | d#6/6 c6/2 g#5/8 | b5/8 g5/4 f5 | d5/12 r/4',{v:3}],
+ n:['choir','c5/8 d#5 | a#4/8 d5 | g#4/8 f5 | g5/12 d#5/4 | f5/8 c#5 | d#5/8 c5 | f#5/8 a5 | g5/12 r/4',{v:4}],k:['cello'],a:['pizz','0.....0...0...0.',48],h:'mchor',x:[['dr','d',{AB:'n:x.x.x.x.x.x.x...'},{v:2,f:0}]]});
+K('b_mgebura',{b:172,r:'metal',A:'Em Em C D Em G Am B7',B:'C D G Em Am C F#m7b5 B7',m:['brass','e5/6 g5/2 b5/8 | e6/8 d6/4 b5 | c6/6 b5/2 g5/8 | a5/12 f#5/4 | g5/6 b5/2 e6/8 | d6/8 b5/4 g5 | c6/4 b5 a5/8 | b5/12 r/4'],
+ n:['strs','g5/8 e5 | f#5/8 a5 | b5/12 g5/4 | g5/8 b5 | c6/8 a5 | g5/8 e5 | a5/4 c6 f#5/8 | d#5/12 r/4',{v:2}],k:['horn'],a:['stac','0.0.4.0.0.4.5.4.',52],h:'mchor'});
+K('b_fourteen',{b:120,r:'elec',A:'Am F Dm E7 Am C Dm E7',B:'F G Em Am Dm F Bm7b5 E7',m:['piano','a5/2 c6 e6 c6 a5/4 r | f5/2 a5 c6 a5 f5/4 r | d5/2 f5 a5 f5 d6/4 r | g#5/2 b5 e6 b5 g#5/4 r | a5/2 c6 e6 g6 e6/4 c6 | g5/2 c6 e6 c6 g5/8 | f5/2 a5 d6 a5 f5/8 | e5/4 g#5 b5 r'],
+ n:['vln','c6/8 a5 | b5/8 d6 | b5/6 g5/2 e5/8 | c6/12 r/4 | a5/8 f5 | c6/8 a5 | d6/6 b5/2 f5/8 | e5/12 r/4'],k:['mbox'],a:['cel','0.4.5.4.0.......',57],h:'choir',amb:['clock']});
+K('b_milena',{b:148,t:7,r:'seven',A:'G D Em C G Bm C D',B:'Em Bm C G Am G F#7 D7',m:['clar','d5/4 g5 b5 a5 g5/8 d5/4 | f#5/4 a5 d6 c6 a5/12 | g5/4 b5 e6 d6 b5/8 g5/4 | e5/4 g5 c6 b5 g5/12 | b5/4 d6 g6 f#6 d6/8 b5/4 | f#5/4 b5 d6 c#6 b5/12 | e5/4 g5 c6 e6 d6/8 c6/4 | a5/4 d6 f#5 a5 d5/12',{v:2}],
+ n:['strs','b5/12 g5/16 | f#5/12 d6/16 | e6/12 c6/16 | d6/20 r/8 | c6/12 a5/16 | b5/12 g5/16 | a#5/12 c#6/16 | a5/20 r/8',{v:2}],k:['flute'],a:['mar','0.4.5.4.0.4.5.0.4.5.4.7.5.4.',55]});
+K('b_max',{b:132,t:3,r:'waltz',A:'F#m D Bm C#7 F#m A Bm C#7',B:'D E C#m F#m Bm D G#m7b5 C#7',m:['vln','c#6/8 a5/4 | f#5/8 a5/4 | d6/8 b5/4 | g#5/12 | a5/4 c#6 f#6 | e6/8 c#6/4 | d6/4 b5 f#5 | f5/8 r/4'],
+ n:['acc','f#5/8 a5/4 | g#5/8 b5/4 | e5/8 g#5/4 | a5/12 | f#5/4 b5 d6 | c#6/8 a5/4 | b5/4 g#5 d5 | c#5/12'],k:['piano'],a:['harp','0.4.7.5.4.2.',54]});
+Object.assign(Score.BOSS,{mb_nothing:'b_nothing',mb_gebura:'b_mgebura',ru_self:'b_fourteen',ru_milena:'b_milena',ru_max:'b_max'})}
