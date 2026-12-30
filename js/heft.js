@@ -9,6 +9,7 @@ const HEFT={
 'run4.kromer':[1.28, 1, 1.06],/* Lv8 추천 98% 7.0턴 쓰러짐 0.6, 모름 100% */
 /* 본편 큰 갈림의 강적: 같은 장의 원래 강적과 비슷한 힘이 되게 맞춘다 */
 'casino.wf_sonya':[2.6,3,1.45],'calw.wf_sinc':[2,2,1.35],'kcorp.wf_drang':[1.35,1,1.12],'heights.wf_heath':[1.4,1,1.2],'mancha.wf_sanson':[1.25,1,1.2],'sisyphe.wf_meur':[1.5,2,1.4],
+'chicken.wf_posal':[1.8,11,2.08,1],'miracle.wf_dodoru':[1.45,11,2.08,1],'tower.wf_aeng':[1.51,10,2.02,1],'timetax.wf_herb':[1.08,5,1.54,1],'photo.wf_hanho':[1.96,9,1.9,1],'blackbox.wf_ezra':[1.33,11,2.08,1],'library.wf_angel':[1.18,10,2.02,1],
 'casino.taxman':[1.14, 3, 1.3],/* Lv9 추천 99% 7.8턴 쓰러짐 0.3, 모름 97% */
 'oak.harvest':[1, 2, 1.24],/* Lv9 추천 100% 9.4턴 쓰러짐 0.5, 모름 97% */
 'run2.kromer':[1.25, 0, 1],/* Lv9 추천 93% 7.9턴 쓰러짐 0.8, 모름 98% */

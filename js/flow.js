@@ -2,7 +2,7 @@
    사건 목록(ev)을 행동 단위의 줄로 묶어 둔 뒤, 화면이 그 사건에 이를 때마다 결과를 채운다. 턴이 끝나면 같은 줄을 '지난 턴'에서 다시 볼 수 있다 */
 const Flow=(()=>{
 let rows=[],of=[],box=null,at=-1,tot=null;
-const nm=u=>u.id=='me'?'나':SHN[u.id]||u.n,face=u=>`<i class="fc ${u.side?'en':''}">${u.sp1||A.foe(u.id,G)?A.bust(A.foe(u.id,G)):''}</i>`,ic=k=>k&&k.sin?`<i class="fk" style="--c:${SIN[k.sin][1]}">${skHx(k)}</i>`:'';
+const nm=u=>u.id=='me'?'나':sName(u),face=u=>`<i class="fc ${u.side?'en':''}">${u.sp1||A.foe(u.id,G)?A.bust(A.foe(u.id,G)):''}</i>`,ic=k=>k&&k.sin?`<i class="fk" style="--c:${SIN[k.sin][1]}">${skHx(k)}</i>`:'';
 function make(ev,us,s0){rows=[];of=[];at=-1;const by=id=>us.find(u=>u.uid==id);let cur=null,prev=s0;const put=r=>(rows.push(r={hurt:{},tag:[],...r}),cur=r);
  ev.forEach((e,i)=>{
   if(e.k=='clash')put({k:'cl',a:by(e.a),b:by(e.b),sa:e.sa,sb:e.sb,w:e.w});

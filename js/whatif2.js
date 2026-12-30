@@ -21,4 +21,11 @@ W('wf_heath','heath','왕관을 쓴 히스클리프','charge',{hp:290,pw:1,sin:'
 W('wf_sanson','sanson','막을 내리지 않는 산손','music',{hp:250,sin:'pride',t:'blunt',sig:'끝나지 않는 장면'});
 W('wf_valen','valen','그날의 발렌치나','counter',{hp:280,sin:'pride',t:'pierce',sig:'젖은 총검'});
 W('wf_meur','meur','노을을 지키는 뫼르소','watch',{hp:350,pw:1,sin:'gloom',t:'blunt',sig:'지지 않는 해'});
+W('wf_posal','posal','목표에 쫓기는 보살 치킨 사장','seventh',{hp:390,sin:'glut',t:'blunt',sig:'오늘의 이백 마리'});
+W('wf_dodoru','dodoru','썰매를 모는 도도루','charge',{hp:280,sin:'envy',t:'blunt',sig:'늦으면 안 되는 배달'});
+W('wf_aeng','aengdu','스승의 칼을 든 앵두','onesided',{hp:260,sin:'gloom',t:'slash',sig:'벗들의 곁으로'});
+W('wf_herb','herbert','T사 대표 허버트','music',{hp:270,sin:'sloth',t:'blunt',sig:'거꾸로 도는 톱니'});
+W('wf_hanho','hanho','투서를 꾸민 한호배','sin',{hp:280,sin:'pride',t:'slash',sig:'없는 죄를 적는다'});
+W('wf_ezra','ezra','가면을 쓴 에즈라','lonely',{hp:360,sin:'pride',t:'blunt',sig:'나는 괜찮아'});
+W('wf_angel','angela','하얀 책의 앤젤라','echo',{hp:290,sin:'gloom',t:'pierce',sig:'만 년 동안 적은 문장'});
 W('wf_quee','queequeg','이름을 부르는 하얀 사람','avert',{hp:210,sin:'gloom',t:'pierce',sig:'하얀 줄'})}

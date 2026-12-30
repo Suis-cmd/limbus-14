@@ -165,7 +165,7 @@ mungyeom|좌의정댁 서리`.split('\n')){const[k,t]=l.split('|');if(!PPL[k])th
 for(const x of IFT)if(x.t)TITLE[x.k]=[['',x.t]];
 C.ttl=(G,k)=>{const l=TITLE[k];if(!l)return'';const x=l.find(([c])=>C.test(G,c));return x?x[1]:''};
 /* 대본 이름으로 찾는다. 별명으로 부른 이름(은둔자, 간수…)에는 정체가 새지 않게 붙이지 않는다 */
-C.ttlN=(G,n)=>{const k=whoKey(n);return k&&PPL[k]&&(PPL[k].n==n||n=='브누아'||PPL[k].oc&&PPL[k].n.startsWith(n+' '))?C.ttl(G,k):''};
+C.ttlN=(G,n)=>{n=n.replace(/ \d+$/,'');const k=whoKey(n);return k&&PPL[k]&&(PPL[k].n==n||n=='브누아'||PPL[k].oc&&PPL[k].n.startsWith(n+' '))?C.ttl(G,k):''};
 C.full=(G,n)=>{const t=C.ttlN(G,n);return t?t+' '+n:n};
 /* 이름표: 작은 글씨 직책과 이름. e 는 화면 쪽의 글자 처리 */
 C.tag=(G,n,e)=>{const t=C.ttlN(G,n);return(t?`<small class="ttl">${e(t)}</small> `:'')+e(n)};

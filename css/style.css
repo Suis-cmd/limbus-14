@@ -208,3 +208,7 @@ label.f{display:block;margin:0 0 18px}label.f>span,.lab{display:block;font-weigh
 
 /* 이미 끝난 일을 늦게 찾아가는 곳 */
 .lth{font-size:18px;margin:18px 0 4px}.arc.lt_{border-top:2px dashed var(--line)}.arc.lt_ h3{font-size:20px}.arc.lt_ button{min-height:46px}.pin.lt_{border-style:dashed;border-color:var(--ink);color:var(--ink)}
+/* 거절한 이유와 바꿀 방법 */
+.whyl{margin:6px 0 0;padding-left:1.1em;font-size:16px;line-height:1.55}.whyl li{margin:4px 0}
+.gow{margin-top:8px}.gow p{margin:8px 0 0;font-size:15px}.gow .whyl{font-size:15px}
+.vn .chs small.lkhow{margin-top:2px;color:var(--dim)}

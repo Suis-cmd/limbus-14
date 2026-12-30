@@ -67,11 +67,15 @@ E.buff=(u,k,x,now)=>{const o=now?u.b:u.nb;o[k]=Math.min(10,(o[k]||0)+x)};
 E.sp=(u,x)=>{if(!u.nosp)u.sp=clamp(u.sp+x,-45,45)};
 E.head=u=>clamp(50+(u.nosp?0:u.sp),5,95)/100;
 
+/* 이름이 같은 적이 둘 이상이면 번호를 붙여 구분한다. 한번 붙은 번호는 혼자 남아도 바뀌지 않고, 새로 나온 적은 비어 있는 번호를 받는다 */
+E.number=B=>{const g={};for(const e of B.en)(g[e.n0||e.n]=g[e.n0||e.n]||[]).push(e);
+ for(const k in g)if(g[k].length>1)for(const e of g[k])if(!e.no){let n=1;while(g[k].some(x=>x.no==n))n++;e.n0=k;e.no=n;e.n=k+' '+n}};
 E.start=B=>{B.turn++;B.read=0;B.slip=0;B.slots=[];B.act={};
  for(const u of [...B.al,...B.en]){u.hd=0;if(u.dead)continue;if(u.stag)u.stag--;u.b=u.nb;u.nb={};u.sh=0;u.def1=null}
  for(const u of B.en)if(!u.dead){const d=u.d;
   if(d.phase&&!u.ph&&u.hp/u.max<=d.phase.at){u.ph=1;u.ps=[...u.ps,P('격화',{pow:d.phase.pow})];B.msg=d.phase.msg;u.stag=0}
   if(d.summon&&B.turn%d.summon.every==0&&B.en.filter(e=>alive(e)&&e.id==d.summon.id).length<d.summon.max&&!u.stag){B.en=B.en.filter(e=>!(e.dead&&e.id==d.summon.id));B.en.push(E.unit({...FOE[d.summon.id],id:d.summon.id},1,u.lv,{id:d.summon.id}))}}
+ E.number(B);
  for(const u of [...B.al,...B.en])if(alive(u))E.on(B,u,'turn');
  E.rewind(B);
  const ta=B.al.filter(u=>alive(u)&&!u.eat),tz=ta.length?ta:B.al.filter(alive);
